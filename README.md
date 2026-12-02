@@ -6,6 +6,8 @@ This covers the translation and the tools only. Brandish 4 is (C) Nihon Falcom C
 
 **New here? Read the [User Guide](docs/USER-GUIDE.md)** ([PDF](docs/USER-GUIDE.pdf)): installing, playing, saves, troubleshooting and uninstalling, in plain words.
 
+**How to play:** the [Game Manual](docs/MANUAL.md) ([PDF](docs/MANUAL.pdf)) is a new, fan-written English manual: controls, menus, fighting, magic, items, shops and saving.
+
 An English fan translation of **Brandish 4: Nemureru Kami no Tou** (Nihon Falcom, 1998, Windows 95/98), with a Linux installer and launcher that runs the game under Wine.
 
 ## In plain words

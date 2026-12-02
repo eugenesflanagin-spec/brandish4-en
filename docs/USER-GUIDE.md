@@ -7,6 +7,7 @@ This covers the translation and the tools only. Brandish 4 is (C) Nihon Falcom C
 For version 0.1.0. This guide is for players. It explains, in plain words first and in detail after,
 how to install the English fan translation of Brandish 4 on Linux, play it, keep your saves safe and
 fix the usual problems. Words that may be new to you are explained in the [Glossary](#16-glossary) at the end.
+How to play the game itself (controls, menus, fighting, items, shops) is in the [Game Manual](https://github.com/eugenesflanagin-spec/brandish4-en/blob/main/docs/MANUAL.md) (`MANUAL.md` / `MANUAL.pdf`, next to this guide).
 
 ## Contents
 

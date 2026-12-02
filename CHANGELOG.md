@@ -2,6 +2,10 @@
 
 Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under the GNU GPL v3.0 or later (installer and tools) and CC BY-NC 4.0 (English translation text).
 
+## Unreleased
+
+- New `docs/MANUAL.md` and `docs/MANUAL.pdf`: an original, fan-written English game manual (controls, menus, fighting, magic and elements, items, shops, saving), linked from the README and the User Guide; `dev/render-guide.sh` now takes the Markdown file to render.
+
 ## 0.1.0 - 2026-12-02
 
 First public version.
