@@ -7,6 +7,9 @@ the font "MS Gothic" (Japanese name) for full-width characters. The prefix gets:
   * FontSubstitutes: MS Gothic & co. -> a Japanese font found with fontconfig
   * wineusb.sys disabled (it can stall start-up), no Mono/Gecko, no menu entries from Wine
 English text is drawn with the game's own built-in 8x16 font, so it does not need any font.
+
+Only a prefix this installer made (new, empty, or carrying its marker) is set up or changed; the
+prefix of another program is refused before anything in it is touched (see owned.py).
 """
 import os
 import re
@@ -14,8 +17,11 @@ import shutil
 import subprocess
 import tempfile
 
+from . import owned
+
 OVERRIDES = 'mscoree=;mshtml=;winemenubuilder.exe=d;wineusb.sys=d'
 MARKER = '.brandish4-en-prefix'
+MARKER_TITLE = 'Wine prefix created by brandish4-en'
 JA_LOCALE = 'ja_JP.UTF-8'
 
 # monospaced first: the game draws every full-width glyph into a fixed 16x16 cell
@@ -105,12 +111,30 @@ def _reg_file(font):
     return '\r\n'.join(lines) + '\r\n'
 
 
-def setup_prefix(prefix, log=print):
-    """create / update the prefix. -> chosen font (or None)"""
+def prefix_problem(prefix, legacy_ok=False):
+    """-> None when the prefix may be set up by this installer, else the reason.
+    legacy_ok: trust a marker without a recorded origin (early test builds marked any prefix they
+    were given, so the caller allows that only for the default prefix)"""
+    s = owned.status(prefix, MARKER)
+    if s == 'foreign':
+        return ('%s is not empty and was not made by this installer. A Wine prefix of another '
+                'program is never changed: choose a new or empty folder for the prefix.' % prefix)
+    if s == 'ours' and owned.read_marker(prefix, MARKER)['origin'] == owned.UNKNOWN and not legacy_ok:
+        return ('%s was marked by an early test build of this installer, which also marked prefixes '
+                'it did not create, so it is not changed. Choose a new or empty folder for the prefix.'
+                % prefix)
+    return None
+
+
+def setup_prefix(prefix, log=print, legacy_ok=False):
+    """create / update the prefix (only one this installer owns). -> chosen font (or None)"""
     wine = which('wine')
     if not wine:
         raise RuntimeError('wine was not found (install Wine 9 or newer)')
-    os.makedirs(prefix, exist_ok=True)
+    why = prefix_problem(prefix, legacy_ok)
+    if why:
+        raise RuntimeError(why)
+    mark, _ = owned.claim(prefix, MARKER, MARKER_TITLE)      # marked before wineboot writes anything
     env = base_env(prefix)
     log('Preparing the Wine prefix %s (this can take a minute) ...' % prefix)
     subprocess.run([wine, 'wineboot', '-i'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -127,8 +151,7 @@ def setup_prefix(prefix, log=print):
         os.remove(path)
     if which('wineserver'):
         subprocess.run(['wineserver', '-w'], env=env, timeout=300, check=False)
-    with open(os.path.join(prefix, MARKER), 'w') as f:
-        f.write('Wine prefix created by brandish4-en\n')
+    owned.write_marker(prefix, MARKER, MARKER_TITLE, mark['origin'], 'complete')
     log('  Japanese font for full-width text: %s' % (font or 'NONE FOUND (install Noto Sans CJK JP or IPAGothic)'))
     return font
 

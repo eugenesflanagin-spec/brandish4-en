@@ -10,17 +10,23 @@
   5. VTW_SV00-04.LIB: English names (hash-checked)
   6. compare the result with the release's expected sha256, then move it into the game folder
      (save/, clear/ and omake/ are never touched)
+
+The game folder is claimed first (see owned.py): it must be new, empty or marked by this
+installer. Files are staged inside it, and the marker says 'installing' before the first file is
+moved in, so an interrupted install leaves a marked folder that the next install finishes.
 """
 import hashlib
 import os
 import shutil
 import time
 
-from . import data, evnt, exepatch, icon, lzss, msgtext, names, source, vtw
+from . import data, evnt, exepatch, icon, lzss, msgtext, names, owned, source, vtw
 
 PATCHED = ['BR4_WIN.EXE', 'VTW_DAT0.HDR', 'VTW_DAT0.LIB', 'VTW_DAT6.HDR', 'VTW_DAT6.LIB'] + names.FILES
 GAME_DIRS = ('save', 'clear', 'omake')       # created by the original installer; the game needs them
 MARKER = '.brandish4-en-game'                # marks a game folder made by this installer
+MARKER_TITLE = 'Game folder created by brandish4-en'
+STAGE = '.brandish4-en-staging'              # inside the game folder (same file system for the moves)
 
 
 class InstallError(Exception):
@@ -108,12 +114,15 @@ def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
     missing = [rel for kind, rel, _, _ in manifest if kind == 'game' and game_pre + rel not in have]
     if missing:
         raise InstallError('the source lacks %d game file(s), e.g. %s' % (len(missing), missing[0]))
-    parent = os.path.dirname(os.path.abspath(game_dir))
-    os.makedirs(parent, exist_ok=True)
-    stage = os.path.join(parent, '.brandish4-en-staging-%d' % os.getpid())
-    shutil.rmtree(stage, ignore_errors=True)
-    os.makedirs(stage)
     try:
+        mark, fresh = owned.claim(game_dir, MARKER, MARKER_TITLE)
+    except owned.NotOurs as e:
+        raise InstallError(str(e))
+    stage = os.path.join(game_dir, STAGE)
+    moving = False
+    try:
+        shutil.rmtree(stage, ignore_errors=True)
+        os.makedirs(stage)
         orig = {}
         files = {}
         game_entries = [m for m in manifest if m[0] == 'game']
@@ -165,25 +174,39 @@ def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
         except icon.IconError as e:
             icons = {}
             warnings.append('no icon: %s' % e)
-        # --- move into place (save/, clear/, omake/ and anything else of the player stay)
-        os.makedirs(game_dir, exist_ok=True)
+        # --- move into place (save/, clear/, omake/ and anything else of the player stay).
+        # From here on the folder says 'installing' until every file is in place.
+        owned.write_marker(game_dir, MARKER, MARKER_TITLE, mark['origin'], 'installing')
+        moving = True
         for rel in sorted(files):
             dst = os.path.join(game_dir, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             os.replace(os.path.join(stage, rel), dst)
         for d in GAME_DIRS:
             os.makedirs(os.path.join(game_dir, d), exist_ok=True)
-        with open(os.path.join(game_dir, MARKER), 'w') as f:
-            f.write('Game folder created by brandish4-en\n')
+        owned.write_marker(game_dir, MARKER, MARKER_TITLE, mark['origin'], 'complete')
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        if fresh and not moving:                 # nothing of the game was moved in: undo the claim
+            owned.remove(game_dir, MARKER)
+        raise
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     return {'files': files, 'icons': icons, 'warnings': warnings, 'source_label': src.label,
             'installed': time.strftime('%Y-%m-%d %H:%M:%S')}
 
 
+def install_state(game_dir):
+    """-> 'complete' | 'installing' | None (no marker)"""
+    m = owned.read_marker(game_dir, MARKER)
+    return m['state'] if m else None
+
+
 def verify(game_dir, files):
     """-> list of problems (re-hash every installed file)"""
     bad = []
+    if install_state(game_dir) == 'installing':
+        bad.append('the last install did not finish')
     for rel, want in sorted(files.items()):
         p = os.path.join(game_dir, rel)
         if not os.path.isfile(p):

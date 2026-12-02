@@ -2,7 +2,7 @@
 """brandish4-en - install and play the Brandish 4 English fan translation on Linux.
 
   brandish4-en install SOURCE [--dest DIR] [--prefix DIR] [--original-intro-speed]
-                              [--no-wave] [--no-prefix] [--no-desktop]
+                              [--no-wave] [--no-prefix] [--no-desktop] [--replace]
   brandish4-en run [--window | --fullscreen] [--filter nearest|linear|fsr|nis|pixel]
                    [--scale N] [--no-gamescope] [--safe] [--dry-run] [-- GAME ARGS]
   brandish4-en uninstall [--purge] [--keep-prefix] [--yes]
@@ -19,7 +19,7 @@ import shutil
 import sys
 import time
 
-from . import APP, VERSION, builder, data, ui, wine
+from . import APP, VERSION, builder, data, owned, ui, wine
 
 
 # ------------------------------------------------------------------ XDG paths and state
@@ -34,6 +34,8 @@ BASE = os.path.join(DATA_HOME, APP)
 STATE = os.path.join(BASE, 'install.json')
 DESKTOP = os.path.join(DATA_HOME, 'applications', APP + '.desktop')
 ICON_DIR = os.path.join(DATA_HOME, 'icons', 'hicolor')
+DEFAULT_GAME = os.path.join(BASE, 'game')
+DEFAULT_PREFIX = os.path.join(BASE, 'prefix')
 
 
 def load_state():
@@ -79,21 +81,110 @@ def write_desktop(icons):
     return [DESKTOP] + paths
 
 
+# ------------------------------------------------------------------ owned folders
+def check_paths(game_dir, prefix):
+    """-> None or why this game folder / prefix pair is refused"""
+    for what, p, default in (('game folder', game_dir, DEFAULT_GAME), ('Wine prefix', prefix, DEFAULT_PREFIX)):
+        if owned.same(p, BASE) or owned.inside(BASE, p):
+            return ('The %s %s would hold the data folder of this program, %s (install record, '
+                    'save backups). Choose another folder.' % (what, p, BASE))
+        if owned.inside(p, BASE) and not owned.same(p, default):
+            return ('The %s %s is inside the data folder of this program, %s, where only the '
+                    'default %s is allowed. Choose another folder.' % (what, p, BASE, default))
+    if owned.overlap(game_dir, prefix):
+        return ('The game folder (%s) and the Wine prefix (%s) must be two separate folders, '
+                'neither inside the other.' % (game_dir, prefix))
+    return None
+
+
+def backup_saves(g):
+    """copy save/ and clear/ out of the game folder -> backup folder or None"""
+    has = [d for d in ('save', 'clear') if os.path.isdir(os.path.join(g, d)) and os.listdir(os.path.join(g, d))]
+    if not has:
+        return None
+    stamp = time.strftime('%Y%m%d-%H%M%S')
+    bak = os.path.join(BASE, 'saves-backup-' + stamp)
+    if owned.overlap(bak, g):                    # a record from before the folder checks
+        bak = os.path.join(os.path.dirname(owned.real(g)), APP + '-saves-backup-' + stamp)
+    for d in has:
+        shutil.copytree(os.path.join(g, d), os.path.join(bak, d))
+    return bak
+
+
+def plan_game(g):
+    return owned.plan_remove(g, builder.MARKER, legacy_ok=True)
+
+
+def legacy_prefix_ok(p):
+    # an early test build marked any prefix it was given; trust such a marker only at the default
+    return owned.same(p, DEFAULT_PREFIX)
+
+
+def plan_prefix(p):
+    return owned.plan_remove(p, wine.MARKER, legacy_ok=legacy_prefix_ok(p))
+
+
+RESULT_TEXT = {'removed': 'Removed the %s %s.',
+               'emptied': 'Emptied the %s %s (the folder existed before the install, so it stays).',
+               'gone': 'The %s %s was already gone.',
+               'not-ours': 'Left the %s %s alone: it was not made by this installer.'}
+
+
+def remove_game(g, purge):
+    """-> list of report lines (saves are backed up first unless purge)"""
+    lines = []
+    if plan_game(g) in ('remove', 'empty') and not purge:
+        bak = backup_saves(g)
+        if bak:
+            lines.append('Saves kept in %s' % bak)
+    lines.append(RESULT_TEXT[owned.remove(g, builder.MARKER, legacy_ok=True)] % ('game folder', g))
+    return lines
+
+
+def remove_prefix(p):
+    r = owned.remove(p, wine.MARKER, legacy_ok=legacy_prefix_ok(p))
+    return [RESULT_TEXT[r] % ('Wine prefix', p)]
+
+
 # ------------------------------------------------------------------ commands
 def cmd_install(a):
-    st = load_state()
+    old = load_state()
     game_dir = os.path.abspath(os.path.expanduser(a.dest)) if a.dest else (
-        st['game_dir'] if st else os.path.join(BASE, 'game'))
+        old['game_dir'] if old else DEFAULT_GAME)
     prefix = os.path.abspath(os.path.expanduser(a.prefix)) if a.prefix else (
-        st['prefix'] if st else os.path.join(BASE, 'prefix'))
-    if os.path.isdir(game_dir) and os.listdir(game_dir) and \
-            not os.path.exists(os.path.join(game_dir, builder.MARKER)):
-        ui.error('%s is not empty and was not made by this installer - choose an empty folder '
+        old['prefix'] if old else DEFAULT_PREFIX)
+    # --- every check comes before anything is written
+    why = check_paths(game_dir, prefix)
+    if why:
+        ui.error(why)
+        return 1
+    replacing = bool(old) and not (owned.same(old['game_dir'], game_dir) and owned.same(old['prefix'], prefix))
+    if replacing and not a.replace:
+        ui.error('Brandish 4 English is already installed (game folder %s, Wine prefix %s).\n'
+                 'To reinstall it there, leave out --dest and --prefix. To install it here instead '
+                 'and remove the old copy (saves are backed up first), add --replace. Or run '
+                 'brandish4-en uninstall first.' % (old['game_dir'], old['prefix']))
+        return 1
+    if replacing and any(owned.overlap(o, n) and not owned.same(o, n) for o in (old['game_dir'], old['prefix'])
+                         for n in (game_dir, prefix)):
+        ui.error('The new folders must not be inside the old ones (or the other way round), because '
+                 '--replace removes the old copy: old %s and %s, new %s and %s.'
+                 % (old['game_dir'], old['prefix'], game_dir, prefix))
+        return 1
+    if owned.status(game_dir, builder.MARKER) == 'foreign':
+        ui.error('%s is not empty and was not made by this installer - choose a new or empty folder '
                  '(your own game copies are never written to).' % game_dir)
         return 1
+    why = wine.prefix_problem(prefix, legacy_prefix_ok(prefix))
+    if why:
+        ui.error(why)
+        return 1
+    notes = []
     if not a.no_prefix and not wine.which('wine'):
         ui.error('Wine was not found. Install Wine 9 or newer first (or use --no-prefix).')
         return 1
+    if builder.install_state(game_dir) == 'installing':
+        print('Finishing the interrupted install in %s' % game_dir)
     src = os.path.abspath(os.path.expanduser(a.source))
     prog = ui.Progress('Installing Brandish 4 English %s ...' % VERSION)
     try:
@@ -102,8 +193,13 @@ def cmd_install(a):
               'intro_speed': not a.original_intro_speed, 'installed': res['installed'],
               'files': res['files'], 'desktop': [], 'prefix_ready': False, 'font': None}
         save_state(st)                           # recorded before the slower steps, so uninstall sees it
+        if replacing:                            # --replace: the new record is in place, drop the old copy
+            if not owned.same(old['game_dir'], game_dir):
+                notes += ['Old copy: ' + ln for ln in remove_game(old['game_dir'], purge=False)]
+            if not owned.same(old['prefix'], prefix):
+                notes += ['Old copy: ' + ln for ln in remove_prefix(old['prefix'])]
         if not a.no_prefix:
-            st['font'] = wine.setup_prefix(prefix, log=prog)
+            st['font'] = wine.setup_prefix(prefix, log=prog, legacy_ok=legacy_prefix_ok(prefix))
             st['prefix_ready'] = True
         st['desktop'] = [] if a.no_desktop else write_desktop(res['icons'])
         save_state(st)
@@ -120,8 +216,8 @@ def cmd_install(a):
         msg.append('Menu entry: Brandish 4 (English)')
     msg += ['', 'Start a NEW GAME: character names come from the new-game templates.',
             'Play with: brandish4-en run']
-    if res['warnings']:
-        msg += [''] + ['Note: ' + w for w in res['warnings']]
+    if res['warnings'] or notes:
+        msg += [''] + ['Note: ' + w for w in res['warnings'] + notes]
     ui.info('\n'.join(msg))
     return 0
 
@@ -131,8 +227,12 @@ def cmd_run(a):
     if not st or not os.path.isfile(os.path.join(st['game_dir'], 'BR4_WIN.EXE')):
         ui.error('Brandish 4 English is not installed. Run: brandish4-en install /path/to/disc.iso')
         return 1
+    if builder.install_state(st['game_dir']) == 'installing':
+        ui.error('The last install into %s did not finish. Run brandish4-en install again with the '
+                 'same disc to finish it.' % st['game_dir'])
+        return 1
     if not st.get('prefix_ready') and not a.dry_run:
-        wine.setup_prefix(st['prefix'])
+        wine.setup_prefix(st['prefix'], legacy_ok=legacy_prefix_ok(st['prefix']))
         st['prefix_ready'] = True
         save_state(st)
     mode = 'window' if a.window else 'fullscreen' if a.fullscreen else 'auto'
@@ -151,37 +251,43 @@ def cmd_run(a):
     return wine.run(st['game_dir'], st['prefix'], mode, a.filter, a.scale, not a.no_gamescope, args, log)
 
 
-def _safe_rmtree(path, must_contain):
-    if path and os.path.isdir(path) and os.path.exists(os.path.join(path, must_contain)):
-        shutil.rmtree(path)
-        return True
-    return False
-
-
 def cmd_uninstall(a):
     st = load_state()
     if not st:
         ui.error('Nothing to uninstall (no install record in %s).' % STATE)
         return 1
-    if not a.yes and not ui.question('Remove Brandish 4 English from %s%s?' % (
-            st['game_dir'], '' if a.keep_prefix else ' and its Wine prefix')):
+    g, p = st['game_dir'], st['prefix']
+    # refuse up front, so that nothing is removed when a part cannot be
+    blockers = []
+    if plan_game(g) == 'not-ours':
+        blockers.append('the game folder %s has no installer marker' % g)
+    if not a.keep_prefix and plan_prefix(p) == 'not-ours':
+        blockers.append('the Wine prefix %s has no installer marker' % p)
+    if blockers:
+        ui.error('Nothing was removed: %s. Folders not made by this installer (or whose marker file '
+                 'was deleted) are left alone. Remove them yourself if you are sure (or use '
+                 '--keep-prefix to keep the prefix), then delete %s to forget the install.'
+                 % ('; '.join(blockers), STATE))
         return 1
-    g = st['game_dir']
-    if not a.purge:
-        has = [d for d in ('save', 'clear') if os.path.isdir(os.path.join(g, d)) and os.listdir(os.path.join(g, d))]
-        if has:
-            bak = os.path.join(BASE, 'saves-backup-' + time.strftime('%Y%m%d-%H%M%S'))
-            for d in has:
-                shutil.copytree(os.path.join(g, d), os.path.join(bak, d))
-            print('Saves kept in %s' % bak)
-    _safe_rmtree(g, builder.MARKER)
-    if not a.keep_prefix:
-        _safe_rmtree(st['prefix'], wine.MARKER)
-    for p in st.get('desktop', []):
-        if os.path.isfile(p):
-            os.remove(p)
+    if not a.yes and not ui.question('Remove Brandish 4 English from %s%s?' % (
+            g, '' if a.keep_prefix else ' and its Wine prefix')):
+        return 1
+    lines = remove_game(g, a.purge)
+    lines += ['Kept the Wine prefix %s.' % p] if a.keep_prefix else remove_prefix(p)
+    n = 0
+    for f in st.get('desktop', []):
+        if os.path.isfile(f):
+            os.remove(f)
+            n += 1
+    if n:
+        lines.append('Removed the menu entry and icons (%d files).' % n)
+    if any(ln.startswith('Left the') for ln in lines):     # changed since the check above
+        lines.append('The install record %s is kept.' % STATE)
+        ui.error('\n'.join(lines))
+        return 1
     os.remove(STATE)
-    print('Brandish 4 English removed.')
+    lines.append('Brandish 4 English is uninstalled.')
+    print('\n'.join(lines))
     return 0
 
 
@@ -219,7 +325,11 @@ def cmd_doctor(a):
         line('OK' if not bad else 'FAIL', 'install', '%s (%d files %s)' % (
             st['game_dir'], len(st['files']), 'verified' if not bad else 'PROBLEMS: ' + '; '.join(bad[:3])))
         ok = ok and not bad
-        line('OK' if os.path.exists(os.path.join(st['prefix'], wine.MARKER)) else 'info', 'Wine prefix', st['prefix'])
+        pst = owned.status(st['prefix'], wine.MARKER)
+        line({'ours': 'OK', 'foreign': 'FAIL'}.get(pst, 'info'), 'Wine prefix', st['prefix'] + {
+            'missing': ' (made on the first run)', 'empty': ' (made on the first run)',
+            'foreign': ' (not made by this installer - it is not used or changed)'}.get(pst, ''))
+        ok = ok and pst != 'foreign'
     return 0 if ok else 1
 
 
@@ -231,26 +341,32 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd')
     p = sub.add_parser('install', help='build the English game from your disc image or folder')
     p.add_argument('source', help='Brandish 4 disc image (.iso/.bin) or folder')
-    p.add_argument('--dest', help='game folder (default: %s)' % os.path.join(BASE, 'game'))
-    p.add_argument('--prefix', help='Wine prefix (default: %s)' % os.path.join(BASE, 'prefix'))
+    p.add_argument('--dest', metavar='DIR', help='game folder: new, empty or made by this installer (default: %s)'
+                   % DEFAULT_GAME)
+    p.add_argument('--prefix', metavar='DIR', help='Wine prefix: new, empty or made by this installer; the prefix of '
+                   'another program is refused (default: %s)' % DEFAULT_PREFIX)
     p.add_argument('--original-intro-speed', action='store_true',
                    help='keep the original prologue typing speed (default: 2x faster for the longer English)')
     p.add_argument('--no-wave', action='store_true',
                    help='do not copy the CD music (WAVE folder, about 360 MB); the default MIDI music still works')
     p.add_argument('--no-prefix', action='store_true', help='do not create the Wine prefix now (done on first run)')
     p.add_argument('--no-desktop', action='store_true', help='no menu entry / icon')
+    p.add_argument('--replace', action='store_true',
+                   help='when it is already installed elsewhere: install here and remove the old copy '
+                        '(saves are backed up first)')
     p = sub.add_parser('run', help='play')
     g = p.add_mutually_exclusive_group()
     g.add_argument('--window', action='store_true', help='play in a window')
     g.add_argument('--fullscreen', action='store_true', help='full screen (default with gamescope)')
     p.add_argument('--filter', default='nearest', choices=['nearest', 'linear', 'fsr', 'nis', 'pixel'],
                    help='gamescope upscaler (default nearest = sharp pixels)')
-    p.add_argument('--scale', type=int, default=0, help='gamescope output = 640x480 times N (default: fit the screen)')
+    p.add_argument('--scale', type=int, default=0, metavar='N', help='gamescope output = 640x480 times N (default: fit the screen)')
     p.add_argument('--no-gamescope', action='store_true', help='plain Wine (640x480 window unless --fullscreen)')
     p.add_argument('--safe', action='store_true', help='start the game with /SAFE (no music, no intro movie)')
     p.add_argument('--dry-run', action='store_true', help='only print what would be started')
     p.add_argument('game_args', nargs=argparse.REMAINDER, help='extra arguments for BR4_WIN.EXE after --')
-    p = sub.add_parser('uninstall', help='remove the game files, prefix and menu entry (saves are backed up)')
+    p = sub.add_parser('uninstall', help='remove the game folder, prefix and menu entry (only folders this installer '
+                       'made; saves are backed up)')
     p.add_argument('--purge', action='store_true', help='also delete the saves')
     p.add_argument('--keep-prefix', action='store_true', help='keep the Wine prefix')
     p.add_argument('--yes', action='store_true', help='do not ask')
