@@ -25,7 +25,8 @@ find "$APPDIR" -name __pycache__ -type d -prune -exec rm -rf {} +
 install -m 644 packaging/brandish4-en.desktop "$APPDIR/usr/share/applications/brandish4-en.desktop"
 install -m 644 packaging/brandish4-en.svg "$APPDIR/usr/share/icons/hicolor/scalable/apps/brandish4-en.svg"
 install -m 644 docs/brandish4-en.1 "$APPDIR/usr/share/man/man1/brandish4-en.1"
-install -m 644 README.md CREDITS.md CHANGELOG.md LICENSE LICENSE-TRANSLATION "$APPDIR/usr/share/doc/brandish4-en/"
+install -m 644 README.md CREDITS.md CHANGELOG.md LICENSE LICENSE-TRANSLATION docs/USER-GUIDE.md docs/USER-GUIDE.pdf \
+        "$APPDIR/usr/share/doc/brandish4-en/"
 cp packaging/brandish4-en.desktop packaging/brandish4-en.svg "$APPDIR/"
 cp packaging/brandish4-en.svg "$APPDIR/.DirIcon"
 cat > "$APPDIR/AppRun" <<'EOF'

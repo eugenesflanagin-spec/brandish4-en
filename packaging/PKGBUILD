@@ -42,5 +42,5 @@ package() {
   install -Dm644 docs/brandish4-en.1 "$pkgdir/usr/share/man/man1/brandish4-en.1"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 LICENSE-TRANSLATION "$pkgdir/usr/share/licenses/$pkgname/LICENSE-TRANSLATION"
-  install -Dm644 README.md CREDITS.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 README.md CREDITS.md CHANGELOG.md docs/USER-GUIDE.md docs/USER-GUIDE.pdf -t "$pkgdir/usr/share/doc/$pkgname/"
 }

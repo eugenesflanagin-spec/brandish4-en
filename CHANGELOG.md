@@ -35,6 +35,9 @@ First public version.
   independent private build (checked with `dev/export-english.py --reference` and a real install
   from the disc image).
 - Packaging: AppImage build script, Arch PKGBUILD draft, man page.
+- Player documentation: `docs/USER-GUIDE.md` and `docs/USER-GUIDE.pdf` (what you need, installing,
+  playing, display options, saves, updating, troubleshooting, uninstalling, what is still Japanese,
+  glossary); linked from the README and installed with the AppImage and the Arch package.
 - Safety: the game folder and the Wine prefix each get a marker file. Install writes only into a
   folder that is new, empty or marked; a non-empty folder without the marker (your own game copy,
   the Wine prefix of another program) is refused before anything in it is changed. Uninstall
