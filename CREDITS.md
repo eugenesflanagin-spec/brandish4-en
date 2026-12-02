@@ -49,4 +49,4 @@ interoperability (making the translation work); no part of the game's program is
 ## Takedown
 
 If you hold rights to Brandish 4 and want this project removed, say so on the project's issue
-tracker (link added at release) or write to eflanagin@pm.me and it will be taken down.
+tracker (https://github.com/eugenesflanagin-spec/brandish4-en/issues) or write to eflanagin@pm.me and it will be taken down.

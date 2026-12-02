@@ -38,7 +38,7 @@ Still in Japanese: pictures with Japanese text drawn into them (the title logo s
 
 | What | Why | Notes |
 |---|---|---|
-| The Brandish 4 Windows disc | the game itself | The 2005 re-release disc is the one checked. Other pressings are refused with a clear message; please report them on the project's issue tracker (link added at release). |
+| The Brandish 4 Windows disc | the game itself | The 2005 re-release disc is the one checked. Other pressings are refused with a clear message; please report them on the project's issue tracker (https://github.com/eugenesflanagin-spec/brandish4-en/issues). |
 | Python 3.8 or newer | runs the installer | standard library only, nothing to `pip install` |
 | Wine 9 or newer | runs the Windows game | your system Wine; no Wine is bundled |
 | A Japanese font | menus that are still Japanese | Noto Sans CJK JP or IPAGothic (any Japanese font works) |
@@ -118,7 +118,7 @@ The menu entry starts `brandish4-en` without a terminal. The first time, it asks
 - The English text is stored per line (file and line number) with a 12-character sha256 fingerprint of the Japanese line. The Japanese text itself is never stored; it comes from your disc at install time.
 - Small EXE changes are stored as "at this position, if the original bytes have this fingerprint, write this English text or these few code bytes".
 
-Fan translations are tolerated, not guaranteed legal. **Takedown on request:** if you are a rights holder and want this project taken down, say so on the project's issue tracker (link added at release) or write to eflanagin@pm.me and it will be removed.
+Fan translations are tolerated, not guaranteed legal. **Takedown on request:** if you are a rights holder and want this project taken down, say so on the project's issue tracker (https://github.com/eugenesflanagin-spec/brandish4-en/issues) or write to eflanagin@pm.me and it will be removed.
 
 ## Packages
 

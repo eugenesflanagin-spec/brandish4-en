@@ -6,7 +6,7 @@
 #                    .../archive/refs/tags/vX.Y.Z.tar.gz link; adjust it for other hosts)
 #   _tarball_sha256  sha256 of that release tarball (or let `updpkgsums` write it into sha256sums)
 # Until then makepkg stops at the download / checksum step on purpose.
-_repo_url="https://REPLACE-WITH-THE-REPOSITORY-URL/brandish4-en"
+_repo_url="https://github.com/eugenesflanagin-spec/brandish4-en"
 _tarball_sha256="REPLACE-WITH-THE-SHA256-OF-THE-RELEASE-TARBALL"
 
 pkgname=brandish4-en
