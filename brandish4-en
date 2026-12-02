@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+# Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
+"""brandish4-en launcher: finds the brandish4en package next to this script (source tree,
+AppImage) or in ../share/brandish4-en (system install) and runs its command line."""
+import os
+import sys
+
+here = os.path.dirname(os.path.realpath(__file__))
+for cand in (here, os.path.join(os.path.dirname(here), 'share', 'brandish4-en')):
+    if os.path.isdir(os.path.join(cand, 'brandish4en')):
+        sys.path.insert(0, cand)
+        break
+else:
+    sys.exit('brandish4-en: the brandish4en package was not found next to %s' % here)
+
+if sys.version_info < (3, 8):
+    sys.exit('brandish4-en needs Python 3.8 or newer')
+
+from brandish4en.cli import main  # noqa: E402
+
+sys.exit(main())

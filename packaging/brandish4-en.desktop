@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Brandish 4 (English)
+GenericName=Action RPG
+Comment=Install and play the Brandish 4 English fan translation (needs your own game disc)
+Exec=brandish4-en
+Icon=brandish4-en
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=Falcom;Brandish;RPG;

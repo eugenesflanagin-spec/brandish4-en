@@ -1,0 +1,132 @@
+.\" Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
+.TH BRANDISH4-EN 1 "2026-12-02" "brandish4-en 0.1.0" "User Commands"
+.SH NAME
+brandish4-en \- install and play the Brandish 4 English fan translation
+.SH SYNOPSIS
+.B brandish4-en
+.RI [ command ]
+.br
+.B brandish4-en install
+.I SOURCE
+.RB [ \-\-dest
+.IR DIR ]
+.RB [ \-\-prefix
+.IR DIR ]
+.RB [ \-\-original\-intro\-speed ]
+.RB [ \-\-no\-wave ]
+.RB [ \-\-no\-prefix ]
+.RB [ \-\-no\-desktop ]
+.br
+.B brandish4-en run
+.RB [ \-\-window | \-\-fullscreen ]
+.RB [ \-\-filter
+.IR nearest | linear | fsr | nis | pixel ]
+.RB [ \-\-scale
+.IR N ]
+.RB [ \-\-no\-gamescope ]
+.RB [ \-\-safe ]
+.RB [ \-\-dry\-run ]
+.RB [ \-\-
+.IR "GAME ARGS" ]
+.br
+.B brandish4-en uninstall
+.RB [ \-\-purge ]
+.RB [ \-\-keep\-prefix ]
+.RB [ \-\-yes ]
+.br
+.B brandish4-en doctor
+.SH DESCRIPTION
+.B brandish4-en
+builds the English version of Brandish 4 (Nihon Falcom, 1998, Windows) from the player's own
+game disc and runs it with the system Wine. The program contains no game data: it copies the disc
+files, checks them by sha256, replaces the Japanese text with the English line by line (each line
+is checked against a fingerprint of the Japanese it replaces) and patches the program in place.
+.PP
+Without a command, the game is started when it is installed; otherwise a dialog (zenity or
+kdialog) or a terminal prompt asks for the disc image and installs it.
+.SH COMMANDS
+.TP
+.BI install " SOURCE"
+SOURCE is a disc image (.iso or raw .bin) or a folder holding the disc contents or an installed
+copy. The game folder defaults to
+.IR ~/.local/share/brandish4-en/game ,
+the Wine prefix to
+.IR ~/.local/share/brandish4-en/prefix .
+Saves in the game folder are kept on reinstall.
+.RS
+.TP
+.B \-\-original\-intro\-speed
+keep the original prologue typing speed (default: twice as fast, for the longer English text)
+.TP
+.B \-\-no\-wave
+do not copy the CD music (about 360 MB); the default MIDI music still works
+.TP
+.B \-\-no\-prefix
+create the Wine prefix on the first run instead
+.TP
+.B \-\-no\-desktop
+no menu entry and icon
+.RE
+.TP
+.B run
+Start the game. With gamescope it runs at 640x480 and is scaled by a whole number to fill the
+screen. Without gamescope it plays in a 640x480 Wine window.
+.RS
+.TP
+.B \-\-window
+play in a window
+.TP
+.B \-\-fullscreen
+full screen, also without gamescope (Wine changes the display mode)
+.TP
+.BI \-\-filter " NAME"
+gamescope upscaler: nearest (default, sharp pixels), linear, fsr, nis, pixel
+.TP
+.BI \-\-scale " N"
+gamescope output size = 640x480 times N (default: fit the screen)
+.TP
+.B \-\-no\-gamescope
+plain Wine
+.TP
+.B \-\-safe
+pass /SAFE to the game (no music, no intro movie)
+.TP
+.B \-\-dry\-run
+print the command instead of starting it
+.RE
+.TP
+.B uninstall
+Remove the game folder, the Wine prefix, the menu entry and the icon. Saves are copied to
+.I ~/.local/share/brandish4-en/saves-backup-DATE
+first unless
+.B \-\-purge
+is given.
+.B \-\-keep\-prefix
+keeps the prefix,
+.B \-\-yes
+does not ask.
+.TP
+.B doctor
+Check Python, Wine (9 or newer), gamescope, the ja_JP.UTF-8 locale, a Japanese font, the dialog
+tools, and re-check every installed file.
+.SH ENVIRONMENT
+.TP
+.B XDG_DATA_HOME
+base of the default game folder, prefix, menu entry and icons (default ~/.local/share)
+.TP
+.B XDG_STATE_HOME
+run logs go to $XDG_STATE_HOME/brandish4-en (default ~/.local/state)
+.TP
+.B BRANDISH4_EN_NO_GUI
+when set, never open dialogs
+.SH FILES
+.TP
+.I ~/.local/share/brandish4-en/install.json
+install record (paths and the sha256 of every installed file)
+.SH NOTES
+Start a NEW GAME after installing: names come from the new-game templates, so saves made with the
+Japanese version keep Japanese names.
+.SH COPYRIGHT
+Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Installer and tools: GPL-3.0-or-later.
+English text: CC BY-NC 4.0. Brandish 4 is (C) Nihon Falcom Corporation; this project is not
+affiliated with Falcom.

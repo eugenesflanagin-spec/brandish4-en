@@ -1,0 +1,246 @@
+offset	length	orig	kind	value	group	label
+0x00d507	6	33e7278ca067	hex	909090909090	palette	Wine: always create the 8-bit DirectDraw palette
+0x09ede9	1	67586e98fad2	hex	03	intro-speed	intro typewriter 6 -> 3 ticks per glyph (VA 0x49f9e8 push 6 -> push 3)
+0x0aa27a	1	148de9c5a7a4	hex	78	code	enchant name box clear width 0x70 -> 0x78
+0x0aa9b4	1	148de9c5a7a4	hex	78	code	forge name box clear width 0x70 -> 0x78
+0x0c9e30	7	5554a510ace6	text	Bro	string	VA 0x4cb430
+0x0c9e39	9	826b73c4aa68	text	Sis	string	VA 0x4cb439
+0x0c9e42	7	27565ca636bb	text	Boss	string	VA 0x4cb442
+0x0c9e4b	6	b3be32d846a2	text	Ma'am	string	VA 0x4cb44b
+0x0cf7b8	25	f5eee4ce8051	text	Cost                %5dT	string	VA 0x4d13b8
+0x0cf7d4	25	b444d1b17ad1	text	Quantity             %5d	string	VA 0x4d13d4
+0x0cf7f0	16	ffa2cde8fe3b	text	 Type        %s	string	VA 0x4d13f0
+0x0cf800	11	62aca15270b7	text	Name    %s	string	VA 0x4d1400
+0x0cffe0	12	0a00985910c0	text	   Arena   	string	VA 0x4d1be0
+0x0cffec	12	a30094a8d35a	text	   Town    	string	VA 0x4d1bec
+0x0cfff8	12	c2dcfb9ffbdf	text	Labyrinth 2	string	VA 0x4d1bf8
+0x0d0004	12	1f87a724804c	text	Labyrinth 1	string	VA 0x4d1c04
+0x0d0010	12	48e5d25d1661	text	  Ruins 1  	string	VA 0x4d1c10
+0x0d001c	12	640cc385836d	text	  Ruins 2  	string	VA 0x4d1c1c
+0x0d0028	12	1329c3c4078c	text	  Ruins 3  	string	VA 0x4d1c28
+0x0d0034	12	17dd535ed37c	text	  Ruins 4  	string	VA 0x4d1c34
+0x0d0040	12	21caac8f5704	text	  Ruins 5  	string	VA 0x4d1c40
+0x0d004c	12	94049030a481	text	  Ruins 6  	string	VA 0x4d1c4c
+0x0d0058	12	774dbcaffd49	text	  Ruins 7  	string	VA 0x4d1c58
+0x0d0064	12	e0abc08f46b5	text	  Ruins 8  	string	VA 0x4d1c64
+0x0d0070	12	33e04c2572f6	text	  Ruins 9  	string	VA 0x4d1c70
+0x0d007c	12	3003e498df40	text	 Ruins 10  	string	VA 0x4d1c7c
+0x0d0088	12	2d4bc9cd0dc4	text	 Ruins 11  	string	VA 0x4d1c88
+0x0d0094	12	d7099072bd7c	text	 Ruins 12  	string	VA 0x4d1c94
+0x0d00a0	12	f3159ceefbc6	text	Waterway 1 	string	VA 0x4d1ca0
+0x0d00ac	12	757144586123	text	Waterway 2 	string	VA 0x4d1cac
+0x0d00b8	12	3a65ecc909f1	text	 Garden 1  	string	VA 0x4d1cb8
+0x0d00c4	12	7b4ba577a387	text	 Garden 2  	string	VA 0x4d1cc4
+0x0d00d0	12	b9588b9cea3a	text	 Garden 3  	string	VA 0x4d1cd0
+0x0d00dc	12	075b7b6b38de	text	 Garden 4  	string	VA 0x4d1cdc
+0x0d00e8	12	827f545de800	text	Fortress 1 	string	VA 0x4d1ce8
+0x0d00f4	12	9dba45e0f814	text	Fortress 2 	string	VA 0x4d1cf4
+0x0d0100	12	af15a1fed125	text	Fortress 3 	string	VA 0x4d1d00
+0x0d010c	12	19bdfe72ddc0	text	Fortress 4 	string	VA 0x4d1d0c
+0x0d0118	12	0343321b0d29	text	Sanctuary 1	string	VA 0x4d1d18
+0x0d0124	12	8dd818fdd979	text	Sanctuary 2	string	VA 0x4d1d24
+0x0d0130	12	40da25d0c877	text	  Womb 1   	string	VA 0x4d1d30
+0x0d013c	12	09dbdf84c34f	text	  Womb 2   	string	VA 0x4d1d3c
+0x0d0148	12	e832ed1df095	text	  Womb 3   	string	VA 0x4d1d48
+0x0d0154	12	7ba59df1c143	text	  Womb 4   	string	VA 0x4d1d54
+0x0d0160	12	ea113922b9f6	text	  Womb 5   	string	VA 0x4d1d60
+0x0d016c	12	8f92907eb767	text	 Temple 1  	string	VA 0x4d1d6c
+0x0d0178	12	752ba2aa1460	text	 Temple 2  	string	VA 0x4d1d78
+0x0d0184	12	33cc59eb9d63	text	   Altar   	string	VA 0x4d1d84
+0x0d0190	12	33cc59eb9d63	text	   Altar   	string	VA 0x4d1d90
+0x0d019c	12	e96028142dfe	text	 Oblivion  	string	VA 0x4d1d9c
+0x0d01a8	12	844e36b236cd	text	  Trials   	string	VA 0x4d1da8
+0x0d01b4	12	387227b9c76c	text	  Tomb 1   	string	VA 0x4d1db4
+0x0d01c0	12	e19048109660	text	  Tomb 2   	string	VA 0x4d1dc0
+0x0d01cc	12	a17182805074	text	  Tomb 3   	string	VA 0x4d1dcc
+0x0d01d8	12	e3fd7e496eb0	text	  Tomb 4   	string	VA 0x4d1dd8
+0x0d01e4	12	38842983fc45	text	  Tomb 5   	string	VA 0x4d1de4
+0x0d01f0	12	97262238178c	text	F Dev Room 	string	VA 0x4d1df0
+0x0d0200	15	ab90f9b6bbeb	text	     Whip     	string	VA 0x4d1e00
+0x0d020f	15	895bec9587df	text	     Rod      	string	VA 0x4d1e0f
+0x0d021e	15	42a7c5c8a5fe	text	    Sword     	string	VA 0x4d1e1e
+0x0d022d	15	67b98ae086b8	text	   Gauntlet   	string	VA 0x4d1e2d
+0x0d023c	15	10b0a3df2b36	text	   Bracelet   	string	VA 0x4d1e3c
+0x0d024b	15	54827ae36997	text	    Shield    	string	VA 0x4d1e4b
+0x0d025a	15	143020385001	text	 Breastplate  	string	VA 0x4d1e5a
+0x0d0269	15	bfe6a811e2d4	text	     Robe     	string	VA 0x4d1e69
+0x0d0278	15	07de6c6705f1	text	    Armor     	string	VA 0x4d1e78
+0x0d0287	15	014fc2130ea4	text	     Ring     	string	VA 0x4d1e87
+0x0d0296	13	23023bc17862	text	       Charm	string	VA 0x4d1e96
+0x0d02a5	13	44de2c9f894f	text	    Medicine	string	VA 0x4d1ea5
+0x0d02b4	13	cef5711da401	text	        Tool	string	VA 0x4d1eb4
+0x0d02c3	13	254a4a3a8bf5	text	      Amulet	string	VA 0x4d1ec3
+0x0d02d2	13	7555325a3f04	text	         Key	string	VA 0x4d1ed2
+0x0d02e1	13	289c75a5bb00	text	     Unknown	string	VA 0x4d1ee1
+0x0d02f0	15	24bd022de2ef	text	  Light Whip  	string	VA 0x4d1ef0
+0x0d02ff	15	1035de007af0	text	 Neutral Whip 	string	VA 0x4d1eff
+0x0d030e	15	0b358cbedfe7	text	  Dark Whip   	string	VA 0x4d1f0e
+0x0d031d	15	2d950703cc67	text	  Light Rod   	string	VA 0x4d1f1d
+0x0d032c	15	c22f799de09d	text	 Neutral Rod  	string	VA 0x4d1f2c
+0x0d033b	15	a2db9da2d5a6	text	   Dark Rod   	string	VA 0x4d1f3b
+0x0d034a	15	37a68d515eeb	text	 Light Sword  	string	VA 0x4d1f4a
+0x0d0359	15	37435f068017	text	Neutral Sword 	string	VA 0x4d1f59
+0x0d0368	15	f654dc5c0532	text	  Dark Sword  	string	VA 0x4d1f68
+0x0d0377	15	5a2499cc49f1	text	    Scarf     	string	VA 0x4d1f77
+0x0d0386	15	044c78ee780a	text	    Gloves    	string	VA 0x4d1f86
+0x0d0395	15	4ae9582541e1	text	   Bustier    	string	VA 0x4d1f95
+0x0d03a4	15	e5d695307b20	text	   Knuckle    	string	VA 0x4d1fa4
+0x0d03b3	15	e3cd5f9753ac	text	  Wristband   	string	VA 0x4d1fb3
+0x0d03c2	15	609032b59587	text	   Clothes    	string	VA 0x4d1fc2
+0x0d03d1	15	ca7671ba84ca	text	  Light Ring  	string	VA 0x4d1fd1
+0x0d03e0	15	eef7787ecb24	text	 Neutral Ring 	string	VA 0x4d1fe0
+0x0d03ef	15	5ddc7eff2800	text	  Dark Ring   	string	VA 0x4d1fef
+0x0d03fe	15	af8b487b05af	text	L.Breastplate 	string	VA 0x4d1ffe
+0x0d040d	15	2d5b92e5bc7a	text	N.Breastplate 	string	VA 0x4d200d
+0x0d041c	15	45838e2618ad	text	D.Breastplate 	string	VA 0x4d201c
+0x0d042b	15	66646db8b5a0	text	  Light Robe  	string	VA 0x4d202b
+0x0d043a	15	f785d2ec9d14	text	 Neutral Robe 	string	VA 0x4d203a
+0x0d0449	15	2d569231dcbc	text	  Dark Robe   	string	VA 0x4d2049
+0x0d0458	15	81b5ca4643e4	text	 Light Armor  	string	VA 0x4d2058
+0x0d0467	15	c9bce8671a2b	text	Neutral Armor 	string	VA 0x4d2067
+0x0d0476	15	5c4e602de988	text	  Dark Armor  	string	VA 0x4d2076
+0x0d0488	5	a664b07a6d66	text	Erth	string	VA 0x4d2088
+0x0d048d	5	d9b37e9ba6bd	text	Watr	string	VA 0x4d208d
+0x0d0492	5	608810211606	text	Fire	string	VA 0x4d2092
+0x0d0497	5	ddf707b9f8c5	text	Wind	string	VA 0x4d2097
+0x0d049c	5	4b8c00cac73f	text	Phan	string	VA 0x4d209c
+0x0d04a1	5	f3530b471723	text	Bolt	string	VA 0x4d20a1
+0x0d04a6	5	c5498a183cb0	text	Holy	string	VA 0x4d20a6
+0x0d04ab	5	da2e411014aa	text	Evil	string	VA 0x4d20ab
+0x0d0560	19	b892636b7ab6	text	      Reaver      	string	VA 0x4d2160
+0x0d0574	19	8b274c923e17	text	     Assassin     	string	VA 0x4d2174
+0x0d0588	19	77c3dc5b4bd4	text	 Treasure Hunter  	string	VA 0x4d2188
+0x0d059c	19	76b2d4379744	text	     Explorer     	string	VA 0x4d219c
+0x0d05b0	19	82f45de7c181	text	     Summoner     	string	VA 0x4d21b0
+0x0d05c4	19	8c6da56fa719	text	   Necromancer    	string	VA 0x4d21c4
+0x0d05d8	19	e0f1cb38d916	text	   Elementalist   	string	VA 0x4d21d8
+0x0d05ec	19	e4b2fb8be5ed	text	      Shaman      	string	VA 0x4d21ec
+0x0d0600	19	606d10b6f3ab	text	     Fighter      	string	VA 0x4d2200
+0x0d0614	19	f13c5fd1d62b	text	     Murderer     	string	VA 0x4d2214
+0x0d0628	19	bd343c9b3d5e	text	  Hunter Warrior  	string	VA 0x4d2228
+0x0d063c	19	4879978ca550	text	     Warlord      	string	VA 0x4d223c
+0x0d0650	19	9951016e7ed4	text	   Illusionist    	string	VA 0x4d2250
+0x0d0664	19	e4712b42a86a	text	    Sorceress     	string	VA 0x4d2264
+0x0d0678	19	e4712b42a86a	text	    Sorceress     	string	VA 0x4d2278
+0x0d068c	19	e4712b42a86a	text	    Sorceress     	string	VA 0x4d228c
+0x0d06a0	19	ab94d81bcea0	text	     Scholar      	string	VA 0x4d22a0
+0x0d06b4	19	ab94d81bcea0	text	     Scholar      	string	VA 0x4d22b4
+0x0d06c8	19	ab94d81bcea0	text	     Scholar      	string	VA 0x4d22c8
+0x0d06dc	19	ab94d81bcea0	text	     Scholar      	string	VA 0x4d22dc
+0x0d0f58	22	fc72a7bb74bf	text	Nothing unusual here.	string	VA 0x4d2b58
+0x0d0f76	19	48877dfb28bf	text	There is a switch.	string	VA 0x4d2b76
+0x0d0f94	25	3d1f2c0732dc	text	There is a magic circle.	string	VA 0x4d2b94
+0x0d0fb2	18	80f24f7ea3f6	text	The door is open.	string	VA 0x4d2bb2
+0x0d0fd0	29	64a28cc6e8b8	text	Doesn't seem to be trapped.	string	VA 0x4d2bd0
+0x0d0fee	22	20f6a9e7de8c	text	Looks like a pitfall.	string	VA 0x4d2bee
+0x0d100c	23	6bd53ef1fba7	text	Something is odd here.	string	VA 0x4d2c0c
+0x0d102a	17	6175001b550c	text	There is a hole.	string	VA 0x4d2c2a
+0x0d1048	8	c21859761414	text	A hole.	string	VA 0x4d2c48
+0x0d1066	16	e4626e7e77cd	text	It's very deep.	string	VA 0x4d2c66
+0x0d1084	16	d2dd3a95c7b6	text	A strange wall.	string	VA 0x4d2c84
+0x0d10a2	23	7b2c3ec72fe9	text	The wall has crumbled.	string	VA 0x4d2ca2
+0x0d10c0	16	0c08961e5e02	text	A magic circle.	string	VA 0x4d2cc0
+0x0d10de	19	5385ff74a02c	text	The chest is open.	string	VA 0x4d2cde
+0x0d10fc	17	9d45d8af6195	text	It's locked.	string	VA 0x4d2cfc
+0x0d111a	21	e4be4c9760b8	text	It isn't locked.	string	VA 0x4d2d1a
+0x0d1138	19	2a45484d1c44	text	A suspicious wall.	string	VA 0x4d2d38
+0x0d1156	21	41a2a5f7db69	text	Looks like a switch.	string	VA 0x4d2d56
+0x0d1174	23	c13485a21e3e	text	The wall is crumbling.	string	VA 0x4d2d74
+0x0d1192	26	d04d9a83bd82	text	You could crouch through.	string	VA 0x4d2d92
+0x0d11b0	21	65b2d25a1f15	text	It glows faintly.	string	VA 0x4d2db0
+0x0d11ce	26	289c97afe7de	text	Sturdy-looking iron bars.	string	VA 0x4d2dce
+0x0d11ec	21	8c1e892993d5	text	Looks like a coffin.	string	VA 0x4d2dec
+0x0d120a	20	b88f8cf44262	text	The coffin is open.	string	VA 0x4d2e0a
+0x0d1228	22	eecd4ef90471	text	The coffin is broken.	string	VA 0x4d2e28
+0x0d1246	19	abc452998f58	text	The light is lit.	string	VA 0x4d2e46
+0x0d1264	19	de53793ced70	text	The light is out.	string	VA 0x4d2e64
+0x0d1282	18	023112b63587	text	Spikes stick out.	string	VA 0x4d2e82
+0x0d12a0	21	1cd0c2ed78af	text	Water is seeping in.	string	VA 0x4d2ea0
+0x0d12be	21	dbcffd2464a1	text	Water is oozing out.	string	VA 0x4d2ebe
+0x0d12dc	20	6a3ed857eba3	text	Bubbles are rising.	string	VA 0x4d2edc
+0x0d12fa	20	45977c84d5a6	text	There is a current.	string	VA 0x4d2efa
+0x0d1318	27	0eff5e3169d8	text	Some brittle-looking wood.	string	VA 0x4d2f18
+0x0d1336	23	1b03918e1fd0	text	You can see far below.	string	VA 0x4d2f36
+0x0d1354	25	a875ff59ce2a	text	There is some mechanism.	string	VA 0x4d2f54
+0x0d1372	28	695537a755cf	text	The statue's mouth is open.	string	VA 0x4d2f72
+0x0d1390	26	f25594ff5897	text	There seems to be a wall.	string	VA 0x4d2f90
+0x0d13ae	21	c8c8166ebfb8	text	There is a pedestal.	string	VA 0x4d2fae
+0x0d13cc	16	713ed85a55e1	text	It is bubbling.	string	VA 0x4d2fcc
+0x0d13ea	14	6d1e797578af	text	Poison swamp!	string	VA 0x4d2fea
+0x0d1408	21	b53a9577365e	text	A rock is wedged in.	string	VA 0x4d3008
+0x0d1428	15	9566a67163d0	text	Unlocked!	string	VA 0x4d3028
+0x0d1446	20	c906d6d4787c	text	The poison is gone!	string	VA 0x4d3046
+0x0d1464	17	1cc0da0e69f6	text	Nothing happens.	string	VA 0x4d3064
+0x0d1482	21	1a4e40a0eb95	text	No need to drink it!	string	VA 0x4d3082
+0x0d14a0	25	898f426b9974	text	Healing still in effect!	string	VA 0x4d30a0
+0x0d14be	18	cfe4eb341b0b	text	Can't break this!	string	VA 0x4d30be
+0x0d14dc	17	651dc210e31b	text	Not enough MP!	string	VA 0x4d30dc
+0x0d14fa	11	34f3fb5d3035	text	A pitfall!	string	VA 0x4d30fa
+0x0d1518	16	c7ae8afaef3e	text	Can't use that!	string	VA 0x4d3118
+0x0d1536	30	6021b96227f6	text	Doesn't seem to be a pitfall.	string	VA 0x4d3136
+0x0d1554	23	b164868e8b30	text	Can't summon here!	string	VA 0x4d3154
+0x0d1572	11	ace89c1d4c28	text	No effect!	string	VA 0x4d3172
+0x0d1590	29	d4f02dfc4b64	text	Needs all of your max MP!	string	VA 0x4d3190
+0x0d15ae	30	0f2f3622a3fd	text	The Soulseal Amulet shattered	string	VA 0x4d31ae
+0x0d15cc	23	10fdeea36ead	text	Can't drop it here!	string	VA 0x4d31cc
+0x0d15ea	21	f21ddd679b62	text	The chest is closed!	string	VA 0x4d31ea
+0x0d1608	19	f8a33becda51	text	It's locked!	string	VA 0x4d3208
+0x0d1626	15	7e09038f687f	text	It won't open!	string	VA 0x4d3226
+0x0d1644	21	84df4923e96f	text	The chest is empty!	string	VA 0x4d3244
+0x0d1662	21	deb2e40e495e	text	Your pack is full!	string	VA 0x4d3262
+0x0d1680	14	a714688b4ceb	text	It won't fit!	string	VA 0x4d3280
+0x0d169e	17	4563b1feefc3	text	Level up!	string	VA 0x4d329e
+0x0d16bc	15	e14d407f152b	text	Wrong key!	string	VA 0x4d32bc
+0x0d16da	27	93536c29b138	text	Can't put that in a chest!	string	VA 0x4d32da
+0x0d16f8	20	44228a165767	text	There's no keyhole.	string	VA 0x4d32f8
+0x0d1716	21	bcb39ee2b438	text	You can't drop that!	string	VA 0x4d3316
+0x0d1734	27	3c83d185ec98	text	Sealed by some power!	string	VA 0x4d3334
+0x0d1752	15	2d97a7a506d8	text	It's cursed!	string	VA 0x4d3352
+0x0d1770	10	8a5d54ca736c	text	It broke.	string	VA 0x4d3370
+0x0d178e	17	d98bd2400bb8	text	Still in effect!	string	VA 0x4d338e
+0x0d17ca	27	dfb14aaf03dd	text	Seems to be trapped.	string	VA 0x4d33ca
+0x0d17e8	19	0797828ef1ea	text	It isn't locked.	string	VA 0x4d33e8
+0x0d1806	16	c9deaae59a1a	text	Can't close it!	string	VA 0x4d3406
+0x0d1824	23	ad7fb40da7c3	text	Can't summon any more!	string	VA 0x4d3424
+0x0d1842	25	19578d70aee1	text	Alignment doesn't match!	string	VA 0x4d3442
+0x0d1860	27	cd680643bf3f	text	Choose a warp destination.	string	VA 0x4d3460
+0x0d187e	25	892325dbca0b	text	Choose a target point.	string	VA 0x4d347e
+0x0d189c	24	2effd2d3bf3f	text	You haven't been there!	string	VA 0x4d349c
+0x0d18ba	27	bebbdf9ba7ac	text	You can't enter that spot!	string	VA 0x4d34ba
+0x0d18d8	29	1179b9c96bc1	text	You can't move there!	string	VA 0x4d34d8
+0x0d18f8	36	2ea8a15a1eda	text	[Q.LOAD]\nLoad the game?	string	VA 0x4d34f8
+0x0d1920	36	b4405b94f3f5	text	[Q.SAVE]\nSave the game?	string	VA 0x4d3520
+0x0d1948	25	092d6ccf6992	text	Could not save.	string	VA 0x4d3548
+0x0d1970	17	5757cfd13c08	text	Game saved.	string	VA 0x4d3570
+0x0d1998	33	0921c2edac13	text	[Q.LOAD] is disabled here.	string	VA 0x4d3598
+0x0d19c0	33	45dd9cdb27a1	text	[Q.SAVE] is disabled here.	string	VA 0x4d35c0
+0x0d19e8	18	b3c4756c60b0	text	Not allowed here.	string	VA 0x4d35e8
+0x0d1a10	19	e82313b70f04	text	GAME OVER	string	VA 0x4d3610
+0x0d1a38	19	8a4596732533	text	Level up!	string	VA 0x4d3638
+0x0d8bb4	19	a9aa147f25d6	text	Defense   %2d+ %2d	string	VA 0x4da7b4
+0x0d8bc8	19	e3784ffcfc3b	text	Attack    %2d+ %2d	string	VA 0x4da7c8
+0x0d8bdc	10	280e2ac935d2	text	Cost %5dT	string	VA 0x4da7dc
+0x0d8be8	27	2d94c8663600	text	Cost             ????????T	string	VA 0x4da7e8
+0x0d8c04	25	090f26577512	text	Uses                 %5d	string	VA 0x4da804
+0x0d8ca8	15	2038617f939e	text	Unknown Item	string	VA 0x4da8a8
+0x0d8ec4	7	a0811ad1d14d	text	DEF	string	VA 0x4daac4
+0x0d8ecc	7	0d2b046865f7	text	STR	string	VA 0x4daacc
+0x0d8ed4	7	91c65447fd14	text	INT	string	VA 0x4daad4
+0x0d8edc	10	079e59fbb070	text	Earth Def	string	VA 0x4daadc
+0x0d8ee8	10	3f47fa7cdc3f	text	Water Def	string	VA 0x4daae8
+0x0d8ef4	9	ca2fecbaa3c7	text	Fire Def	string	VA 0x4daaf4
+0x0d8f00	9	edbaed613995	text	Wind Def	string	VA 0x4dab00
+0x0d8f0c	12	7f819feb129d	text	Phantom Def	string	VA 0x4dab0c
+0x0d8f18	12	9a6a292ecc2a	text	Thunder Def	string	VA 0x4dab18
+0x0d8f24	9	468069be40bb	text	Holy Def	string	VA 0x4dab24
+0x0d8f30	11	46ff05ea72bd	text	Unholy Def	string	VA 0x4dab30
+0x0d8f70	15	5f6da11c677b	text	%s increased.	string	VA 0x4dab70
+0x0ddff0	19	c34cee5efe07	text	Defense %2d  + %2d	string	VA 0x4dfbf0
+0x0de004	19	a8bd75e6921b	text	Attack  %2d  + %2d	string	VA 0x4dfc04
+0x0e051c	11	fa17e614e20e	text	Medals %8d	string	VA 0x4e211c
+0x0e0528	12	e10ae0f03ee7	text	Jin     %8d	string	VA 0x4e2128
+0x0e0534	11	795f28501a6d	text	Money  %8d	string	VA 0x4e2134
+0x0e0540	30	5882d7d427ae	text	Atk Attr        %s        %2d	string	VA 0x4e2140
+0x0e05b8	16	f3bdb8da7913	text	Defense     %3d	string	VA 0x4e21b8
+0x0e05c8	17	7737c2375285	text	Magic Power  %3d	string	VA 0x4e21c8
+0x0e05dc	16	e7cd34402789	text	Attack      %3d	string	VA 0x4e21dc

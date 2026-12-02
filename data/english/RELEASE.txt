@@ -1,0 +1,4 @@
+Brandish 4 English data, exported 2026-12-02
+message rows: itemlist 266, mess00 389, mess02 240, mess11 126, mess13 80, mess20 202
+names: 3751 fields
+EXE: 241 strings, 4 code patches

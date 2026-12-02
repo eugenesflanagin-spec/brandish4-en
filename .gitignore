@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+*.AppImage
+# never commit game files or private translation material
+*.iso
+*.bin
+*.cue
+*.EXE
+*.exe
+*.LIB
+*.HDR
+*._sy

@@ -1,0 +1,143 @@
+Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under the GNU GPL v3.0 or later (installer and tools) and CC BY-NC 4.0 (English translation text).
+
+This covers the translation and the tools only. Brandish 4 is (C) Nihon Falcom Corporation. This is an unofficial fan project and is not affiliated with or endorsed by Nihon Falcom.
+
+# Brandish 4 English
+
+An English fan translation of **Brandish 4: Nemureru Kami no Tou** (Nihon Falcom, 1998, Windows 95/98), with a Linux installer and launcher that runs the game under Wine.
+
+## In plain words
+
+- You need **your own copy of the game**: the Brandish 4 Windows disc, as a disc image (`.iso`) or as a folder.
+- This project contains **no game files**. The installer reads your disc, checks it, and builds the English version on your computer. Nothing is downloaded.
+- Three commands:
+
+  ```
+  brandish4-en install ~/Games/brandish_4.iso   # build the English game from your disc
+  brandish4-en run                              # play
+  brandish4-en doctor                           # check Wine, fonts and the install
+  ```
+
+- Or start `brandish4-en` with no command (or from your applications menu). It asks for the disc image the first time and starts the game after that.
+- Start a **NEW GAME**. Character names come from the new-game files, so saves made with the Japanese version keep Japanese names.
+
+## What is in English
+
+The text of the game is being translated in parts. `data/english/RELEASE.txt` lists exactly what this release contains. Right now:
+
+- **Dialog:** the early tower and town, Quien's opening, the arena and tavern, the stone tablets and signboards, all NEW GAME prologues and all 14 endings.
+- **Items:** all item names and item descriptions, the item window and the STATUS screen (classes, elements, area names).
+- **Names:** speakers, the heroes and monsters.
+- **Messages:** the one-line messages at the bottom of the screen (examining walls, doors and chests, quick save and load, level up).
+
+Still in Japanese: dialog in the middle and late game (being translated), menus, a few short pop-ups, and pictures with Japanese text drawn into them (title logo subtitle, credits, some icons). The installer needs a Japanese font so this text shows correctly.
+
+## What you need
+
+| What | Why | Notes |
+|---|---|---|
+| The Brandish 4 Windows disc | the game itself | The 2005 re-release disc is the one checked. Other pressings are refused with a clear message; please report them. |
+| Python 3.8 or newer | runs the installer | standard library only, nothing to `pip install` |
+| Wine 9 or newer | runs the Windows game | your system Wine; no Wine is bundled |
+| A Japanese font | menus that are still Japanese | Noto Sans CJK JP or IPAGothic (any Japanese font works) |
+| The `ja_JP.UTF-8` locale | Japanese code page for Wine | Arch: enable it in `/etc/locale.gen`, run `locale-gen`. Debian/Ubuntu: `sudo dpkg-reconfigure locales`. Fedora: `glibc-langpack-ja` |
+| gamescope (optional) | sharp full-screen scaling | without it the game plays in a 640x480 window |
+| zenity or kdialog (optional) | dialogs when started from the menu | without them the terminal is used |
+
+`brandish4-en doctor` checks all of this.
+
+## Install
+
+```
+brandish4-en install SOURCE [--dest DIR] [--prefix DIR] [--original-intro-speed] [--no-wave] [--no-prefix] [--no-desktop]
+```
+
+`SOURCE` is your disc image (`.iso`, or a raw `.bin`) or a folder: a mounted disc, a copy of the disc, or a game folder installed from it.
+
+What happens, step by step:
+
+1. The installer finds `BR4_WIN.EXE` and the data archives on your disc and copies the game files to the game folder (about 60 MB, plus about 360 MB of CD music if your disc has the WAVE folder). Every file is checked by its sha256 against the known disc.
+2. It reads the Japanese text from your files, in memory, and swaps in the English line by line. Each English line carries a short fingerprint of the Japanese line it replaces, so a different disc version is noticed instead of producing garbled text.
+3. It rebuilds the text archive, patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text) and writes the English names into the new-game files.
+4. It checks the result against the release (sha256), then creates a Wine prefix with Japanese settings and a menu entry. The icon comes from your own `BR4_WIN.EXE`.
+
+Options:
+
+- `--dest DIR`: game folder (default `~/.local/share/brandish4-en/game`). Must be empty or an earlier install. Your saves (`save/`) are kept when you reinstall.
+- `--prefix DIR`: Wine prefix (default `~/.local/share/brandish4-en/prefix`).
+- `--original-intro-speed`: keep the original prologue typing speed. The English prologue has about twice as many letters as the Japanese, so by default it types twice as fast.
+- `--no-wave`: do not copy the CD music (the disc's WAVE folder, about 360 MB). The game's default MIDI music still works; only the "WAVE" music option stays off.
+- `--no-prefix`: do not create the Wine prefix now; the first `run` does it.
+- `--no-desktop`: no menu entry and icon.
+
+## Play
+
+```
+brandish4-en run [--window | --fullscreen] [--filter nearest|linear|fsr|nis|pixel] [--scale N] [--no-gamescope] [--safe] [--dry-run] [-- GAME ARGS]
+```
+
+- With gamescope (default): the game runs at its real 640x480 and is scaled up by a whole number (2x, 3x ...) to fill the screen, with sharp pixels.
+- `--window`: a window instead of full screen. `--fullscreen`: full screen (also without gamescope).
+- `--filter`: how gamescope scales. `nearest` (default) keeps sharp pixels; `linear`, `fsr` and `nis` are smoother.
+- `--scale N`: fixed scale factor instead of "fit the screen".
+- `--no-gamescope`: plain Wine. The game then plays in a 640x480 Wine window (or full screen with `--fullscreen`).
+- `--safe`: starts the game with its own `/SAFE` switch (no music, no intro movie) if something hangs at start-up.
+- `--dry-run`: only print the command that would be started.
+
+A log of every run is written to `~/.local/state/brandish4-en/`.
+
+## Uninstall and checks
+
+```
+brandish4-en uninstall [--purge] [--keep-prefix] [--yes]
+brandish4-en doctor
+```
+
+`uninstall` removes the game folder, the Wine prefix, the menu entry and the icon. Your saves are copied to `~/.local/share/brandish4-en/saves-backup-<date>/` first, unless you add `--purge`. `doctor` checks Wine, gamescope, the locale, the font and re-checks every installed file.
+
+## How this stays legal (as far as a fan translation can)
+
+- The repository and the packages contain **only our own work**: the installer, our own tools for the game's file formats, and the English text.
+- They contain **no Falcom data**: no game files, no program code from the game, no Japanese script text, no graphics, no music, and no patch file that could rebuild game data.
+- The English text is stored per line (file and line number) with a 12-character sha256 fingerprint of the Japanese line. The Japanese text itself is never stored; it comes from your disc at install time.
+- Small EXE changes are stored as "at this position, if the original bytes have this fingerprint, write this English text or these few code bytes".
+
+Fan translations are tolerated, not guaranteed legal. **Takedown on request:** if you are a rights holder and want this project taken down, open an issue or write to eflanagin@pm.me and it will be removed.
+
+## Packages
+
+- **AppImage:** `packaging/build-appimage.sh` builds `dist/Brandish4-English-<version>-x86_64.AppImage` (needs `appimagetool`). The AppImage contains only this project; it uses the system's Python 3 and Wine.
+- **Arch Linux:** `packaging/PKGBUILD` (draft for the AUR).
+- **From the source tree:** run `./brandish4-en` directly; nothing needs to be built.
+
+## Updating the English data (for the translator)
+
+`dev/export-english.py --project <private translation tree>` regenerates `data/` from the translator's working files. It writes only ASCII files (so no Japanese can leak), replaces each Japanese line by its fingerprint, then runs the installer's own build on the original disc files and records the expected result in `data/english/expected-output.sha256`.
+
+`dev/selftest.py DISC.iso` checks the format code against a disc without writing anything: every archive repacks identically, every compressed member round-trips, every message file rebuilds byte-identically without English and keeps all its pointers with synthetic English of other lengths, and the English build matches the release.
+
+## Licence
+
+- Installer, launcher and tools: GNU General Public License v3.0 or later, see [LICENSE](LICENSE).
+- English translation text (`data/english/`): Creative Commons Attribution-NonCommercial 4.0, see [LICENSE-TRANSLATION](LICENSE-TRANSLATION).
+- Brandish 4 itself, its text, graphics, music and program, belong to Nihon Falcom Corporation and are not covered by these licences.
+
+## Credits
+
+- **Nihon Falcom** for Brandish 4. Please support Falcom's current games.
+- **Gu4n** for the earlier partial English translation of Brandish 4 ([gu4n.github.io/br4](https://gu4n.github.io/br4)). Their public pages were read for reference (a few name spellings); no files were copied.
+- **78514.com** for the Brandish 4 maps ([78514.com/br4](http://78514.com/br4)) and **magami** for the Brandish 4 walkthrough (magami.cocolog-nifty.com), used to check names, places and context.
+- **XSEED Games** for the English localization of *Brandish: The Dark Revenant*, used where the same terms appear.
+- Falcom's own English spellings from the Brandish 4 manual and the game always come first.
+- **How the translation was made:** the English text was written by Claude, an AI model by Anthropic, working under the owner's direction. It was translated line by line against a fixed glossary (Falcom's spellings first), not with a machine-translation engine, and every line passes automatic checks for control codes, line widths and the game's size limits. The owner chose the style and tests it in the game. Corrections are welcome.
+- See [CREDITS.md](CREDITS.md) for details.
+
+## Words used here
+
+- **Disc image (.iso):** a single file that holds a copy of a CD.
+- **Wine:** runs Windows programs on Linux.
+- **Wine prefix:** a folder that acts as one private Windows installation for Wine.
+- **gamescope:** a small program that shows a game in its own window or full screen and scales it up.
+- **Integer scaling:** making every game pixel exactly 2, 3 or 4 screen pixels wide, so the picture stays sharp.
+- **Locale / code page:** the language settings of the system; the game expects the Japanese one (code page 932).
+- **sha256 / fingerprint:** a short code computed from a file or text; the same input always gives the same code, so it shows whether two things are identical without storing them.

@@ -1,0 +1,127 @@
+id	orig	english
+1	2dc29f05bcad	{speaker:06}You're awake.{wait}{col:04}{speaker:00}Saphire! Are you all right? Weren't{n}you hurt...?{wait}{col:07}{speaker:06}What's wrong, {chr:00}? You{n}look so frightened... Did you have a{n}bad dream?{wait}{col:04}{speaker:00}A dream...? What's going on?{wait}{col:07}{speaker:06}Climbing the tower all by{n}yourself... I knew {chr:00}{n}needed me by her side.{wait}{n}I'll keep watch for now, so get some{n}rest.
+2	a46341ea3ff8	{speaker:06}Now, sleep well and rest away your{n}weariness...{wait}{col:04}{speaker:00}Okay...{n}........{col:07}
+3	102e2b4f7b5a	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(But... oh... I'm so sleepy...)
+4	d0559326d4f8	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(Saphire was...){wait}{n}(...taken away...){wait}{n}(............){col:07}
+5	f235f331eee4	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(Saphire was...){wait}{n}(...taken away...){wait}{n}(............){wait}{n}(The one who took her...){wait}{n}(...was... who...?){wait}{n}(............){wait}{n}(That was...!){wait}{n}Xanon! Yes, now I remember. I fell{n}under his spell... But I won't be{n}fooled again.{col:07}
+6	3da6677a0dcb	{name:Voice}Ha ha ha ha ha!{wait}{n}Well done, escaping my spell. As I'd{n}expect of one granted the power of{n}God.{wait}{n}But this tide cannot be stopped.{wait}{n}If you wish to see the true god{n}awaken, climb your way up to me.
+7	da00e96e38f5	{speaker:06}You're awake.{wait}{col:04}{speaker:00}Saphire! What are you doing here...?{wait}{col:07}{speaker:06}What's wrong, {chr:00}? You{n}look so frightened... Did you have a{n}bad dream?{wait}{col:04}{speaker:00}A dream...? I'm sure I was...{wait}{col:07}{speaker:06}Let's give up this training and go{n}back to the village.{wait}{n}It was impossible from the start.{n}Come on, let's go home.{wait}{col:04}{speaker:00}I can't go back yet.{wait}{col:07}{speaker:06}It's too much for you,{n}{chr:00}. You'd better go home{n}soon.{wait}{n}And then turn down the title of{n}Priestess of the Dawn. I'll become{n}priestess in your place...{wait}{n}It should have been me from the{n}start, anyway...{wait}{col:04}{speaker:00}That's cruel... Saphire, that's{n}cruel.{wait}{col:07}{speaker:06}Naming you was a mistake,{n}{chr:00}.{wait}{n}Go home. Right now...{wait}{col:04}{speaker:00}Saphire would never say such a{n}thing.{wait}{n}Who are you? You're not the real{n}Saphire, are you?{wait}{col:07}{speaker:06}You're the one saying strange{n}things, {chr:00}.{wait}{n}It must be this tower. We never{n}should have come.{wait}{n}Now, go home.{wait}{col:04}{speaker:00}No.{wait}{col:07}{speaker:06}Go home!!{wait}{n}Go back!{wait}{col:04}{speaker:00}I knew it, you're not Saphire!{wait}{n}Who? Who are you!?{wait}{col:07}{speaker:06}Hee hee hee hee hee...{wait}{n}Ah ha ha ha ha ha...
+8	edc9a0dbe562	{name:Voice}Ha ha ha ha ha!{wait}{n}So that was not enough to fool you{n}after all.{wait}{col:04}{speaker:00}That voice... Xanon! It's you!{wait}{col:07}{name:Xanon}Indeed.{wait}{n}As I'd expect of one granted the{n}power. But no one can stop this tide{n}now.{wait}{col:04}{speaker:00}Where did you take Saphire!?{n}Please... give Saphire back!{wait}{col:07}{name:Xanon}You would do better not to see her.{wait}{col:04}{speaker:00}Why?{wait}{col:07}{name:Xanon}Do you think all of that was an{n}illusion? Even an illusion needs{n}something to start from.{wait}{n}What Saphire said just now... I{n}merely drew out the words hidden in{n}her heart.{wait}{col:04}{speaker:00}That's a lie... it's a lie! I{n}can't... I can't believe that!{wait}{col:07}{name:Xanon}Believe it or not, as you like. But{n}the darkness in people's hearts is{n}real.{wait}{n}Leave the Tower of God at once. It{n}is for your own good.{wait}{n}Ha ha ha ha ha ha ha ha...
+9	95ac8be0574e	{col:04}{speaker:00}Where... am I?{col:07}
+10	1108d15f0088	{name:Voice}This is the place called the Temple{n}of Time.{wait}{col:04}{speaker:00}Who's there? ...Xanon, isn't it?{wait}{col:07}{name:Xanon}Indeed.{wait}{n}I need a little time, you see.{n}Forgive me, but I have sent you back{n}to where you began.{wait}{n}Take your time climbing back. By the{n}time you reach me, all will be{n}ready.{wait}{col:04}{speaker:00}Give Saphire back! You're the one{n}who took Saphire away, aren't you!?{wait}{col:07}{name:Xanon}Hu hu hu hu hu hu hu... Who knows.{n}If you want to find out, come.{wait}{n}I'll be waiting.
+11	7d3b894f7f47	{speaker:06}You're awake.{wait}{col:04}{speaker:00}Saphire! How... are you here?{wait}{col:07}{speaker:06}What's wrong, {chr:00}? You{n}look so frightened... Did you have a{n}bad dream?{wait}{col:04}{speaker:00}A dream...? What's going on?{wait}{col:07}{speaker:06}Climbing the tower all by{n}yourself... I knew {chr:00}{n}needed me by her side.{wait}{n}I'll keep watch for now, so get some{n}rest.
+12	102e2b4f7b5a	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(But... oh... I'm so sleepy...)
+13	41a474b63c66	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(Saphire was...){wait}{n}(...in the Garden...){wait}{n}(............)
+14	4fbf92ba6fbd	{col:04}{speaker:00}(Something's... wrong.){wait}{n}(Saphire was...){wait}{n}(...in the Garden...){wait}{n}(............){wait}{n}(Only I was dropped...){wait}{n}(...and after that...?){wait}{n}(...the Fortress...){wait}{n}(The Sanctuary...!){wait}{n}Xanon! Yes, now I remember. I fell{n}under his spell... But I won't be{n}fooled again.
+15	98745640ff0e	{name:Man}Hey, you're awake. You're one lucky{n}so-and-so.{wait}{n}If I hadn't come along, you'd be{n}dead by now.{wait}{n}Me? I'm with the Survey Corps. And{n}you?{wait}{clr}{chr:00}, huh? You with the{n}Nubial faith?{wait}{n}What, you've lost your memory? You{n}don't remember anything but your{n}name? Seriously...{wait}{n}Well, if you're in this tower,{n}you're either Survey Corps or a{n}missionary.{wait}{n}...Hm? That's a dangerous-looking{n}thing hanging at your hip.{wait}{n}Clergy don't carry things like that.{n}So maybe you're in my line of work.{wait}{n}Probably got jumped by a monster and{n}hit your head. It'll come back to{n}you.{wait}{n}Well then. Sorry, but I've got to{n}get going.{wait}{n}Work. I've got to head upstairs for{n}the survey.{wait}{n}Don't worry. With that thing at your{n}hip, you won't die around here.{wait}{n}There's a town underground. Head{n}straight there. See ya.
+16	0a5495193f1f	{speaker:02}P-pardon me. You're wearing a hood,{n}but... you are human, aren't you?{wait}{n}Phew, what a relief. All I've met{n}are monsters...{wait}{n}Ow... Oh, excuse me.{wait}{n}Finally meeting a person, I relaxed,{n}and the wound a monster gave me{n}started to hurt...
+17	f6bf1bd7b012	{col:06}{name: }You handed over a Life Potion.{wait}{n}{col:07}{speaker:02}Oh, are you sure? To meet such human{n}warmth in this cutthroat tower...{wait}
+18	4ccbdee495ed	{speaker:02}I'll manage somehow. Still, this{n}tower is crawling with monsters.{wait}
+19	0b4d3667e965	{speaker:02}Forgive me for not introducing{n}myself. My name is Garahad.{wait}{n}I'm here investigating the precious{n}cultural heritage of this tower. Are{n}you with the Survey Corps as well?{wait}{n}Eh? You've lost your memory, and all{n}you recall is the name{n}{chr:00}?{wait}{n}If you were in this tower, you must{n}have ties to either the state's{n}Survey Corps or the Church.{wait}{n}What? The Survey Corps rescued you?{n}Then perhaps you're with the{n}Church...{wait}{n}Don't you think it's wrong for the{n}Church and the state to keep such a{n}precious heritage all to themselves?{wait}{n}This tower is a legacy left to us by{n}the people of the past.{wait}{n}It must be properly understood and{n}properly put to use.{wait}{n}Well then, I'll be on my way...
+20	bedb0f804400	Waaaaahhh...
+21	d64513ca82dc	Oh my. We meet again.{wait}{n}Er, now, if I recall, you are...
+22	90c35e9d0c2e	Aiee-eee!!
+23	f840817472ce	{name:Referee}Here comes the big favorite! His{n}flying kick splits the sky,{wait}{n}his roaring fists reach the speed of{n}light!{wait}{n}Top-class moves, top-class power!{n}He's the child of combat himself,{n}the one and only Cardo-Kin!{wait}
+24	986285ce7b8d	{name:Referee}A 13-year-old magic girl fighting to{n}pay for her pet's upkeep.{wait}{n}Don't let looks deceive you. Her{n}sorcery is top class. Her name is{n}Yonyon!{wait}
+25	338ee74e8a48	{name:Referee}Where on earth did it come from?{wait}{n}A creature of unknown origin, caught{n}by the Survey Corps in the Tower of{n}God.{wait}{n}Despite its looks, a beast with all{n}the fighting power it needs: the{n}shapeless life-form Myu!{wait}
+26	9decb6a1a3e8	{name:Referee}Shunned by his fellows for his rare{n}talent and dangerous act,{wait}{n}driven from show business, he had no{n}choice but to become a fighter.{wait}{n}A former street performer from the{n}great nation to the southeast: Genbu{n}the Uncanny!{wait}
+27	cb9da9dd793a	{name:Referee}A mysterious stone found in the{n}Temple of Time.{wait}{n}Carved with a sword crest, it held{n}an ancient djinn sealed within.{wait}{n}And the djinn wields the infamous{n}cursed blade: the Galian Sword!{wait}
+28	16c1b5e0edc5	{name:Referee}A golden monster born when{n}Hammerheads caught in the ruins were{n}fed Jin.{wait}{n}Dangerous unless fed plenty. The{n}pride of the Ka'lua Sorcerers'{n}Guild: the Golden Hammer!{wait}
+29	98846244d10f	{name:Referee}A swordswoman from a desert land.{wait}{n}A powerhouse who wields with ease a{n}halberd that would make grown men{n}scream.{wait}{n}Named for her beautiful eyes and{n}hair: Matilda the Amber!{wait}
+30	08f6e1cb3ccf	{name:Referee}Dalles... the legendary fighting art{n}handed down by a fierce tribe hidden{n}deep in the great forest.{wait}{n}Within that tribe, he is hailed as{n}the man who mastered Dalles: Bal{n}Rosa!{wait}
+31	39304dad57a5	{name:Referee}A nun from a faraway foreign land,{n}who says she defeats her foes to{n}save their souls.{wait}{n}The red of her habit is said to be{n}the blood of martyrs. Sister Angela!{wait}
+32	490c8c5abe2b	{name:Referee}A man whose name thundered far and{n}wide as an assassin. Snake-like, he{n}never lets a target escape.{wait}{n}The countless killing arts drilled{n}into him leave not a single opening.{n}The wonder of the East, Onyabhan!{wait}
+33	0547d63ada58	{name:Referee}Round {num:00,01}, fight!
+34	79879fcbe7f6	{name:Referee}{chr:00} clears round {num:00,01}! Will{n}you keep fighting!?{n}
+35	c2c18e93acd9	{name:Referee}Way to go, {chr:00}! Who on{n}earth will be next!?
+36	742270cc4255	{name:Referee}Calling it quits, {chr:00}?{n}Out of stamina, by the looks of it!{n}Come challenge us again!!
+37	f4ec041b19b7	{name:Referee}We have a new champion! The name is{n}{chr:00}!! Keep those hot{n}fights coming!
+38	5399b244509d	{name:Referee}What's this, {chr:00}? Out of{n}stamina? An injury, perhaps? What an{n}unexpected finish!
+39	136ea6640246	{name:Referee}I knew it! Champion {chr:00}{n}takes the title yet again!
+40	1e7611418675	{speaker:06}Well, look who's back. The weakling.{wait}{speaker:05}Father, even if it's true, you{n}shouldn't say that. It's cruel.{wait}{n}Oh, I'm sorry. There's no prize{n}money. Please try again.
+41	7fca0908e76c	{speaker:06}Hmm, not bad at all.{wait}{speaker:05}Congratulations. Here is your prize{n}money. Please accept it.{wait}{clr}{col:06}{name: }Received {num:00,FF} Medals.{col:07}
+42	ac672843518a	{speaker:06}Wh-why, I never...{wait}{speaker:05}Th-that's amazing. You beat that{n}fighter.{wait}{n}Here is your prize money. Please{n}accept it.{wait}{col:06}{name: }Received {num:00,FF} Medals.{wait}{col:07}{speaker:06}...but really i'm the stronger one,{n}you know...
+43	8bef21c89abd	{speaker:06}Hmmm.{wait}{speaker:05}Impressive. We were expecting great{n}things from you.{wait}{n}Here is your prize money. Please{n}accept it.{wait}{col:06}{name: }Received {num:00,FF} Medals.{wait}{col:07}{speaker:06}...next time i'll fight you{n}myself...
+44	3a03b4af9e90	{name:Xanon}...This presence. You are... I see,{n}so the time has come.{wait}{n}I am Xanon, a minstrel. I am with{n}the Nubial faith's Survey Corps.{wait}{n}{chr:00}, was it? By the look{n}of you, you remember nothing.{wait}{n}You must find yourself in this{n}tower. By your own will.{wait}{n}First, seek the tower's treasures{n}known as the Jewel Tablets.{wait}{n}That search will lead you to your{n}own past.
+45	7a37d17b9a5b	{name:Xanon's Voice}{chr:00}, the tower is staking{n}its whole existence on destroying{n}you.{wait}{n}Yield to no one. Make for the top of{n}the tower.
+46	77e702cfdae5	{name:Xanon's Voice}{chr:00}, I cannot allow you{n}to exist.{wait}{n}I will call on the tower's defenses{n}and throw everything at destroying{n}you!
+47	2c0c0e2c4f95	{speaker:01}Hmm, a new face. Not with the Survey{n}Corps either, it seems... What are{n}you up to?{wait}{n}Oh, so you've lost your memory. And{n}you're looking for clues. I see...{wait}{n}I know! I'll help you look, so how{n}about you help me in return?{wait}{n}It's nothing troublesome. If you{n}find a thing called a Jewel Tablet,{n}just hand it over to me.
+48	f61f6f29a310	{speaker:01}It seems you lost your good sense{n}along with your memory.{wait}{n}No one in their right mind would{n}turn down my request.{wait}{n}I'll let you go for today. Next time{n}we meet, you'd better have wised up.
+49	6f5eb51ddae3	{speaker:01}You're so understanding. It was{n}{chr:00}, wasn't it? If I find{n}any clues, I'll let you know.{wait}{n}So... if you find a Jewel Tablet,{n}don't you dare give it to the{n}Church.
+50	f9121826c60b	{col:06}{name: }A sword. Rusted and falling apart.{col:07}
+51	2b927acac773	{col:06}{name: }It seems to have vented outside the{n}tower, but it is clogged with sand{n}and rocks.{wait}{n}Better not light a fire in it.{col:07}
+52	f841ad6f6234	{col:06}{name: }A beautiful wreath of flowers. When{n}you touch it, the crimson petals{n}rustle dryly.{col:07}
+53	b76c2cf75c2d	{col:06}{name: }...It was empty.{col:07}
+54	c6729d637cf6	{col:06}{name: }Things the previous owner of this{n}room left behind. All of it junk.{col:07}
+55	ae72478c0c59	{col:06}{name: }Empty.{col:07}
+56	a27bf99147f6	{col:06}{name: }There's nothing inside.{col:07}
+57	87eb4b9d25f2	{col:06}{name: }It must once have held treasure, but{n}now there is only dust.{col:07}
+58	ef85c0527682	{col:06}{name: }Empty, it seems, as expected.{col:07}
+59	d245245c0aa5	{col:06}{name: }...Empty.{col:07}
+60	38aa6d3c978c	{col:06}{name: }It's empty.{col:07}
+61	babe4adeee67	{col:06}{name: }I said it's empty.{col:07}
+62	5b3338afd6a0	{col:06}{name: }You're persistent, aren't you.{col:07}
+63	f23ddbc55331	{col:06}{name: }People won't like you for this.{col:07}
+64	5ff742d91b0c	{col:06}{name: }....{col:07}
+65	5ff742d91b0c	{col:06}{name: }....{col:07}
+66	9230461ccf5e	{col:06}{name: }...Hm?{wait}{n}...No, it's nothing.{col:07}
+67	20b9eaa5e2c1	{col:06}{name: }...Hm?{wait}{n}It had a false bottom. There's an{n}old plate inside.{wait}{n}You found the "Silver Plate of{n}Oblivion."{col:07}
+68	f1c2a53208ac	{col:06}{name: }...Hm?{wait}{n}It had a false bottom. There's an{n}old plate inside.{wait}{n}But your items are full, and you{n}can't carry it.{col:07}
+69	80609d5d1b1d	{col:06}{name: }...!! Wh-what's this...? It has a{n}false bottom!!{wait}{n}But there was nothing in it.{col:07}
+70	bd5c79b2ddfd	{col:06}{name: }There's an old music box... but it's{n}rusted and won't play.{col:07}
+71	727c01b46d4b	{col:06}{name: }It's very finely decorated, but now{n}it's just junk.{col:07}
+72	53d87141fdde	{col:06}{name: }It rattles when you shake it.{col:07}
+73	bb94f9896e2b	{col:06}{name: }Junk, as expected.{col:07}
+74	17592740d0e9	{col:06}{name: }Fragrant herbs are hung up to dry.{n}Their scent is soothing.{col:07}
+75	def7e9c51ed0	{col:06}{name: }Anti-Poison  {var:00,02}  Anti-L.Trap  {var:01,02}{n}Anti-Confuse {var:02,02}  Anti-H.Trap  {var:03,02}{n}Anti-Curse   {var:04,02}  Revive       {var:05,02}{n}{col:07}
+76	948e8327eb01	{speaker:18}Here, have a seat. I recommend the{n}beer chilled in the cellar and our{n}fresh-baked meat pie.
+77	80f8f26cb218	{speaker:18}Please, take a table in the back. We{n}got smoked sausage in today. Not too{n}greasy, either.
+78	ffe4f2634e6e	{name:Patron}Y-y-you know, the other day I saw{n}it. Saw what? You know, THAT.{wait}{n}Dangling its hands, going "Woooo,{n}I'll haunt youuu."{wait}{n}At that place called the "Temple of{n}Time." Nobody should go near there.
+79	597831712194	{name:Patron}I came here to earn some money. I{n}want to save a little and get back{n}home soon.
+80	893dc45b384e	{name:Patron}Gimme a break, hic...{wait}{n}Hey, you there, lissen to me. I{n}can't win, I jus' can't win at{n}cards.{wait}{n}That Efina... pretty face... hic...{n}mean as anything...{wait}{n}Waaah, dammit. Gotta drink, or I{n}can't take it. Glug glug...
+81	f48c4a1e785c	{name:Garner}You heard about the legendary{n}melody?{wait}{n}They say that song has the power to{n}work miracles.{wait}{n}If miracles are possible, I'd like{n}to turn that blasted Gedas{wait}{n}into a decent human being.
+82	6cff38be87d2	{name:Garner}You know there's been a young woman{n}in black wandering around lately?{wait}{n}No idea who she is, but she's quite{n}a looker.
+83	b86a59d86e39	{name:Garner}You know the black marketeer, Agria?{wait}{n}Watch yourself if you go into her{n}shop. Whatever you do, don't take on{n}any favors for her.
+84	d43f19a1862f	{name:Garner}You know the creature called Gina?{wait}{n}She lives in this tower, and they{n}say she's highly intelligent and{n}knows a great deal.{wait}{n}But she's hard to please, and few{n}people can talk with her.{wait}{n}For some reason, she can't stand{n}Nubial faith or Gidiar Holy Faith{n}folks.
+85	f9b991f936f6	{col:06}{name: }Today's Menu{wait}{n}Meat Pie{n}Dried Fish in Herbs{n}Tomato Stew{wait}{n}Beer{n}Gidiar Wine{wait}{n}Walnut Bread with stew and fish.{n}         Harvest owner Garner{col:07}
+86	454e88d10646	{speaker:18}Looks good, doesn't it?
+87	3ceaf9168ed5	{speaker:18}Upstairs is the storeroom. We keep{n}salted meat and stewed tomatoes up{n}there.
+88	5a85eed46e71	{name:Drunk}Hic. Whaddaya want.{wait}{n}Hey, you, lissen to me. After all{n}the trouble I went to findin' it.{wait}{n}It was in a chest with a nasty trap{n}on it.{wait}{n}I nearly died gettin' back here.{wait}{n}And that brat Apple says it's a{n}worthless scrap of paper.{wait}{n}Gotta drink, or I can't take it.{wait}{n}What kinda paper? I'll show ya.{wait}{n}{col:06}{name: }The man showed you the paper. It was{n}covered in symbols you had never{n}seen. You could not read it.{col:07}
+89	614a7e0d99b2	{name:Drunk}Well? Can't make heads or tails of{n}it, can ya.
+90	379ba3ade5b4	{name:Drunk}Yeah. Yeah, you're right. Maybe{n}that's best.
+91	1c7be55f651c	{name:Drunk}Oh, it's you. That scrap of paper...{wait}{n}Turned out it really was just a{n}scrap of paper.{wait}{n}Got so mad I balled it up, tore it{n}and threw it away.{wait}{n}Ahh, still bugs me.
+92	77064bb5f43c	{name:Drunk}Oh, it's you. Right after that, I{n}showed the paper to Shahrazad.{wait}{n}And she burst into tears right then{n}and there.{wait}{n}Thought I'd done somethin' wrong. I{n}was all flustered.{wait}{n}But there was a reason she cried.{wait}{n}Turns out that scrap was the sheet{n}music for the legendary melody. Can{n}you believe it?{wait}{n}Shahrazad was so moved, she just{n}couldn't help crying.{wait}{n}As thanks, she gave me jewels and{n}all sorts. It's all thanks to your{n}advice.
+93	10d0458bdf29	{speaker:0A}Have you heard it too? The tale of{n}the legendary melody?{wait}{n}I heard it as a little girl. A{n}legendary melody that works miracles{n}when played...{wait}{n}Ah... if such a melody exists, I{n}would love to play it with these{n}hands, on this harp...{wait}{n}Oh, that's right. You are with the{n}Survey Corps, aren't you?
+94	addc90b1ce0e	{speaker:0A}If you find anything that looks like{n}sheet music, would you please show{n}it to me?{wait}{n}I know it is a lot to ask, but{n}please, I beg of you.
+95	36bf2cbfb364	{speaker:0A}Does the legendary melody truly{n}exist, I wonder...
+96	bbc9335fa604	{speaker:0A}Please, listen! At last, at last I{n}have the legendary melody in my{n}hands!{wait}{n}When I got it, I was so moved that I{n}forgot there were people around and{n}shed tears.{wait}{n}Let me share this joy with you as{n}well.{wait}{n}Please, listen. This is the{n}legendary melody, "REQUIEM."
+97	e97dc83cf4d2	{speaker:05}I am Shazar. Guardian of the sacred{n}gate of the Arena.
+98	741b0e64f462	{speaker:06}I am Hakshar. Guardian of the sacred{n}gate of the Arena.
+99	c811ed78f984	{speaker:05}Only those with money, beauty, or{n}strength may pass beyond.{wait}{n}Break this law, and a fitting{n}punishment shall follow.
+100	bd8fc76b8cbc	{speaker:06}Laughter brings good fortune, as{n}they say. Ho ho ho ho ho.{wait}{n}{speaker:05}Father, please don't show your teeth{n}so much when you laugh.
+101	42f843261a55	{speaker:05}The secret fist art passed from{n}father to son, Dragon Claw Fist,{n}move 52: the Armored Dragon stance.
+102	b7fc2c075784	{speaker:06}My son Shazar may not look it, but{n}he's a master of the fist.{wait}{n}Had he fought in the Arena, he'd{n}have built an unbeaten legend by{n}now. You're a lucky one. Ho ho.{wait}{n}{speaker:05}...Father. You're embarrassing me,{n}please stop.
+103	0deb8a4dbc0b	{name:Fangs}If you've got Jin, I'll power up{n}your weapons and armor.{wait}{n}Even with the same weapon, it's{n}handy to have a set with different{n}magic attributes. So buy 'em here.
+104	dbfecde651e9	{name:Fangs}You heading on ahead? Then watch out{n}for the big boulders.{wait}{n}Seems there's different kinds: some{n}roll on their own, and some you can{n}push yourself.{wait}{n}If a boulder's blocking the way,{n}push it in a direction where it{n}won't be in your way.{wait}{n}But push it the wrong way and you{n}might not be able to go on. Careful.
+105	2edccb94cdfb	{name:Fangs}Listen to this. The other day I went{n}to check the storeroom, and the door{n}was smashed in.{wait}{n}Monsters' work, I guess. It's busted{n}so bad it won't be easy to fix.{wait}{n}What a mess. I can't keep stock in{n}the storeroom, so business is a real{n}pain.
+106	5ab4d91af0e6	{name:Fangs}This here's a katar. Over Gidiar{n}way, they like weapons shaped like{n}this.
+107	cdaa0b5bbe66	{name:Fangs}With an axe, it's all about the{n}weight of the blade.{wait}{n}Try a bunch till you find the weight{n}that suits you.{wait}{n}Then again, axes don't seem like{n}your thing.
+108	796bee909344	{name:Fangs}Nice sword, huh? This baby's my{n}treasure. Can't let it go.
+109	4728343be527	{name:Fangs}Forged special by a master{n}swordsmith.{wait}{n}Wanna see how well it cuts on your{n}neck?
+110	782074c63d62	{name:Fangs}Listen to this. Truth is, this one's{n}a replica.{wait}{n}The real one I always carried got{n}stolen.{wait}{n}Somebody took it while I'd closed up{n}shop and gone to sleep. I've got a{n}good idea who did it.{wait}{n}A punk who hangs out underground. I{n}know he was after that sword.{wait}{n}You know Gedas? He's always{n}loitering near the underground{n}arena.{wait}{n}He's a weakling who acts tough.{n}Figured a big sword on his shoulder{n}would make him look like somebody.{wait}{n}Dammit! If I just had that sword, a{n}guy like him'd be nothing.{wait}{n}Ahh... without that sword I'm...{n}without my sword... I'm totally{n}useless...
+111	dc15e9da78a3	{name:Fangs}Boo hoo... My swooord...
+112	30f10f315456	{name:Fangs}What, really? You'll get it back for{n}me?{wait}{n}Thanks a ton, {str:00,FF}. I{n}owe you big.
+113	ee0b7693a835	{name:Fangs}I'm counting on you,{n}{str:00,FF}.
+114	155af226ae56	{name:Fangs}Whoa, my sword!! It's finally back.{wait}{n}{str:00,FF}. I'll never forget{n}this as long as I live.{wait}{n}Something to thank you... I know,{n}I'll give you some Jin.{wait}
+115	456cd29e9be1	{col:06}{name: }Got 5 Jin.{wait}{n}{col:07}{name:Fangs}Woo-hoo! My sword... It's my sword!!{wait}{n}Purr-purr-meow.
+116	9e0a1167358e	{name:Fangs}I'll never forget what I owe you,{n}{str:00,FF}.
+117	9bc9540f1d2b	{name:Fangs}Even a replica... holding it makes{n}me feel a little better.
+118	ca35266e82ca	This aura... this feeling! The Tower{n}of God has awakened!{wait}{n}Wonderful. We are almost at the{n}truth, aren't we, O God.
+119	a486f4668660	A strange power is filling the{n}tower.{wait}{n}What on earth is going to happen{n}now?
+120	a15b2ba08052	It's good that the dig has made{n}progress, but something feels off.{wait}{n}Could this be a trap too?
+121	56f48f701bf0	Hmm... this aura. This is no{n}ordinary feeling.{wait}{n}We of the Gidiar Holy Faith cannot{n}simply stand by and watch.
+122	3d911c28cd40	Can't you hear it? Faint, but a kind{n}of vibration is echoing through the{n}whole tower.{wait}{n}The walls and floor are trembling{n}like a living thing. I feel like{n}something terrible has happened...
+123	23b5a665848a	Hey, hey, the Jin I'm holding has{n}been shining like crazy for a while{n}now.{wait}{n}What could be starting? My heart's{n}pounding. Eek!
+124	35666b50e76f	Looks like the dig's finally moving{n}along. All right, tonight I{n}celebrate with some roulette!!
+125	e01f3520390b	Listen to this. I was bopping{n}slimes, when all of a sudden the{n}ground shakes,{wait}{n}and I whacked a purple one by{n}mistake. Dammiiit!!!
+126	33f74cd496de	Gave me a fright. Out of nowhere the{n}tower shakes, and then the floor{n}starts glowing all weird.{wait}{n}The sorcerers are making a fuss,{n}"The tower has awakened!"... What on{n}earth's starting!?
