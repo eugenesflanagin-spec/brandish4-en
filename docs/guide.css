@@ -1,0 +1,25 @@
+@page { size: A4; margin: 20mm 18mm 22mm 18mm;
+  @bottom-center { content: "Brandish 4 English - User Guide   |   page " counter(page) " of " counter(pages); font: 8.5pt "DejaVu Sans", sans-serif; color: #666; } }
+@page :first { @bottom-center { content: none; } }
+html { font: 10.5pt/1.45 "DejaVu Sans", "Noto Sans", sans-serif; color: #1a1a1a; }
+body { margin: 0; }
+h1 { font-size: 22pt; color: #233b6e; margin: 6mm 0 3mm; border-bottom: 2px solid #233b6e; padding-bottom: 2mm; }
+h2 { font-size: 15pt; color: #233b6e; margin: 8mm 0 2mm; border-bottom: 1px solid #c8d0e0; padding-bottom: 1mm; break-after: avoid; }
+h2:not(#contents) { break-before: page; }
+h3 { font-size: 12pt; color: #2c4a85; margin: 5mm 0 1.5mm; break-after: avoid; }
+h4 { font-size: 10.5pt; color: #2c4a85; margin: 4mm 0 1mm; break-after: avoid; }
+p, li { orphans: 2; widows: 2; }
+a { color: #1f4fa3; text-decoration: none; }
+code { font: 9pt "DejaVu Sans Mono", monospace; background: #f1f3f7; padding: 0 2px; border-radius: 2px; }
+pre { background: #f1f3f7; border: 1px solid #dde2ea; border-radius: 3px; padding: 2.5mm 3mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.8pt; }
+blockquote { margin: 2mm 0; padding: 1.5mm 3mm; border-left: 3px solid #c0392b; background: #fbf1f0; font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9pt; break-inside: auto; }
+th, td { border: 1px solid #ccd3e0; padding: 1.2mm 2mm; vertical-align: top; text-align: left; }
+th { background: #e8edf6; }
+tr { break-inside: avoid; }
+h2#contents + ul { list-style: none; padding-left: 0; }
+h2#contents + ul li { margin: 1mm 0; }
+h2#contents + ul a::after { content: leader('.') target-counter(attr(href), page); color: #444; }
+body > p:first-of-type { font-size: 9pt; color: #444; }

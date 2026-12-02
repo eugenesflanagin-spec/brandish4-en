@@ -37,8 +37,8 @@ Eugene Flanagin, who chose the style, the rules and the priorities and tests the
 It was translated line by line with a fixed glossary; no machine-translation engine was used. Every
 line passes automatic checks: control codes in the same order as the Japanese, the width of the
 36-column dialog window, the game's buffer and name-length limits. It has not been checked by a
-professional translator. Corrections are welcome on the project's issue tracker (link added at
-release) or by mail to eflanagin@pm.me.
+professional translator. Corrections are welcome on the project's issue tracker
+(https://github.com/eugenesflanagin-spec/brandish4-en/issues) or by mail to eflanagin@pm.me.
 
 ## The tools
 

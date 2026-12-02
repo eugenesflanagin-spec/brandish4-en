@@ -1,9 +1,9 @@
 # Maintainer: Eugene Flanagin <eflanagin@pm.me>
 # Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
 #
-# DRAFT - not ready for the AUR yet. Before publishing, fill in the two placeholders below:
-#   _repo_url        the public repository (the source line assumes a GitHub/GitLab-style
-#                    .../archive/refs/tags/vX.Y.Z.tar.gz link; adjust it for other hosts)
+# DRAFT - not ready for the AUR yet. Before publishing, fill in the placeholder below:
+#   _repo_url        the public repository (set; the source line uses its
+#                    .../archive/refs/tags/vX.Y.Z.tar.gz link)
 #   _tarball_sha256  sha256 of that release tarball (or let `updpkgsums` write it into sha256sums)
 # Until then makepkg stops at the download / checksum step on purpose.
 _repo_url="https://github.com/eugenesflanagin-spec/brandish4-en"
