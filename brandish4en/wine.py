@@ -84,7 +84,8 @@ def pick_font():
 def base_env(prefix):
     env = dict(os.environ)
     env.update({'WINEPREFIX': prefix, 'WINEDLLOVERRIDES': OVERRIDES,
-                'WINEDEBUG': os.environ.get('WINEDEBUG', '-all')})
+                'WINEDEBUG': os.environ.get('WINEDEBUG', '-all'),
+                'MANGOHUD': '0', 'DISABLE_MANGOHUD': '1'})   # an overlay hook on 8-bit DirectDraw is not wanted
     env.pop('WINEARCH', None)
     if has_ja_locale():
         env['LANG'] = env['LC_ALL'] = JA_LOCALE

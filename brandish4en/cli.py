@@ -87,25 +87,32 @@ def cmd_install(a):
     prefix = os.path.abspath(os.path.expanduser(a.prefix)) if a.prefix else (
         st['prefix'] if st else os.path.join(BASE, 'prefix'))
     if os.path.isdir(game_dir) and os.listdir(game_dir) and \
-            not os.path.exists(os.path.join(game_dir, 'BR4_WIN.EXE')):
-        ui.error('%s is not empty and holds no Brandish 4 install - choose an empty folder.' % game_dir)
+            not os.path.exists(os.path.join(game_dir, builder.MARKER)):
+        ui.error('%s is not empty and was not made by this installer - choose an empty folder '
+                 '(your own game copies are never written to).' % game_dir)
+        return 1
+    if not a.no_prefix and not wine.which('wine'):
+        ui.error('Wine was not found. Install Wine 9 or newer first (or use --no-prefix).')
         return 1
     src = os.path.abspath(os.path.expanduser(a.source))
     prog = ui.Progress('Installing Brandish 4 English %s ...' % VERSION)
     try:
         res = builder.install(src, game_dir, intro_speed=not a.original_intro_speed, wave=not a.no_wave, log=prog)
-        font = None
+        st = {'version': VERSION, 'game_dir': game_dir, 'prefix': prefix, 'source': res['source_label'],
+              'intro_speed': not a.original_intro_speed, 'installed': res['installed'],
+              'files': res['files'], 'desktop': [], 'prefix_ready': False, 'font': None}
+        save_state(st)                           # recorded before the slower steps, so uninstall sees it
         if not a.no_prefix:
-            font = wine.setup_prefix(prefix, log=prog)
-        extra = [] if a.no_desktop else write_desktop(res['icons'])
+            st['font'] = wine.setup_prefix(prefix, log=prog)
+            st['prefix_ready'] = True
+        st['desktop'] = [] if a.no_desktop else write_desktop(res['icons'])
+        save_state(st)
+        extra = st['desktop']
     except Exception as e:                       # noqa: BLE001 - reported to the player
         prog.close()
         ui.error('Install failed: %s' % e)
         return 1
     prog.close()
-    save_state({'version': VERSION, 'game_dir': game_dir, 'prefix': prefix, 'source': res['source_label'],
-                'intro_speed': not a.original_intro_speed, 'installed': res['installed'],
-                'files': res['files'], 'desktop': extra, 'prefix_ready': not a.no_prefix, 'font': font})
     msg = ['Brandish 4 English %s is installed.' % VERSION, '', 'Game folder: %s' % game_dir]
     if not a.no_prefix:
         msg.append('Wine prefix: %s' % prefix)
@@ -167,7 +174,7 @@ def cmd_uninstall(a):
             for d in has:
                 shutil.copytree(os.path.join(g, d), os.path.join(bak, d))
             print('Saves kept in %s' % bak)
-    _safe_rmtree(g, 'BR4_WIN.EXE')
+    _safe_rmtree(g, builder.MARKER)
     if not a.keep_prefix:
         _safe_rmtree(st['prefix'], wine.MARKER)
     for p in st.get('desktop', []):

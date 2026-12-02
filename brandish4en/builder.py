@@ -19,6 +19,7 @@ from . import data, exepatch, icon, lzss, msgtext, names, source, vtw
 
 PATCHED = ['BR4_WIN.EXE', 'VTW_DAT0.HDR', 'VTW_DAT0.LIB'] + names.FILES
 GAME_DIRS = ('save', 'clear', 'omake')       # created by the original installer; the game needs them
+MARKER = '.brandish4-en-game'                # marks a game folder made by this installer
 
 
 class InstallError(Exception):
@@ -159,6 +160,8 @@ def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
             os.replace(os.path.join(stage, rel), dst)
         for d in GAME_DIRS:
             os.makedirs(os.path.join(game_dir, d), exist_ok=True)
+        with open(os.path.join(game_dir, MARKER), 'w') as f:
+            f.write('Game folder created by brandish4-en\n')
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     return {'files': files, 'icons': icons, 'warnings': warnings, 'source_label': src.label,

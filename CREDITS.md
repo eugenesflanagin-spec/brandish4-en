@@ -16,13 +16,14 @@ The translation follows this order when it spells a name or term:
    game (for example Dee, Clare, Quien, Mermelada, Garahad, Saphire, Movue, Xanon, the class names
    and the spell names in the item descriptions).
 2. **XSEED Games**, English localization of *Brandish: The Dark Revenant* (2015), where the same
-   Japanese term appears in both games.
+   Japanese term appears in both games and XSEED's English for it could be confirmed (few terms
+   are shared; the two games have different characters and places).
 3. **Gu4n**, earlier partial English translation of Brandish 4 (Dee's story):
    <https://gu4n.github.io/br4> and <https://github.com/Gu4n/br4>. Their public pages were read for
    a few name spellings (for example the Nubial faith). No files, text or tools were copied.
 4. Our own choices for everything else, kept consistent through one glossary.
 
-Context and place names were checked against:
+Fan resources chosen as references for names, places and context:
 
 - **78514.com** Brandish 4 maps: <http://78514.com/br4>
 - **magami** Brandish 4 walkthrough (magami.cocolog-nifty.com)

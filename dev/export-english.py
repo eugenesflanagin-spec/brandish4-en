@@ -17,6 +17,10 @@ Rules enforced here: every written file is pure ASCII (no Japanese can leak), th
 replaced by a 12-hex sha256 prefix, and the public installer code then rebuilds all patched files
 from the disc files and must accept every row (hash + tag checks) - its sha256s are recorded.
 --files limits the message files (default: every text/*.tsv that has English).
+The export STOPS when a text/*.tsv that this pipeline does not handle (event pop-ups NNevnt.tsv,
+BR4_WIN_EXE.tsv, anything new) has English - extend the installer first, or pass --allow-unhandled.
+--reference DIR compares the public build with an independent private build (build/combined layout:
+exe/BR4_WIN.EXE, archives/VTW_DAT0.HDR/.LIB, sv/VTW_SV0n.LIB) and stops on any difference.
 """
 import argparse
 import csv
@@ -25,6 +29,7 @@ import hashlib
 import importlib.util
 import io
 import os
+import shutil
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,22 +72,39 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+TMP = []
+
+
 def main():
+    try:
+        return run()
+    finally:
+        for t in TMP:                          # a failed export leaves data/ untouched and no temp dir
+            shutil.rmtree(t, ignore_errors=True)
+
+
+def run():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--project', required=True)
     ap.add_argument('--text-dir', help='default PROJECT/text (e.g. a snapshot copy)')
     ap.add_argument('--files', nargs='*', help='message files to export (default: all with English)')
     ap.add_argument('--out', default=os.path.join(REPO, 'data'))
+    ap.add_argument('--reference', help='private build folder to compare with (e.g. PROJECT/build/combined)')
+    ap.add_argument('--exe-tool', help='br4_exe_strings.py to take the EXE tables from (default PROJECT/tools/...)')
+    ap.add_argument('--allow-unhandled', action='store_true',
+                    help='only warn about English in text files this pipeline cannot export')
     a = ap.parse_args()
     proj = os.path.abspath(a.project)
     text_dir = os.path.abspath(a.text_dir or os.path.join(proj, 'text'))
     disc_game = os.path.join(proj, 'iso', 'BR4_WIN')
     disc_wave = os.path.join(proj, 'iso', 'WAVE')
     out = os.path.abspath(a.out)
+    final_out = out
+    out = os.path.join(final_out, '.export-tmp')   # everything is written here first; data/ is only
+    shutil.rmtree(out, ignore_errors=True)         # replaced when every check has passed
+    TMP.append(out)
     eng = os.path.join(out, 'english')
-    os.makedirs(eng, exist_ok=True)
-    for fn in os.listdir(eng):                 # full regeneration
-        os.remove(os.path.join(eng, fn))
+    os.makedirs(eng)
 
     # ---- disc manifest
     lines = ['# Brandish 4 (Windows) 2005 re-release disc: sha256, size and path of the original',
@@ -119,6 +141,30 @@ def main():
         counts[stem] = len(rows)
     if wanted is not None and set(counts) != wanted:
         sys.exit('no English found for: %s' % ' '.join(sorted(wanted - set(counts))))
+    # English that this pipeline would silently drop
+    skipped, unhandled = [], []
+    for fn in sorted(os.listdir(text_dir)):
+        if not fn.endswith('.tsv') or fn == 'names.tsv':
+            continue
+        stem = fn[:-4]
+        try:
+            has = any(r.get('english') for r in read_tsv(os.path.join(text_dir, fn)))
+        except (KeyError, csv.Error):
+            has = False
+        if not has or stem in counts:
+            continue
+        if stem == 'itemlist' or (stem.startswith('mess') and stem[4:].isdigit()):
+            skipped.append(stem)
+        else:
+            unhandled.append(fn)
+    if skipped:
+        print('NOTE: English not exported (not in --files): %s' % ' '.join(skipped))
+    if unhandled:
+        msg = ('English in %s is NOT handled by the public installer (only messNN/itemlist, names.tsv and '
+               'tools/br4_exe_strings.py are)' % ', '.join(unhandled))
+        if not a.allow_unhandled:
+            sys.exit('STOP: ' + msg + '. Extend the installer or pass --allow-unhandled.')
+        print('WARNING: ' + msg)
 
     # ---- names
     buf = io.StringIO()
@@ -136,7 +182,8 @@ def main():
 
     # ---- EXE: the private tool's plan on the disc EXE -> offset, length, hash(original), English
     exe = open(os.path.join(disc_game, 'BR4_WIN.EXE'), 'rb').read()
-    xs = load_module(os.path.join(proj, 'tools', 'br4_exe_strings.py'), 'br4_exe_strings_export')
+    xs = load_module(os.path.abspath(a.exe_tool or os.path.join(proj, 'tools', 'br4_exe_strings.py')),
+                     'br4_exe_strings_export')
     pal = load_module(os.path.join(proj, 'tools', 'br4_exe_palette_patch.py'), 'br4_palette_export')
     plan = xs.plan(exe)
     if len(plan) != len(xs.S) + len(xs.CODE):
@@ -183,6 +230,17 @@ def main():
         lines.append('%s  %s' % (builder.sha256(built[n]), n))
     lines.append('%s  %s' % (builder.sha256(slow['BR4_WIN.EXE']), 'BR4_WIN.EXE#no-intro-speed'))
     write(os.path.join(eng, 'expected-output.sha256'), '\n'.join(lines) + '\n')
+    if a.reference:
+        ref = os.path.abspath(a.reference)
+        where = {'BR4_WIN.EXE': 'exe', 'VTW_DAT0.HDR': 'archives', 'VTW_DAT0.LIB': 'archives'}
+        diff = []
+        for n in builder.PATCHED:
+            rp = os.path.join(ref, where.get(n, 'sv'), n)
+            if not os.path.exists(rp) or open(rp, 'rb').read() != built[n]:
+                diff.append(n)
+        if diff:
+            sys.exit('STOP: public build differs from the reference %s: %s' % (ref, ', '.join(diff)))
+        print('reference: all %d patched files byte-identical to %s' % (len(builder.PATCHED), ref))
     ng = sum(1 for e in ent if e[5] == 'string')
     rel = ['Brandish 4 English data, exported %s' % datetime.date.today().isoformat(),
            'message rows: %s' % ', '.join('%s %d' % kv for kv in sorted(counts.items())),
@@ -191,6 +249,11 @@ def main():
     write(os.path.join(eng, 'RELEASE.txt'), '\n'.join(rel) + '\n')
     print('\n'.join(rel))
     print('self-test: public builder accepted every row; expected-output.sha256 written')
+    shutil.rmtree(os.path.join(final_out, 'english'), ignore_errors=True)
+    os.replace(eng, os.path.join(final_out, 'english'))
+    os.replace(os.path.join(out, 'disc.sha256'), os.path.join(final_out, 'disc.sha256'))
+    shutil.rmtree(out)
+    print('data written to %s' % final_out)
     return 0
 
 

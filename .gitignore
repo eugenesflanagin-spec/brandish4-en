@@ -12,3 +12,4 @@ __pycache__/
 *.LIB
 *.HDR
 *._sy
+/data/.export-tmp/

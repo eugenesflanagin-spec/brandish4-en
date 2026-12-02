@@ -18,3 +18,6 @@ First public version.
 - English: early-game dialog, Quien's opening, signboards and tablets, prologues and endings, all
   items, names, system messages, item and STATUS screens. See `data/english/RELEASE.txt`.
 - Packaging: AppImage build script, Arch PKGBUILD draft, man page.
+- Safety: the game folder gets a marker file; install never writes into, and uninstall never
+  deletes, a folder it did not create. Wine is checked before anything is copied.
+- `dev/export-english.py` (translator side, atomic, `--reference` check) and `dev/selftest.py`.
