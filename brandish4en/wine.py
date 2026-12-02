@@ -8,8 +8,8 @@ the font "MS Gothic" (Japanese name) for full-width characters. The prefix gets:
   * wineusb.sys disabled (it can stall start-up), no Mono/Gecko, no menu entries from Wine
 English text is drawn with the game's own built-in 8x16 font, so it does not need any font.
 
-Only a prefix this installer made (new, empty, or carrying its marker) is set up or changed; the
-prefix of another program is refused before anything in it is touched (see owned.py).
+Only a prefix this installer made (new, empty, or carrying its marker) is set up, changed or
+started; the prefix of another program is refused before anything in it is touched (see owned.py).
 """
 import os
 import re
@@ -111,30 +111,32 @@ def _reg_file(font):
     return '\r\n'.join(lines) + '\r\n'
 
 
-def prefix_problem(prefix, legacy_ok=False):
-    """-> None when the prefix may be set up by this installer, else the reason.
-    legacy_ok: trust a marker without a recorded origin (early test builds marked any prefix they
-    were given, so the caller allows that only for the default prefix)"""
-    s = owned.status(prefix, MARKER)
+def prefix_problem(prefix, old_ok=False):
+    """-> None when the prefix may be set up / used by this installer, else the reason.
+    old_ok: trust a marker of an early test build (those marked any prefix they were given, so the
+    caller allows that only for the default prefix)"""
+    s, why = owned.check(prefix, MARKER, old_ok, legacy_ok=old_ok)
     if s == 'foreign':
-        return ('%s is not empty and was not made by this installer. A Wine prefix of another '
-                'program is never changed: choose a new or empty folder for the prefix.' % prefix)
-    if s == 'ours' and owned.read_marker(prefix, MARKER)['origin'] == owned.UNKNOWN and not legacy_ok:
-        return ('%s was marked by an early test build of this installer, which also marked prefixes '
-                'it did not create, so it is not changed. Choose a new or empty folder for the prefix.'
-                % prefix)
+        return ('%s A Wine prefix of another program is never used or changed: choose a new or empty '
+                'folder for the prefix.' % why)
     return None
 
 
-def setup_prefix(prefix, log=print, legacy_ok=False):
+def prefix_ready(prefix, old_ok=False):
+    """True when the prefix is ours and its set-up finished"""
+    return owned.status(prefix, MARKER, old_ok, legacy_ok=old_ok) == 'ours' and \
+        owned.read_marker(prefix, MARKER)['state'] == 'complete'
+
+
+def setup_prefix(prefix, log=print, old_ok=False):
     """create / update the prefix (only one this installer owns). -> chosen font (or None)"""
     wine = which('wine')
     if not wine:
         raise RuntimeError('wine was not found (install Wine 9 or newer)')
-    why = prefix_problem(prefix, legacy_ok)
+    why = prefix_problem(prefix, old_ok)
     if why:
         raise RuntimeError(why)
-    mark, _ = owned.claim(prefix, MARKER, MARKER_TITLE)      # marked before wineboot writes anything
+    mark, _ = owned.claim(prefix, MARKER, MARKER_TITLE, old_ok)      # marked before wineboot writes anything
     env = base_env(prefix)
     log('Preparing the Wine prefix %s (this can take a minute) ...' % prefix)
     subprocess.run([wine, 'wineboot', '-i'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -184,8 +186,13 @@ def auto_scale(window=False):
 
 
 def run(game_dir, prefix, mode='auto', filt='nearest', scale=0, gamescope=True, game_args=(), log_path=None,
-        dry_run=False):
-    """mode: auto (gamescope full screen if available, else a 640x480 window) | window | fullscreen"""
+        dry_run=False, old_ok=False):
+    """mode: auto (gamescope full screen if available, else a 640x480 window) | window | fullscreen.
+    Only a prefix this installer made and finished setting up is used (else RuntimeError, before
+    any wine call)."""
+    if not dry_run and not prefix_ready(prefix, old_ok):
+        raise RuntimeError(prefix_problem(prefix, old_ok) or
+                           'the Wine prefix %s is not set up (run brandish4-en run again)' % prefix)
     wine = which('wine')
     if not wine:
         if not dry_run:

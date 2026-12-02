@@ -101,8 +101,11 @@ def check_expected(out, intro_speed, log=print):
     log('  result is identical to the release build (%d files checked)' % len(out))
 
 
-def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
-    """-> {'files': {relative path: sha256}, 'icons': {size: png}, 'warnings': [...]}"""
+def install(src_path, game_dir, intro_speed=True, wave=True, log=print, old_ok=False, before_move=None):
+    """-> {'files': {relative path: sha256}, 'icons': {size: png}, 'warnings': [...]}
+    old_ok: trust a marker of an early test build (see owned.check).
+    before_move: called once every check has passed, just before the first file is moved into
+    the game folder (the command line writes its install record there)."""
     src = source.open_source(src_path)
     game_pre, wave_pre = source.locate(src)
     wave_found = wave_pre is not None
@@ -115,7 +118,7 @@ def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
     if missing:
         raise InstallError('the source lacks %d game file(s), e.g. %s' % (len(missing), missing[0]))
     try:
-        mark, fresh = owned.claim(game_dir, MARKER, MARKER_TITLE)
+        mark, fresh = owned.claim(game_dir, MARKER, MARKER_TITLE, old_ok)
     except owned.NotOurs as e:
         raise InstallError(str(e))
     stage = os.path.join(game_dir, STAGE)
@@ -176,6 +179,8 @@ def install(src_path, game_dir, intro_speed=True, wave=True, log=print):
             warnings.append('no icon: %s' % e)
         # --- move into place (save/, clear/, omake/ and anything else of the player stay).
         # From here on the folder says 'installing' until every file is in place.
+        if before_move:
+            before_move()
         owned.write_marker(game_dir, MARKER, MARKER_TITLE, mark['origin'], 'installing')
         moving = True
         for rel in sorted(files):

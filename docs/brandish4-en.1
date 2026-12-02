@@ -59,14 +59,21 @@ the Wine prefix to
 Saves in the game folder are kept on reinstall.
 The folder and Wine checks come before anything is written; the disc files are checked while they
 are copied into a hidden folder inside the game folder, and nothing is moved into place until
-every check has passed. If an install is interrupted, running the same
-command again finishes it;
+every check has passed. If an install is interrupted (also when the program is killed), running
+the same command again, or the install without
+.BR \-\-dest ,
+finishes it in the same folder;
 .B run
-refuses to start a half-installed game.
+refuses to start a half-installed game and
+.B uninstall
+removes it.
 .RS
 .TP
 .BI \-\-dest " DIR"
-game folder. It must be new, empty or an earlier install made by this program, must not be or
+game folder. It must be new, empty or an earlier install made by this program (a copy of an
+install, such as a
+.B cp \-a
+backup, does not count), must not be or
 hold the data folder
 .IR ~/.local/share/brandish4-en ,
 and inside that folder only the default
@@ -107,6 +114,8 @@ the install stops when Wine is missing or older than version 9; with it, it only
 .B run
 Start the game. With gamescope it runs at 640x480 and is scaled by a whole number to fill the
 screen. Without gamescope it plays in a 640x480 Wine window.
+The Wine prefix is checked on every start: a deleted or emptied prefix is made again; a prefix
+this program did not make is never used (the game is not started and Wine is not called).
 .RS
 .TP
 .B \-\-window
@@ -144,13 +153,21 @@ does not ask.
 Only folders this program made are removed (they hold a marker file,
 .I .brandish4-en-game
 or
-.IR .brandish4-en-prefix );
-a folder that existed empty before the install is emptied and kept. When the game folder or the
-prefix has no marker, nothing is removed, the install record is kept and the exit status is 1.
+.IR .brandish4-en-prefix ,
+that records the folder's own path; a marker copied or moved into another folder does not count).
+Everything inside such a folder is removed, also files added to it later;
+only
+.I save
+(and
+.IR clear )
+is backed up first.
+A folder that existed empty before the install is emptied and kept. When the game folder or the
+prefix has no valid marker, nothing is removed, the install record is kept and the exit status is 1.
 .TP
 .B doctor
 Check Python, Wine (9 or newer), gamescope, the ja_JP.UTF-8 locale, a Japanese font, the dialog
-tools, and re-check every installed file.
+tools, re-check every installed file, and check that the game folder and the Wine prefix are the
+ones this program made.
 .SH ENVIRONMENT
 .TP
 .B XDG_DATA_HOME

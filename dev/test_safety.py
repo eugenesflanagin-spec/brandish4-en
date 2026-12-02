@@ -116,10 +116,27 @@ class Sandbox:
 
 
 def own(path, marker, origin='created', state='complete'):
-    """make a folder look like one this installer made"""
+    """make a folder look like one this installer made (marker with the folder's path and inode)"""
+    os.makedirs(path, exist_ok=True)
+    st = os.stat(path)
+    with open(os.path.join(path, marker), 'w') as f:
+        f.write('test\norigin=%s\nstate=%s\npath=%s\ndev=%d\nino=%d\n'
+                % (origin, state, json.dumps(os.path.realpath(path)), st.st_dev, st.st_ino))
+
+
+def old_marker(path, marker, origin=None):
+    """a marker as the early test builds wrote it: no path; fba998b also no origin"""
     os.makedirs(path, exist_ok=True)
     with open(os.path.join(path, marker), 'w') as f:
-        f.write('test\norigin=%s\nstate=%s\n' % (origin, state))
+        f.write('Game folder created by brandish4-en\n' + ('origin=%s\nstate=complete\n' % origin
+                                                            if origin else ''))
+
+
+def copy_with_marker(src, dst):
+    """`cp -a` of a marked folder, then the user's own files added (the review's case)"""
+    shutil.copytree(src, dst, symlinks=True)
+    with open(os.path.join(dst, 'my-own-file.txt'), 'w') as f:
+        f.write('the user\'s\n')
 
 
 def foreign_prefix(path, legacy_marker=False):
@@ -219,6 +236,178 @@ class PrefixSafety(unittest.TestCase):
         self.assertIn('uninstalled', r.stdout)
 
 
+class RunPrefixChecks(unittest.TestCase):
+    """item 1: `run` checks the prefix on every start, not only before the first one"""
+
+    def _installed(self, sb, prefix):
+        game = sb.path('game')
+        own(game, GAME_MARKER)
+        with open(os.path.join(game, 'BR4_WIN.EXE'), 'w') as f:
+            f.write('x')
+        sb.write_record(game, prefix, prefix_ready=True)
+        return game
+
+    def test_run_refuses_foreign_prefix_from_record(self):
+        for legacy in (False, True):
+            sb = Sandbox('run-foreign-prefix-%s' % legacy)
+            pfx = sb.path('other-prefix')
+            foreign_prefix(pfx, legacy_marker=legacy)
+            self._installed(sb, pfx)
+            before = snapshot(pfx)
+            r = sb.run('run', '--no-gamescope')
+            self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn('Not starting the game', r.stderr)
+            self.assertEqual(sb.wine_calls(), [], 'wine was called in a foreign prefix')
+            self.assertEqual(snapshot(pfx), before)
+            r = sb.run('run', '--dry-run')
+            self.assertNotEqual(r.returncode, 0)
+            r = sb.run('doctor')
+            self.assertNotEqual(r.returncode, 0, r.stdout)
+            self.assertRegex(r.stdout, r'FAIL +Wine prefix')
+
+    def test_run_remakes_deleted_or_emptied_prefix(self):
+        for kind in ('deleted', 'emptied'):
+            sb = Sandbox('run-prefix-' + kind)
+            pfx = sb.path('prefix')
+            if kind == 'emptied':
+                os.makedirs(pfx)
+            self._installed(sb, pfx)                 # the record says prefix_ready
+            r = sb.run('run', '--no-gamescope')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            calls = sb.wine_calls()
+            boot = [i for i, c in enumerate(calls) if ' wineboot' in c]
+            game = [i for i, c in enumerate(calls) if 'BR4_WIN.EXE' in c]
+            self.assertTrue(boot and game and boot[0] < game[0], calls)
+            with open(os.path.join(pfx, PREFIX_MARKER)) as f:
+                text = f.read()
+            self.assertIn('state=complete', text)
+            r = sb.run('uninstall', '--yes')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            if kind == 'deleted':
+                self.assertFalse(os.path.exists(pfx))
+            else:
+                self.assertEqual(os.listdir(pfx), [])
+
+
+class CopiedMarker(unittest.TestCase):
+    """item 2: a marker counts only in the folder it was written for"""
+
+    def test_marker_is_tied_to_its_folder(self):
+        from brandish4en import owned
+        sb = Sandbox('marker-unit')
+        a, b = sb.path('a'), sb.path('b')
+        os.makedirs(a)
+        owned.write_marker(a, GAME_MARKER, 'test', 'created', 'complete')
+        self.assertEqual(owned.status(a, GAME_MARKER), 'ours')
+        copy_with_marker(a, b)
+        self.assertEqual(owned.status(b, GAME_MARKER), 'foreign')
+        self.assertEqual(owned.plan_remove(b, GAME_MARKER), 'not-ours')
+        self.assertEqual(owned.remove(b, GAME_MARKER), 'not-ours')
+        self.assertTrue(os.path.isfile(os.path.join(b, 'my-own-file.txt')))
+        os.rename(a, sb.path('moved'))
+        self.assertEqual(owned.status(sb.path('moved'), GAME_MARKER), 'foreign')
+
+    def test_copied_game_folder_is_never_ours(self):
+        sb = Sandbox('copied-game')
+        game, bak = sb.path('game'), sb.path('backup-of-game')
+        own(game, GAME_MARKER)
+        copy_with_marker(game, bak)
+        before = snapshot(bak)
+        r = sb.run('install', sb.path('no-such.iso'), '--dest', bak, '--no-prefix')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('copied or moved here', r.stderr)
+        sb.write_record(bak, sb.path('prefix-never-made'))
+        r = sb.run('uninstall', '--yes')
+        self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('Nothing was removed', r.stderr)
+        self.assertEqual(snapshot(bak), before)
+        self.assertTrue(os.path.exists(sb.record))
+        r = sb.run('doctor')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('copied or moved here', r.stdout)
+
+    def test_copied_prefix_is_never_ours(self):
+        sb = Sandbox('copied-prefix')
+        game, pfx, other = sb.path('game'), sb.path('prefix'), sb.path('other-prefix')
+        own(game, GAME_MARKER)
+        with open(os.path.join(game, 'BR4_WIN.EXE'), 'w') as f:
+            f.write('x')
+        own(pfx, PREFIX_MARKER)
+        foreign_prefix(other)
+        shutil.copy2(os.path.join(pfx, PREFIX_MARKER), other)
+        before = snapshot(other)
+        sb.write_record(game, other)
+        r = sb.run('run', '--no-gamescope')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(sb.wine_calls(), [])
+        r = sb.run('uninstall', '--yes')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('Nothing was removed', r.stderr)
+        self.assertEqual(snapshot(other), before)
+        r = sb.run('install', sb.path('no-such.iso'), '--dest', sb.path('g2'), '--prefix', other, '--replace')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(snapshot(other), before)
+        self.assertEqual(sb.wine_calls(), [])
+
+
+class OldMarkers(unittest.TestCase):
+    """item 4: markers of the unreleased early builds"""
+
+    def test_record_with_game_folder_equal_to_data_folder(self):
+        sb = Sandbox('legacy-game-is-base')
+        base = sb.base
+        old_marker(base, GAME_MARKER)                # fba998b allowed --dest = the data folder
+        for d in ('save', 'saves-backup-20261101-101010/save'):
+            os.makedirs(os.path.join(base, d))
+            with open(os.path.join(base, d, 'SAVE00'), 'w') as f:
+                f.write('save')
+        with open(os.path.join(base, 'BR4_WIN.EXE'), 'w') as f:
+            f.write('x')
+        sb.write_record(base, sb.path('prefix-never-made'))
+        before = snapshot(base)
+        for args in (('uninstall', '--yes'), ('uninstall', '--yes', '--purge'),
+                     ('install', sb.path('no-such.iso'), '--dest', sb.path('new'), '--replace', '--no-prefix'),
+                     ('run', '--dry-run')):
+            r = sb.run(*args)
+            self.assertNotEqual(r.returncode, 0, args)
+            self.assertNotIn('Errno', r.stderr + r.stdout, args)
+            self.assertNotIn('Traceback', r.stderr, args)
+            self.assertIn('early test build', r.stderr, args)
+            self.assertEqual(snapshot(base), before, args)
+        self.assertEqual([n for n in os.listdir(sb.data) if 'saves-backup' in n], [])
+
+    def test_old_game_marker_trusted_only_in_default_folder(self):
+        sb = Sandbox('legacy-game-marker')
+        game = sb.path('custom-game')
+        old_marker(game, GAME_MARKER)
+        with open(os.path.join(game, 'mine.txt'), 'w') as f:
+            f.write('x')
+        sb.write_record(game, sb.path('prefix-never-made'))
+        before = snapshot(game)
+        r = sb.run('uninstall', '--yes')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('early test build', r.stderr)
+        self.assertEqual(snapshot(game), before)
+        # fe2a323 markers (origin, no path) in the default game folder still work
+        sb2 = Sandbox('legacy-game-default')
+        dgame = os.path.join(sb2.base, 'game')
+        old_marker(dgame, GAME_MARKER, origin='created')
+        sb2.write_record(dgame, os.path.join(sb2.base, 'prefix'))
+        r = sb2.run('uninstall', '--yes')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(dgame))
+
+    def test_legacy_marker_in_default_prefix_still_trusted(self):
+        sb = Sandbox('legacy-default-prefix')
+        game, pfx = sb.path('game'), os.path.join(sb.base, 'prefix')
+        own(game, GAME_MARKER)
+        foreign_prefix(pfx, legacy_marker=True)      # what the first build made at the default
+        sb.write_record(game, pfx)
+        r = sb.run('uninstall', '--yes')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(pfx))
+
+
 class UninstallReport(unittest.TestCase):
     def test_unmarked_game_folder_is_reported(self):
         sb = Sandbox('uninstall-unmarked')
@@ -262,6 +451,19 @@ class FolderRules(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertIn('two separate folders', r.stderr)
             self.assertFalse(os.path.exists(g))
+        self.assertEqual(sb.wine_calls(), [])
+
+    def test_dangling_link_dest(self):
+        sb = Sandbox('dangling-dest')
+        link = sb.path('link')
+        os.symlink(sb.path('nowhere'), link)
+        r = sb.run('install', sb.path('no-such.iso'), '--dest', link, '--no-prefix')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('dangling symbolic link', r.stderr)
+        self.assertFalse(os.path.exists(sb.path('nowhere')))
+        r = sb.run('install', sb.path('no-such.iso'), '--dest', sb.path('g'), '--prefix', link)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('dangling symbolic link', r.stderr)
         self.assertEqual(sb.wine_calls(), [])
 
     def test_second_install_needs_replace(self):
@@ -499,6 +701,68 @@ class WithDisc(unittest.TestCase):
             files = json.load(f)['files']
         self.assertEqual(builder.verify(game, files), [])
         self.assertFalse([n for n in os.listdir(sb.path('new')) if n != 'game'], 'staging left behind')
+
+    KILL = """import os, sys
+sys.path.insert(0, sys.argv[1])
+from brandish4en import builder, cli
+real_replace, n = os.replace, [0]
+def fake(src, dst, *a, **k):
+    if builder.STAGE in str(src):
+        n[0] += 1
+        if n[0] > 2:
+            os._exit(9)                          # killed: no handler, no clean-up
+    return real_replace(src, dst, *a, **k)
+os.replace = fake
+cli.main(sys.argv[2:])
+"""
+
+    def _killed_install(self, sb, *args):
+        r = subprocess.run([sys.executable, '-I', '-c', self.KILL, REPO] + list(args), env=sb.env(),
+                           capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 9, r.stdout + r.stderr)
+
+    def test_killed_first_install_with_dest_is_recorded(self):
+        from brandish4en import builder
+        disc = os.environ['B4_TEST_DISC']
+        opts = ('--no-prefix', '--no-wave', '--no-desktop')
+        sb = Sandbox('disc-killed-first')
+        game = sb.path('my', 'game')
+        self._killed_install(sb, 'install', disc, '--dest', game, *opts)
+        self.assertEqual(builder.install_state(game), 'installing')
+        self.assertTrue(os.path.isfile(sb.record), 'the killed install left no record')
+        with open(sb.record) as f:
+            self.assertEqual(json.load(f)['game_dir'], game)
+        r = sb.run('install', disc, '--dest', sb.path('elsewhere'), *opts)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('did not finish', r.stderr)
+        self.assertIn(game, r.stderr)
+        self.assertFalse(os.path.exists(sb.path('elsewhere')))
+        r = sb.run('install', disc, *opts)          # a retry without --dest finishes it there
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('Finishing the interrupted install', r.stdout)
+        self.assertEqual(builder.install_state(game), 'complete')
+        self.assertFalse(os.path.exists(os.path.join(sb.base, 'game')))
+        # killed again, then uninstalled instead of finished
+        sb2 = Sandbox('disc-killed-uninstall')
+        game2 = sb2.path('my', 'game')
+        self._killed_install(sb2, 'install', disc, '--dest', game2, *opts)
+        r = sb2.run('uninstall', '--yes')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(game2))
+        self.assertFalse(os.path.exists(sb2.record))
+
+    def test_replace_keeps_copied_old_folder(self):
+        disc = os.environ['B4_TEST_DISC']
+        sb = Sandbox('disc-replace-copied')
+        game, bak = sb.path('game'), sb.path('backup-of-game')
+        own(game, GAME_MARKER)
+        copy_with_marker(game, bak)
+        sb.write_record(bak, sb.path('prefix-never-made'))
+        before = snapshot(bak)
+        r = sb.run('install', disc, '--dest', sb.path('new'), '--replace', '--no-prefix', '--no-wave',
+                   '--no-desktop')
+        self.assertEqual(snapshot(bak), before, 'the copied folder was changed')
+        self.assertIn('Left the game folder', r.stderr + r.stdout)
 
     def test_failure_before_moving_leaves_nothing(self):
         from brandish4en import builder

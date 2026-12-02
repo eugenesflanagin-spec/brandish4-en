@@ -63,11 +63,11 @@ What happens, step by step:
 3. It rebuilds the text archive, writes the event pop-ups into the event archive (in place, same length), patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text, the roulette colour names) and writes the English names into the new-game files.
 4. It checks the result against the release (sha256), then creates a Wine prefix with Japanese settings and a menu entry. The icon comes from your own `BR4_WIN.EXE`.
 
-The folder and Wine checks come before anything is written. The disc files are then checked while they are copied into a hidden folder inside the game folder, and nothing is moved into place until every check has passed; if a check fails, a game folder made by this run is removed again. If an install is interrupted (power cut, full disk), run the same command again: it finishes the install. Until then `run` refuses to start the half-installed game.
+The folder and Wine checks come before anything is written. The disc files are then checked while they are copied into a hidden folder inside the game folder, and nothing is moved into place until every check has passed; if a check fails, a game folder made by this run is removed again. If an install is interrupted (power cut, full disk, the program killed), run the same command again, or `brandish4-en install SOURCE` without `--dest`: it finishes the install in the same folder (the install record names that folder from the moment the first file moves in). Until then `run` refuses to start the half-installed game; `uninstall` removes it.
 
 Options:
 
-- `--dest DIR`: game folder (default `~/.local/share/brandish4-en/game`). Must be new, empty, or an earlier install made by this program; a folder with your own game copy is never written to. It must not be (or hold) the program's data folder `~/.local/share/brandish4-en`, and inside that folder only the default `game` is allowed. Your saves (`save/`) are kept when you reinstall.
+- `--dest DIR`: game folder (default `~/.local/share/brandish4-en/game`). Must be new, empty, or an earlier install made by this program; a folder with your own game copy is never written to, and neither is a copy of an install (say a `cp -a` backup): the marker file only counts in the folder it was written for. It must not be (or hold) the program's data folder `~/.local/share/brandish4-en`, and inside that folder only the default `game` is allowed. Your saves (`save/`) are kept when you reinstall.
 - `--prefix DIR`: Wine prefix (default `~/.local/share/brandish4-en/prefix`). Must be new, empty, or a prefix made earlier by this program. **The Wine prefix of another program (for example `~/.wine`) is refused before anything in it is changed.** The game folder and the prefix must be two separate folders.
 - `--original-intro-speed`: keep the original prologue typing speed. The English prologue has about twice as many letters as the Japanese, so by default it types twice as fast.
 - `--no-wave`: do not copy the CD music (the disc's WAVE folder, about 360 MB). The game's default MIDI music still works; only the "WAVE" music option stays off.
@@ -101,9 +101,11 @@ brandish4-en doctor
 
 `uninstall` removes the game folder, the Wine prefix, the menu entry and the icon. Your saves are copied to `~/.local/share/brandish4-en/saves-backup-<date>/` first (always outside the game folder), unless you add `--purge`. `--keep-prefix` keeps the prefix.
 
-Uninstall removes only folders this program made: each one carries a small marker file (`.brandish4-en-game`, `.brandish4-en-prefix`). A folder that already existed (empty) before the install is emptied but kept. If the game folder or the prefix has no marker, nothing at all is removed: the command says which folder it is, keeps the install record and ends with an error. It also reports a folder that you already deleted yourself.
+Uninstall removes only folders this program made: each one carries a small marker file (`.brandish4-en-game`, `.brandish4-en-prefix`) that records the folder's own path, so a marker copied or moved into another folder does not count. **Everything inside such a folder is removed, also files you put there yourself later**; only `save/` (and `clear/`, the cleared-game records) is backed up first. Keep your own files somewhere else. A folder that already existed (empty) before the install is emptied but kept. If the game folder or the prefix has no valid marker, nothing at all is removed: the command says which folder it is and why, keeps the install record and ends with an error. It also reports a folder that you already deleted yourself.
 
-`doctor` checks Wine, gamescope, the locale, the font and re-checks every installed file.
+`run` checks the Wine prefix every time it starts the game: if you deleted or emptied it, it is made again (with the Japanese settings); if it is not this program's prefix (another program's prefix, a copied marker), the game is not started and Wine is not called.
+
+`doctor` checks Wine, gamescope, the locale, the font, re-checks every installed file and checks that the game folder and the prefix are the ones this program made.
 
 ## Started from the menu
 
@@ -128,7 +130,7 @@ Fan translations are tolerated, not guaranteed legal. **Takedown on request:** i
 
 `dev/export-english.py --project <private translation tree>` regenerates `data/` from the translator's working files. It writes only ASCII files (so no Japanese can leak), replaces each Japanese line by its fingerprint, then runs the installer's own build on the original disc files and records the expected result in `data/english/expected-output.sha256`. `--reference DIR` also compares that build with an independent build of the private tools; `--files` picks the message files. The export stops instead of silently dropping English it cannot carry (anything new that the installer does not handle yet), and `data/` is only replaced when every check has passed.
 
-`dev/test_safety.py [--disc DISC.iso]` tests the folder safety rules (foreign Wine prefixes, folder checks, interrupted installs, uninstall reports, menu-entry quoting) in a throw-away folder with a stub `wine`; it never touches a real install, prefix or Wine. With `--disc` it also builds and interrupts real installs.
+`dev/test_safety.py [--disc DISC.iso]` tests the folder safety rules (foreign Wine prefixes, copied markers, markers of the early test builds, folder checks, interrupted and killed installs, the prefix check on every start, uninstall reports, menu-entry quoting) in a throw-away folder with a stub `wine`; it never touches a real install, prefix or Wine. With `--disc` it also builds and interrupts real installs.
 
 `dev/selftest.py DISC.iso` checks the format code against a disc without writing anything: every archive repacks identically, every compressed member round-trips, every message file rebuilds byte-identically without English and keeps all its pointers with synthetic English of other lengths, and the English build matches the release.
 

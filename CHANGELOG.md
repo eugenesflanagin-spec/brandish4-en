@@ -46,6 +46,20 @@ First public version.
   install is finished by running it again (and `run` refuses a half-installed game). The checks
   (folders, Wine) come before anything is written, and nothing is moved into place before the
   disc files and the result have passed their checks.
+- Safety, second round: the marker records the folder's resolved path and its device and inode
+  number, and counts only in that folder, so a marker copied or moved elsewhere (a `cp -a`
+  backup given as `--dest`) never makes a folder "ours" for install, run, uninstall, `--replace`
+  or doctor (the inode is compared only while the device number is unchanged, since btrfs can
+  renumber devices after a reboot). `run` checks the prefix on every start: a deleted or emptied
+  prefix is made again with the Japanese settings, another program's prefix is refused before any
+  `wine` call; doctor reports it. Markers of the unreleased early test builds (no recorded path)
+  count only in the default folders, and one without a recorded origin only in the default
+  prefix; an old install record whose folders this version never uses (for example the game
+  folder set to the data folder) is refused cleanly by uninstall, run and `--replace`. A first
+  install writes its install record before the first file moves in, so a killed install with
+  `--dest` is finished by the next install (also without `--dest`) or removed by uninstall. A
+  dangling symbolic link given as a folder is reported as such. README and man page: uninstall
+  removes everything inside a folder it owns (also files added later), except the backed-up saves.
 - `dev/export-english.py` (translator side, atomic, `--reference` check), `dev/selftest.py`
   (format round trips) and `dev/test_safety.py` (folder safety, in a throw-away folder with a stub
   `wine`).
