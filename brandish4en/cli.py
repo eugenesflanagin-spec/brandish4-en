@@ -180,9 +180,25 @@ def cmd_install(a):
         ui.error(why)
         return 1
     notes = []
-    if not a.no_prefix and not wine.which('wine'):
-        ui.error('Wine was not found. Install Wine 9 or newer first (or use --no-prefix).')
-        return 1
+    if not wine.which('wine'):
+        if not a.no_prefix:
+            ui.error('Wine was not found. Install Wine 9 or newer first (or use --no-prefix to install '
+                     'only the game files now).')
+            return 1
+        notes.append('Wine was not found - install Wine 9 or newer before playing.')
+    else:
+        txt, ver = wine.wine_version()
+        if ver and ver < (9, 0):
+            if not a.no_prefix:
+                ui.error('%s is too old: Wine 9 or newer is needed (or use --no-prefix to install only '
+                         'the game files now).' % txt)
+                return 1
+            notes.append('%s is too old - install Wine 9 or newer before playing.' % txt)
+        elif not ver:
+            notes.append('could not read the Wine version (%s) - Wine 9 or newer is needed.'
+                         % (txt or 'wine --version failed'))
+    for n in notes:
+        print('warning: ' + n, file=sys.stderr)
     if builder.install_state(game_dir) == 'installing':
         print('Finishing the interrupted install in %s' % game_dir)
     src = os.path.abspath(os.path.expanduser(a.source))
@@ -363,7 +379,7 @@ def main(argv=None):
     p.add_argument('--scale', type=int, default=0, metavar='N', help='gamescope output = 640x480 times N (default: fit the screen)')
     p.add_argument('--no-gamescope', action='store_true', help='plain Wine (640x480 window unless --fullscreen)')
     p.add_argument('--safe', action='store_true', help='start the game with /SAFE (no music, no intro movie)')
-    p.add_argument('--dry-run', action='store_true', help='only print what would be started')
+    p.add_argument('--dry-run', action='store_true', help='only print what would be started (works without Wine)')
     p.add_argument('game_args', nargs=argparse.REMAINDER, help='extra arguments for BR4_WIN.EXE after --')
     p = sub.add_parser('uninstall', help='remove the game folder, prefix and menu entry (only folders this installer '
                        'made; saves are backed up)')

@@ -188,7 +188,9 @@ def run(game_dir, prefix, mode='auto', filt='nearest', scale=0, gamescope=True, 
     """mode: auto (gamescope full screen if available, else a 640x480 window) | window | fullscreen"""
     wine = which('wine')
     if not wine:
-        raise RuntimeError('wine was not found')
+        if not dry_run:
+            raise RuntimeError('wine was not found (install Wine 9 or newer)')
+        wine = 'wine'
     env = base_env(prefix)
     use_gs = gamescope and which('gamescope')
     reg = [wine, 'reg']
@@ -215,6 +217,8 @@ def run(game_dir, prefix, mode='auto', filt='nearest', scale=0, gamescope=True, 
         print(' '.join('%s=%s' % (k, env[k]) for k in ('WINEPREFIX', 'WINEDLLOVERRIDES', 'LANG') if k in env))
         print(' '.join(cmd))
         print('(virtual desktop: %s)' % desk)
+        if not which('wine'):
+            print('(Wine was not found: install Wine 9 or newer before playing)')
         return 0
     out = open(log_path, 'w') if log_path else None
     try:
