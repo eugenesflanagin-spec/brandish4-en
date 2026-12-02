@@ -1,13 +1,8 @@
 # Maintainer: Eugene Flanagin <eflanagin@pm.me>
 # Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
-#
-# DRAFT - not ready for the AUR yet. Before publishing, fill in the placeholder below:
-#   _repo_url        the public repository (set; the source line uses its
-#                    .../archive/refs/tags/vX.Y.Z.tar.gz link)
-#   _tarball_sha256  sha256 of that release tarball (or let `updpkgsums` write it into sha256sums)
-# Until then makepkg stops at the download / checksum step on purpose.
+# Installer/launcher only - contains no game data; the player supplies their own Brandish 4 disc.
 _repo_url="https://github.com/eugenesflanagin-spec/brandish4-en"
-_tarball_sha256="REPLACE-WITH-THE-SHA256-OF-THE-RELEASE-TARBALL"
+_tarball_sha256="d3bf45f94900252c07fdedc7d8b0e26880b3d3aca80483e1358f3ec9ee9f8d37"
 
 pkgname=brandish4-en
 pkgver=0.1.1
