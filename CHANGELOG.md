@@ -2,7 +2,7 @@
 
 Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under the GNU GPL v3.0 or later (installer and tools) and CC BY-NC 4.0 (English translation text).
 
-## 0.1.0 - unreleased (2026-12-02)
+## 0.1.0 - 2026-12-02
 
 First public version.
 
