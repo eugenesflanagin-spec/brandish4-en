@@ -306,6 +306,11 @@ class CopiedMarker(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(b, 'my-own-file.txt')))
         os.rename(a, sb.path('moved'))
         self.assertEqual(owned.status(sb.path('moved'), GAME_MARKER), 'foreign')
+        os.rename(sb.path('moved'), sb.path('restore-src'))
+        shutil.copytree(sb.path('restore-src'), a)    # restored in place from a copy: other inode
+        s, why = owned.check(a, GAME_MARKER)
+        self.assertEqual(s, 'foreign')
+        self.assertIn('replaced by another folder', why)
 
     def test_copied_game_folder_is_never_ours(self):
         sb = Sandbox('copied-game')
@@ -750,6 +755,35 @@ cli.main(sys.argv[2:])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertFalse(os.path.exists(game2))
         self.assertFalse(os.path.exists(sb2.record))
+
+    def test_menu_start_after_killed_install(self):
+        """no command (menu / AppImage start) after a killed first install asks for the disc
+        again and finishes the install in the recorded folder"""
+        from brandish4en import builder
+        disc = os.environ['B4_TEST_DISC']
+        sb = Sandbox('disc-killed-menu')
+        game = sb.path('my', 'game')
+        self._killed_install(sb, 'install', disc, '--dest', game, '--no-prefix', '--no-wave', '--no-desktop')
+        code = ('import sys\nsys.path.insert(0, sys.argv[1])\nfrom brandish4en import cli\n'
+                'cli.ui.choose_source = lambda *a, **k: sys.argv[2]\nsys.exit(cli.main([]))\n')
+        r = subprocess.run([sys.executable, '-I', '-c', code, REPO, disc], env=sb.env(), capture_output=True,
+                           text=True, timeout=1800, stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('Finishing the interrupted install', r.stdout)
+        self.assertEqual(builder.install_state(game), 'complete')
+
+    def test_install_over_legacy_default_prefix(self):
+        """the first build's marker (no origin, no path) in the default prefix is still trusted"""
+        disc = os.environ['B4_TEST_DISC']
+        sb = Sandbox('disc-legacy-default-prefix')
+        pfx = os.path.join(sb.base, 'prefix')
+        foreign_prefix(pfx, legacy_marker=True)
+        r = sb.run('install', disc, '--no-wave', '--no-desktop')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(os.path.join(pfx, PREFIX_MARKER)) as f:
+            text = f.read()
+        for want in ('origin=created', 'state=complete', 'path='):
+            self.assertIn(want, text)
 
     def test_replace_keeps_copied_old_folder(self):
         disc = os.environ['B4_TEST_DISC']

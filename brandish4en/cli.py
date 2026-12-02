@@ -495,8 +495,10 @@ def main(argv=None):
             return cmd_uninstall(a)
         if a.cmd == 'doctor':
             return cmd_doctor(a)
-        # no command: play when installed, else ask for the disc
-        if load_state():
+        # no command: play when installed, else ask for the disc (an unfinished install is
+        # finished in the folder its record names)
+        st = load_state()
+        if st and st.get('state') != 'installing':
             return cmd_run(ap.parse_args(['run']))
         src = ui.choose_source()
         if not src:

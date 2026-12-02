@@ -136,7 +136,7 @@ def setup_prefix(prefix, log=print, old_ok=False):
     why = prefix_problem(prefix, old_ok)
     if why:
         raise RuntimeError(why)
-    mark, _ = owned.claim(prefix, MARKER, MARKER_TITLE, old_ok)      # marked before wineboot writes anything
+    mark, _ = owned.claim(prefix, MARKER, MARKER_TITLE, old_ok, legacy_ok=old_ok)      # marked before wineboot writes anything
     env = base_env(prefix)
     log('Preparing the Wine prefix %s (this can take a minute) ...' % prefix)
     subprocess.run([wine, 'wineboot', '-i'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

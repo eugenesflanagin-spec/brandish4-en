@@ -57,7 +57,8 @@ First public version.
   prefix; an old install record whose folders this version never uses (for example the game
   folder set to the data folder) is refused cleanly by uninstall, run and `--replace`. A first
   install writes its install record before the first file moves in, so a killed install with
-  `--dest` is finished by the next install (also without `--dest`) or removed by uninstall. A
+  `--dest` is finished by the next install (also without `--dest`, or a start from the menu)
+  or removed by uninstall; a start from the menu asks for the disc again instead of failing. A
   dangling symbolic link given as a folder is reported as such. README and man page: uninstall
   removes everything inside a folder it owns (also files added later), except the backed-up saves.
 - `dev/export-english.py` (translator side, atomic, `--reference` check), `dev/selftest.py`

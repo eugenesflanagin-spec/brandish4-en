@@ -109,10 +109,14 @@ def check(path, name, old_ok=False, legacy_ok=False):
                                'by this installer.' % path)
         return 'ours', ''
     st = os.stat(path)
-    if m['path'] != real(path) or (m['dev'] == st.st_dev and m['ino'] != st.st_ino):
+    if m['path'] != real(path):
         return 'foreign', ('%s carries a marker file of this installer that was written for another '
                            'folder (%s), so it was copied or moved here; the folder is treated as not '
                            'made by this installer.' % (path, m['path']))
+    if m['dev'] == st.st_dev and m['ino'] != st.st_ino:
+        return 'foreign', ('%s is not the folder this installer made there: it was replaced by another '
+                           'folder (a copy or a restored backup) that carries the old marker file, so it '
+                           'is treated as not made by this installer.' % path)
     return 'ours', ''
 
 
@@ -121,14 +125,17 @@ def status(path, name, old_ok=False, legacy_ok=False):
     return check(path, name, old_ok, legacy_ok)[0]
 
 
-def claim(path, name, title, old_ok=False):
+def claim(path, name, title, old_ok=False, legacy_ok=False):
     """make sure we may write into path -> (marker info, True when claimed just now).
     Raises NotOurs for a folder that is not new, empty or ours; nothing is changed then."""
-    s, why = check(path, name, old_ok)
+    s, why = check(path, name, old_ok, legacy_ok)
     if s == 'foreign':
         raise NotOurs('%s It is left alone: choose a new or empty folder.' % why)
     if s == 'ours':
-        return read_marker(path, name), False
+        m = read_marker(path, name)
+        if m['origin'] == UNKNOWN:               # a trusted legacy marker: rewritten as 'created'
+            m['origin'] = CREATED
+        return m, False
     if s == 'missing':
         os.makedirs(path)
         origin = CREATED
@@ -146,7 +153,7 @@ def plan_remove(path, name, old_ok=False, legacy_ok=False):
     if s == 'foreign':
         return 'not-ours'
     origin = read_marker(path, name)['origin']
-    if origin == UNKNOWN:                        # only reaches here with legacy_ok
+    if origin == UNKNOWN:                        # a legacy marker trusted by the caller (legacy_ok)
         origin = CREATED
     return {CREATED: 'remove', EMPTY: 'empty'}.get(origin, 'not-ours')
 
