@@ -78,13 +78,18 @@ def build_patched(orig, intro_speed=True, log=print):
 def check_expected(out, intro_speed, log=print):
     exp = data.expected_output()
     if not exp:
-        log('  (this data set has no expected-output list)')
-        return
-    bad = []
-    for name, b in out.items():
+        raise InstallError('the English data has no expected-output.sha256 list, so the result '
+                           'cannot be checked (broken package - please report this)')
+    bad, unlisted = [], []
+    for name, b in sorted(out.items()):
         key = name if (name != 'BR4_WIN.EXE' or intro_speed) else name + '#no-intro-speed'
-        if key in exp and exp[key] != sha256(b):
+        if key not in exp:
+            unlisted.append(key)
+        elif exp[key] != sha256(b):
             bad.append(name)
+    if unlisted:
+        raise InstallError('expected-output.sha256 has no entry for %s, so the result cannot be '
+                           'checked (broken package - please report this)' % ', '.join(unlisted))
     if bad:
         raise InstallError('the result differs from the release build: %s (please report this)' % ', '.join(bad))
     log('  result is identical to the release build (%d files checked)' % len(out))
