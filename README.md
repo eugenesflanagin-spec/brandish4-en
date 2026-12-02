@@ -32,7 +32,7 @@ An English fan translation of **Brandish 4: Nemureru Kami no Tou** (Nihon Falcom
 - **Events:** the short pop-ups inside event scenes ("Received the Whip, and equipped it.").
 - **Names:** speakers, the heroes and monsters. The stone tablets and signboards.
 
-Still in Japanese: pictures with Japanese text drawn into them (the title logo subtitle, the credits, the four skill buttons next to the message window, the STATUS status icons, the "Garahad" name plate), the kana alphabet of the name-entry screen, and the developers' hidden debug menus. The 4 Greek letters on the tablets stay Greek on purpose: they are passwords. The installer still needs a Japanese font so the remaining Japanese shows correctly.
+Still in Japanese: pictures with Japanese text drawn into them (the title logo subtitle, the credits, the four skill buttons next to the message window, the STATUS status icons, the "Garahad" name plate), the name-entry screen (its kana and kanji alphabet), the developers' hidden debug menus, and the settings comments the game writes into the Windows registry. The 4 Greek letters on the tablets stay Greek on purpose: they are passwords. The installer still needs a Japanese font so the remaining Japanese shows correctly.
 
 ## What you need
 
