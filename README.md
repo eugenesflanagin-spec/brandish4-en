@@ -63,7 +63,7 @@ What happens, step by step:
 3. It rebuilds the text archive, writes the event pop-ups into the event archive (in place, same length), patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text, the roulette colour names) and writes the English names into the new-game files.
 4. It checks the result against the release (sha256), then creates a Wine prefix with Japanese settings and a menu entry. The icon comes from your own `BR4_WIN.EXE`.
 
-Every check (folders, Wine, the disc) comes before anything is written. The files are prepared in a hidden folder inside the game folder and moved into place at the end. If an install is interrupted (power cut, full disk), run the same command again: it finishes the install. Until then `run` refuses to start the half-installed game.
+The folder and Wine checks come before anything is written. The disc files are then checked while they are copied into a hidden folder inside the game folder, and nothing is moved into place until every check has passed; if a check fails, a game folder made by this run is removed again. If an install is interrupted (power cut, full disk), run the same command again: it finishes the install. Until then `run` refuses to start the half-installed game.
 
 Options:
 

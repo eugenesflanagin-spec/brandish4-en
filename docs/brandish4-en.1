@@ -57,7 +57,9 @@ copy. The game folder defaults to
 the Wine prefix to
 .IR ~/.local/share/brandish4-en/prefix .
 Saves in the game folder are kept on reinstall.
-Every check comes before anything is written. If an install is interrupted, running the same
+The folder and Wine checks come before anything is written; the disc files are checked while they
+are copied into a hidden folder inside the game folder, and nothing is moved into place until
+every check has passed. If an install is interrupted, running the same
 command again finishes it;
 .B run
 refuses to start a half-installed game.

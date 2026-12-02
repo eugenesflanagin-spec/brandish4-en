@@ -171,7 +171,7 @@ def cmd_install(a):
         old['game_dir'] if old else DEFAULT_GAME)
     prefix = os.path.abspath(os.path.expanduser(a.prefix)) if a.prefix else (
         old['prefix'] if old else DEFAULT_PREFIX)
-    # --- every check comes before anything is written
+    # --- folder and Wine checks come before anything is written
     why = check_paths(game_dir, prefix)
     if why:
         ui.error(why)

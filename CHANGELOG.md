@@ -43,8 +43,9 @@ First public version.
   kept and the exit status is 1. The game folder may not be or hold the program's data folder,
   and the saves backup always goes outside the game folder. Files are staged inside the game
   folder and the marker says "installing" until the last file is in place, so an interrupted
-  install is finished by running it again (and `run` refuses a half-installed game). All checks
-  (folders, Wine, the disc) come before anything is written.
+  install is finished by running it again (and `run` refuses a half-installed game). The checks
+  (folders, Wine) come before anything is written, and nothing is moved into place before the
+  disc files and the result have passed their checks.
 - `dev/export-english.py` (translator side, atomic, `--reference` check), `dev/selftest.py`
   (format round trips) and `dev/test_safety.py` (folder safety, in a throw-away folder with a stub
   `wine`).
