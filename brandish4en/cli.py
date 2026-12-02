@@ -55,9 +55,27 @@ def save_state(st):
 
 
 def launcher_path():
-    if os.environ.get('APPIMAGE'):
-        return os.environ['APPIMAGE']
-    return os.path.realpath(sys.argv[0])
+    """the program to put into the menu entry: the AppImage file when running from one, else this
+    launcher. $APPIMAGE is trusted only when this code really runs from the AppImage's $APPDIR."""
+    me = os.path.realpath(sys.argv[0])
+    appimage, appdir = os.environ.get('APPIMAGE'), os.environ.get('APPDIR')
+    if appimage and appdir and os.path.isabs(appimage) and os.path.isfile(appimage) and \
+            any(owned.inside(p, appdir) for p in (me, os.path.realpath(__file__))):
+        return appimage
+    return me
+
+
+_EXEC_RESERVED = set(' \t\n"\'\\><~|&;$*?#()`')
+
+
+def desktop_exec_arg(arg):
+    """one Exec= argument written per the Desktop Entry spec: quoted when it holds a reserved
+    character (with ", `, $ and \\ backslash-escaped inside the quotes), % doubled, and then the
+    general string escaping (so a literal backslash in a quoted argument becomes four)"""
+    if not arg or any(c in _EXEC_RESERVED for c in arg):
+        arg = '"' + ''.join('\\' + c if c in '"`$\\' else c for c in arg) + '"'
+    arg = arg.replace('%', '%%')
+    return arg.replace('\\', '\\\\').replace('\n', '\\n').replace('\t', '\\t').replace('\r', '\\r')
 
 
 def write_desktop(icons):
@@ -68,8 +86,7 @@ def write_desktop(icons):
         with open(p, 'wb') as f:
             f.write(png)
         paths.append(p)
-    exe = launcher_path()
-    q = '"%s"' % exe.replace('\\', '\\\\').replace('"', '\\"') if ' ' in exe else exe
+    q = desktop_exec_arg(launcher_path())
     os.makedirs(os.path.dirname(DESKTOP), exist_ok=True)
     with open(DESKTOP, 'w', encoding='utf-8') as f:
         f.write('[Desktop Entry]\nType=Application\nName=Brandish 4 (English)\n'
