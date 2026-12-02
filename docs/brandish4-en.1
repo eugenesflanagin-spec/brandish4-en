@@ -16,6 +16,7 @@ brandish4-en \- install and play the Brandish 4 English fan translation
 .RB [ \-\-no\-wave ]
 .RB [ \-\-no\-prefix ]
 .RB [ \-\-no\-desktop ]
+.RB [ \-\-replace ]
 .br
 .B brandish4-en run
 .RB [ \-\-window | \-\-fullscreen ]
@@ -43,7 +44,10 @@ files, checks them by sha256, replaces the Japanese text with the English line b
 is checked against a fingerprint of the Japanese it replaces) and patches the program in place.
 .PP
 Without a command, the game is started when it is installed; otherwise a dialog (zenity or
-kdialog) or a terminal prompt asks for the disc image and installs it.
+kdialog) or a terminal prompt asks for the disc image and installs it. Started from the
+applications menu without zenity or kdialog, it opens itself in a terminal emulator when one is
+found; otherwise it shows a desktop notification (notify\-send) and writes the message to
+.IR ~/.local/state/brandish4-en/messages.log .
 .SH COMMANDS
 .TP
 .BI install " SOURCE"
@@ -53,7 +57,25 @@ copy. The game folder defaults to
 the Wine prefix to
 .IR ~/.local/share/brandish4-en/prefix .
 Saves in the game folder are kept on reinstall.
+Every check comes before anything is written. If an install is interrupted, running the same
+command again finishes it;
+.B run
+refuses to start a half-installed game.
 .RS
+.TP
+.BI \-\-dest " DIR"
+game folder. It must be new, empty or an earlier install made by this program, must not be or
+hold the data folder
+.IR ~/.local/share/brandish4-en ,
+and inside that folder only the default
+.I game
+is allowed.
+.TP
+.BI \-\-prefix " DIR"
+Wine prefix. It must be new, empty or a prefix made earlier by this program; the prefix of another
+program (for example
+.IR ~/.wine )
+is refused before anything in it is changed. The game folder and the prefix must not overlap.
 .TP
 .B \-\-original\-intro\-speed
 keep the original prologue typing speed (default: twice as fast, for the longer English text)
@@ -66,7 +88,19 @@ create the Wine prefix on the first run instead
 .TP
 .B \-\-no\-desktop
 no menu entry and icon
+.TP
+.B \-\-replace
+when the game is already installed elsewhere: install it here, then remove the old game folder
+(saves are backed up first) and the old prefix. Without it, an install with a different
+.B \-\-dest
+or
+.B \-\-prefix
+is refused.
 .RE
+.IP
+Without
+.BR \-\-no\-prefix ,
+the install stops when Wine is missing or older than version 9; with it, it only warns.
 .TP
 .B run
 Start the game. With gamescope it runs at 640x480 and is scaled by a whole number to fill the
@@ -92,19 +126,25 @@ plain Wine
 pass /SAFE to the game (no music, no intro movie)
 .TP
 .B \-\-dry\-run
-print the command instead of starting it
+print the command instead of starting it (works without Wine)
 .RE
 .TP
 .B uninstall
 Remove the game folder, the Wine prefix, the menu entry and the icon. Saves are copied to
 .I ~/.local/share/brandish4-en/saves-backup-DATE
-first unless
+(outside the game folder) first unless
 .B \-\-purge
 is given.
 .B \-\-keep\-prefix
 keeps the prefix,
 .B \-\-yes
 does not ask.
+Only folders this program made are removed (they hold a marker file,
+.I .brandish4-en-game
+or
+.IR .brandish4-en-prefix );
+a folder that existed empty before the install is emptied and kept. When the game folder or the
+prefix has no marker, nothing is removed, the install record is kept and the exit status is 1.
 .TP
 .B doctor
 Check Python, Wine (9 or newer), gamescope, the ja_JP.UTF-8 locale, a Japanese font, the dialog
@@ -118,11 +158,17 @@ base of the default game folder, prefix, menu entry and icons (default ~/.local/
 run logs go to $XDG_STATE_HOME/brandish4-en (default ~/.local/state)
 .TP
 .B BRANDISH4_EN_NO_GUI
-when set, never open dialogs
+when set, never open dialogs, terminal windows or notifications
 .SH FILES
 .TP
 .I ~/.local/share/brandish4-en/install.json
 install record (paths and the sha256 of every installed file)
+.TP
+.I ~/.local/state/brandish4-en/run-DATE.log
+output of each game start
+.TP
+.I ~/.local/state/brandish4-en/messages.log
+messages shown while started from the menu without zenity or kdialog
 .SH NOTES
 Start a NEW GAME after installing: names come from the new-game templates, so saves made with the
 Japanese version keep Japanese names.

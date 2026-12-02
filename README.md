@@ -38,20 +38,20 @@ Still in Japanese: pictures with Japanese text drawn into them (the title logo s
 
 | What | Why | Notes |
 |---|---|---|
-| The Brandish 4 Windows disc | the game itself | The 2005 re-release disc is the one checked. Other pressings are refused with a clear message; please report them. |
+| The Brandish 4 Windows disc | the game itself | The 2005 re-release disc is the one checked. Other pressings are refused with a clear message; please report them on the project's issue tracker (link added at release). |
 | Python 3.8 or newer | runs the installer | standard library only, nothing to `pip install` |
 | Wine 9 or newer | runs the Windows game | your system Wine; no Wine is bundled |
 | A Japanese font | menus that are still Japanese | Noto Sans CJK JP or IPAGothic (any Japanese font works) |
 | The `ja_JP.UTF-8` locale | Japanese code page for Wine | Arch: enable it in `/etc/locale.gen`, run `locale-gen`. Debian/Ubuntu: `sudo dpkg-reconfigure locales`. Fedora: `glibc-langpack-ja` |
 | gamescope (optional) | sharp full-screen scaling | without it the game plays in a 640x480 window |
-| zenity or kdialog (optional) | dialogs when started from the menu | without them the terminal is used |
+| zenity or kdialog (optional) | dialogs when started from the menu | without them, see [Started from the menu](#started-from-the-menu) |
 
 `brandish4-en doctor` checks all of this.
 
 ## Install
 
 ```
-brandish4-en install SOURCE [--dest DIR] [--prefix DIR] [--original-intro-speed] [--no-wave] [--no-prefix] [--no-desktop]
+brandish4-en install SOURCE [--dest DIR] [--prefix DIR] [--original-intro-speed] [--no-wave] [--no-prefix] [--no-desktop] [--replace]
 ```
 
 `SOURCE` is your disc image (`.iso`, or a raw `.bin`) or a folder: a mounted disc, a copy of the disc, or a game folder installed from it.
@@ -63,14 +63,18 @@ What happens, step by step:
 3. It rebuilds the text archive, writes the event pop-ups into the event archive (in place, same length), patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text, the roulette colour names) and writes the English names into the new-game files.
 4. It checks the result against the release (sha256), then creates a Wine prefix with Japanese settings and a menu entry. The icon comes from your own `BR4_WIN.EXE`.
 
+Every check (folders, Wine, the disc) comes before anything is written. The files are prepared in a hidden folder inside the game folder and moved into place at the end. If an install is interrupted (power cut, full disk), run the same command again: it finishes the install. Until then `run` refuses to start the half-installed game.
+
 Options:
 
-- `--dest DIR`: game folder (default `~/.local/share/brandish4-en/game`). Must be empty or an earlier install made by this program; a folder with your own game copy is never written to. Your saves (`save/`) are kept when you reinstall.
-- `--prefix DIR`: Wine prefix (default `~/.local/share/brandish4-en/prefix`).
+- `--dest DIR`: game folder (default `~/.local/share/brandish4-en/game`). Must be new, empty, or an earlier install made by this program; a folder with your own game copy is never written to. It must not be (or hold) the program's data folder `~/.local/share/brandish4-en`, and inside that folder only the default `game` is allowed. Your saves (`save/`) are kept when you reinstall.
+- `--prefix DIR`: Wine prefix (default `~/.local/share/brandish4-en/prefix`). Must be new, empty, or a prefix made earlier by this program. **The Wine prefix of another program (for example `~/.wine`) is refused before anything in it is changed.** The game folder and the prefix must be two separate folders.
 - `--original-intro-speed`: keep the original prologue typing speed. The English prologue has about twice as many letters as the Japanese, so by default it types twice as fast.
 - `--no-wave`: do not copy the CD music (the disc's WAVE folder, about 360 MB). The game's default MIDI music still works; only the "WAVE" music option stays off.
 - `--no-prefix`: do not create the Wine prefix now; the first `run` does it.
 - `--no-desktop`: no menu entry and icon.
+- `--replace`: only needed when the game is already installed somewhere else. Without it, an install with a different `--dest` or `--prefix` is refused, so that the first copy is not forgotten. With it, the game is installed in the new place and then the old game folder (saves are backed up first) and the old prefix are removed, as `uninstall` would. Folders not made by this program are left alone.
+- Wine: without `--no-prefix`, the install stops when Wine is missing or older than version 9. With `--no-prefix` it only warns.
 
 ## Play
 
@@ -84,7 +88,7 @@ brandish4-en run [--window | --fullscreen] [--filter nearest|linear|fsr|nis|pixe
 - `--scale N`: fixed scale factor instead of "fit the screen".
 - `--no-gamescope`: plain Wine. The game then plays in a 640x480 Wine window (or full screen with `--fullscreen`).
 - `--safe`: starts the game with its own `/SAFE` switch (no music, no intro movie) if something hangs at start-up.
-- `--dry-run`: only print the command that would be started.
+- `--dry-run`: only print the command that would be started (works without Wine).
 
 A log of every run is written to `~/.local/state/brandish4-en/`.
 
@@ -95,7 +99,15 @@ brandish4-en uninstall [--purge] [--keep-prefix] [--yes]
 brandish4-en doctor
 ```
 
-`uninstall` removes the game folder, the Wine prefix, the menu entry and the icon. Your saves are copied to `~/.local/share/brandish4-en/saves-backup-<date>/` first, unless you add `--purge`. `doctor` checks Wine, gamescope, the locale, the font and re-checks every installed file.
+`uninstall` removes the game folder, the Wine prefix, the menu entry and the icon. Your saves are copied to `~/.local/share/brandish4-en/saves-backup-<date>/` first (always outside the game folder), unless you add `--purge`. `--keep-prefix` keeps the prefix.
+
+Uninstall removes only folders this program made: each one carries a small marker file (`.brandish4-en-game`, `.brandish4-en-prefix`). A folder that already existed (empty) before the install is emptied but kept. If the game folder or the prefix has no marker, nothing at all is removed: the command says which folder it is, keeps the install record and ends with an error. It also reports a folder that you already deleted yourself.
+
+`doctor` checks Wine, gamescope, the locale, the font and re-checks every installed file.
+
+## Started from the menu
+
+The menu entry starts `brandish4-en` without a terminal. The first time, it asks for the disc image with a zenity or kdialog file dialog. Without zenity or kdialog it opens itself in a terminal emulator (konsole, gnome-terminal, xfce4-terminal, kitty, alacritty, foot, xterm and others) and asks there. With no terminal emulator either, it shows a desktop notification (`notify-send`) saying how to install from a terminal. All such messages are also written to `~/.local/state/brandish4-en/messages.log`. `BRANDISH4_EN_NO_GUI=1` turns all of this off.
 
 ## How this stays legal (as far as a fan translation can)
 
@@ -104,7 +116,7 @@ brandish4-en doctor
 - The English text is stored per line (file and line number) with a 12-character sha256 fingerprint of the Japanese line. The Japanese text itself is never stored; it comes from your disc at install time.
 - Small EXE changes are stored as "at this position, if the original bytes have this fingerprint, write this English text or these few code bytes".
 
-Fan translations are tolerated, not guaranteed legal. **Takedown on request:** if you are a rights holder and want this project taken down, open an issue or write to eflanagin@pm.me and it will be removed.
+Fan translations are tolerated, not guaranteed legal. **Takedown on request:** if you are a rights holder and want this project taken down, say so on the project's issue tracker (link added at release) or write to eflanagin@pm.me and it will be removed.
 
 ## Packages
 
@@ -115,6 +127,8 @@ Fan translations are tolerated, not guaranteed legal. **Takedown on request:** i
 ## Updating the English data (for the translator)
 
 `dev/export-english.py --project <private translation tree>` regenerates `data/` from the translator's working files. It writes only ASCII files (so no Japanese can leak), replaces each Japanese line by its fingerprint, then runs the installer's own build on the original disc files and records the expected result in `data/english/expected-output.sha256`. `--reference DIR` also compares that build with an independent build of the private tools; `--files` picks the message files. The export stops instead of silently dropping English it cannot carry (anything new that the installer does not handle yet), and `data/` is only replaced when every check has passed.
+
+`dev/test_safety.py [--disc DISC.iso]` tests the folder safety rules (foreign Wine prefixes, folder checks, interrupted installs, uninstall reports, menu-entry quoting) in a throw-away folder with a stub `wine`; it never touches a real install, prefix or Wine. With `--disc` it also builds and interrupts real installs.
 
 `dev/selftest.py DISC.iso` checks the format code against a disc without writing anything: every archive repacks identically, every compressed member round-trips, every message file rebuilds byte-identically without English and keeps all its pointers with synthetic English of other lengths, and the English build matches the release.
 

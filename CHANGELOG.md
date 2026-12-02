@@ -8,13 +8,20 @@ First public version.
 
 - `brandish4-en install`: builds the English game from the player's own disc image (`.iso`, raw
   `.bin`) or folder. Every disc file is checked by sha256; every English line by the fingerprint of
-  the Japanese line it replaces. The result is compared with the release build.
+  the Japanese line it replaces. The result is compared with the release build; a file missing
+  from `expected-output.sha256` stops the install. `--replace` moves an existing install to a new
+  `--dest` / `--prefix` (without it, a second install elsewhere is refused). Wine 9 or newer is
+  checked first (it only warns with `--no-prefix`).
 - `brandish4-en run`: Wine with Japanese settings; gamescope integer scaling when available
-  (`--window`, `--fullscreen`, `--filter`, `--scale`, `--no-gamescope`, `--safe`, `--dry-run`).
+  (`--window`, `--fullscreen`, `--filter`, `--scale`, `--no-gamescope`, `--safe`, `--dry-run`;
+  the dry run works without Wine).
 - `brandish4-en uninstall` (saves are backed up) and `brandish4-en doctor`.
 - Wine prefix: code page 932, Japanese font substitution (fontconfig picks an installed Japanese
   font), wineusb disabled, no Mono/Gecko.
-- Menu entry and icon (the icon is taken from the player's own `BR4_WIN.EXE`).
+- Menu entry and icon (the icon is taken from the player's own `BR4_WIN.EXE`); the `Exec=` line
+  is quoted per the Desktop Entry spec, and `$APPIMAGE` is used only when running from that
+  AppImage. Started from the menu without zenity or kdialog, the program opens a terminal
+  emulator, or else shows a notification and writes `~/.local/state/brandish4-en/messages.log`.
 - English: all dialog (message files 2-16: every area and every hero, shops, tavern, casino,
   arena, the Lore Speaker), signboards and tablets, prologues and all 14 endings, all items and
   descriptions, names, menus, choices, save/load and record screens, system messages, error
@@ -28,6 +35,16 @@ First public version.
   independent private build (checked with `dev/export-english.py --reference` and a real install
   from the disc image).
 - Packaging: AppImage build script, Arch PKGBUILD draft, man page.
-- Safety: the game folder gets a marker file; install never writes into, and uninstall never
-  deletes, a folder it did not create. Wine is checked before anything is copied.
-- `dev/export-english.py` (translator side, atomic, `--reference` check) and `dev/selftest.py`.
+- Safety: the game folder and the Wine prefix each get a marker file. Install writes only into a
+  folder that is new, empty or marked; a non-empty folder without the marker (your own game copy,
+  the Wine prefix of another program) is refused before anything in it is changed. Uninstall
+  removes only marked folders: one the installer created is deleted, one that already existed
+  empty is emptied and kept; if a folder has no marker, nothing is removed, the install record is
+  kept and the exit status is 1. The game folder may not be or hold the program's data folder,
+  and the saves backup always goes outside the game folder. Files are staged inside the game
+  folder and the marker says "installing" until the last file is in place, so an interrupted
+  install is finished by running it again (and `run` refuses a half-installed game). All checks
+  (folders, Wine, the disc) come before anything is written.
+- `dev/export-english.py` (translator side, atomic, `--reference` check), `dev/selftest.py`
+  (format round trips) and `dev/test_safety.py` (folder safety, in a throw-away folder with a stub
+  `wine`).
