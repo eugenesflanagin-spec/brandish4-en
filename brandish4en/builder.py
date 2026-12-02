@@ -5,9 +5,10 @@
      (sha256 checked while copying; the files to patch stay in memory)
   2. VTW_DAT0: dump the original message files in memory, swap in the English rows by (file, id)
      after checking each row's original-text hash, rebuild, compress, repack
-  3. BR4_WIN.EXE: in-place string + code patches (hash-checked)
-  4. VTW_SV00-04.LIB: English names (hash-checked)
-  5. compare the result with the release's expected sha256, then move it into the game folder
+  3. VTW_DAT6: event pop-ups written in place, same byte length (hash-checked)
+  4. BR4_WIN.EXE: in-place string + code patches (hash-checked)
+  5. VTW_SV00-04.LIB: English names (hash-checked)
+  6. compare the result with the release's expected sha256, then move it into the game folder
      (save/, clear/ and omake/ are never touched)
 """
 import hashlib
@@ -15,9 +16,9 @@ import os
 import shutil
 import time
 
-from . import data, exepatch, icon, lzss, msgtext, names, source, vtw
+from . import data, evnt, exepatch, icon, lzss, msgtext, names, source, vtw
 
-PATCHED = ['BR4_WIN.EXE', 'VTW_DAT0.HDR', 'VTW_DAT0.LIB'] + names.FILES
+PATCHED = ['BR4_WIN.EXE', 'VTW_DAT0.HDR', 'VTW_DAT0.LIB', 'VTW_DAT6.HDR', 'VTW_DAT6.LIB'] + names.FILES
 GAME_DIRS = ('save', 'clear', 'omake')       # created by the original installer; the game needs them
 MARKER = '.brandish4-en-game'                # marks a game folder made by this installer
 
@@ -57,6 +58,13 @@ def build_patched(orig, intro_speed=True, log=print):
         total += n
         log('  %-13s %4d English rows, %6d bytes (game limit %d)' % (member, n, len(new), lzss.limit_for(member)))
     out['VTW_DAT0.HDR'], out['VTW_DAT0.LIB'] = vtw.pack(orig['VTW_DAT0.HDR'], orig['VTW_DAT0.LIB'], override)
+    # --- VTW_DAT6 (event pop-ups)
+    try:
+        out['VTW_DAT6.HDR'], out['VTW_DAT6.LIB'], n = evnt.apply(orig['VTW_DAT6.HDR'], orig['VTW_DAT6.LIB'],
+                                                                 data.evnt_rows(), log)
+    except evnt.EventError as e:
+        raise InstallError(str(e))
+    log('  VTW_DAT6      %4d event pop-ups' % n)
     # --- EXE
     out['BR4_WIN.EXE'], n = exepatch.apply(orig['BR4_WIN.EXE'], data.exe_entries(), intro_speed)
     log('  BR4_WIN.EXE   %4d patches%s' % (n, '' if intro_speed else ' (original prologue speed)'))

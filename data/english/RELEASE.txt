@@ -1,4 +1,5 @@
 Brandish 4 English data, exported 2026-12-02
-message rows: itemlist 266, mess00 389, mess02 240, mess11 126, mess13 80, mess20 202
+message rows: itemlist 266, mess00 389, mess02 240, mess03 243, mess04 200, mess05 147, mess06 153, mess07 192, mess08 241, mess09 127, mess10 111, mess11 126, mess12 43, mess13 80, mess14 100, mess15 35, mess16 55, mess20 202
 names: 3751 fields
-EXE: 241 strings, 4 code patches
+event pop-ups: 11
+EXE: 895 strings, 6 code patches

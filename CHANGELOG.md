@@ -15,8 +15,18 @@ First public version.
 - Wine prefix: code page 932, Japanese font substitution (fontconfig picks an installed Japanese
   font), wineusb disabled, no Mono/Gecko.
 - Menu entry and icon (the icon is taken from the player's own `BR4_WIN.EXE`).
-- English: early-game dialog, Quien's opening, signboards and tablets, prologues and endings, all
-  items, names, system messages, item and STATUS screens. See `data/english/RELEASE.txt`.
+- English: all dialog (message files 2-16: every area and every hero, shops, tavern, casino,
+  arena, the Lore Speaker), signboards and tablets, prologues and all 14 endings, all items and
+  descriptions, names, menus, choices, save/load and record screens, system messages, error
+  dialogs and the event pop-ups. See `data/english/RELEASE.txt`.
+- Event pop-ups (archive VTW_DAT6): new `data/english/evnt.tsv` (file, id, offset, length,
+  fingerprint of the original bytes, English); written in place with the original byte length,
+  padded with spaces, because the text sits inside the event bytecode.
+- EXE: 895 strings; new code patch for the roulette colour names (colour table rewritten with a
+  4-byte stride and one `lea` re-encoded with the same length).
+- The install result (EXE, VTW_DAT0, VTW_DAT6, VTW_SV00-04) is byte-identical to the translator's
+  independent private build (checked with `dev/export-english.py --reference` and a real install
+  from the disc image).
 - Packaging: AppImage build script, Arch PKGBUILD draft, man page.
 - Safety: the game folder gets a marker file; install never writes into, and uninstall never
   deletes, a folder it did not create. Wine is checked before anything is copied.

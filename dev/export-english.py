@@ -7,20 +7,24 @@ usage: python3 -I dev/export-english.py --project PRIVATE_ROOT [--files mess02 m
 PRIVATE_ROOT is the translation project (never published). Read from it:
   text/messNN.tsv, text/itemlist.tsv  id, offset, refs, japanese, english  (english = final, wrapped)
   text/names.tsv                      file, record, offset, japanese, english, max_bytes, align
+  text/NNevnt.tsv                     id, offset, refs, japanese, english  (event pop-ups, DAT6)
   tools/br4_exe_strings.py            the EXE string / code tables (plan() on the disc EXE)
   tools/br4_exe_palette_patch.py      the Wine palette fix (OFF / ORIG / NEW)
   iso/BR4_WIN, iso/WAVE               the original disc files (only hashed / used for the self-test)
 Written to DATA_DIR (default: data/ of this repository):
-  disc.sha256, english/<file>.tsv, english/names.tsv, english/exe.tsv,
+  disc.sha256, english/<file>.tsv, english/names.tsv, english/exe.tsv, english/evnt.tsv,
   english/expected-output.sha256, english/RELEASE.txt
 Rules enforced here: every written file is pure ASCII (no Japanese can leak), the Japanese text is
 replaced by a 12-hex sha256 prefix, and the public installer code then rebuilds all patched files
 from the disc files and must accept every row (hash + tag checks) - its sha256s are recorded.
 --files limits the message files (default: every text/*.tsv that has English).
-The export STOPS when a text/*.tsv that this pipeline does not handle (event pop-ups NNevnt.tsv,
-BR4_WIN_EXE.tsv, anything new) has English - extend the installer first, or pass --allow-unhandled.
+The export STOPS when a text/*.tsv that this pipeline does not handle (anything new) has English -
+extend the installer first, or pass --allow-unhandled. Handled: messNN/itemlist, names.tsv, NNevnt.tsv
+(event pop-ups) and BR4_WIN_EXE.tsv (its english column is documentation; the EXE patches come from
+tools/br4_exe_strings.py).
 --reference DIR compares the public build with an independent private build (build/combined layout:
-exe/BR4_WIN.EXE, archives/VTW_DAT0.HDR/.LIB, sv/VTW_SV0n.LIB) and stops on any difference.
+exe/BR4_WIN.EXE, archives/VTW_DAT0.HDR/.LIB + VTW_DAT6.HDR/.LIB, sv/VTW_SV0n.LIB) and stops on any
+difference.
 """
 import argparse
 import csv
@@ -34,7 +38,8 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from brandish4en import builder, data, exepatch, msgtext, names  # noqa: E402
+from brandish4en import builder, data, evnt, exepatch, lzss, msgtext, names, vtw  # noqa: E402
+import re  # noqa: E402
 
 
 def load_module(path, name):
@@ -151,7 +156,7 @@ def run():
             has = any(r.get('english') for r in read_tsv(os.path.join(text_dir, fn)))
         except (KeyError, csv.Error):
             has = False
-        if not has or stem in counts:
+        if not has or stem in counts or stem == 'BR4_WIN_EXE' or re.fullmatch(r'\d\devnt', stem):
             continue
         if stem == 'itemlist' or (stem.startswith('mess') and stem[4:].isdigit()):
             skipped.append(stem)
@@ -160,8 +165,8 @@ def run():
     if skipped:
         print('NOTE: English not exported (not in --files): %s' % ' '.join(skipped))
     if unhandled:
-        msg = ('English in %s is NOT handled by the public installer (only messNN/itemlist, names.tsv and '
-               'tools/br4_exe_strings.py are)' % ', '.join(unhandled))
+        msg = ('English in %s is NOT handled by the public installer (only messNN/itemlist, names.tsv, '
+               'NNevnt.tsv and tools/br4_exe_strings.py are)' % ', '.join(unhandled))
         if not a.allow_unhandled:
             sys.exit('STOP: ' + msg + '. Extend the installer or pass --allow-unhandled.')
         print('WARNING: ' + msg)
@@ -179,6 +184,41 @@ def run():
                                                  names.sha12(r['japanese']), r['english']))
         nn += 1
     write(os.path.join(eng, 'names.tsv'), buf.getvalue())
+
+    # ---- event pop-ups (VTW_DAT6): file, id, offset, length, hash of the original bytes, English
+    dat6 = vtw.members(open(os.path.join(disc_game, 'VTW_DAT6.HDR'), 'rb').read(),
+                       open(os.path.join(disc_game, 'VTW_DAT6.LIB'), 'rb').read())
+    buf = io.StringIO()
+    buf.write('\t'.join(evnt.COLS) + '\n')
+    ne = 0
+    for fn in sorted(os.listdir(text_dir)):
+        if not re.fullmatch(r'\d\devnt\.tsv', fn):
+            continue
+        stem = fn[:-4]
+        rows = [r for r in read_tsv(os.path.join(text_dir, fn)) if r['english']]
+        if not rows:
+            continue
+        dec, _ = lzss.decompress(dat6[stem + '._sy'])
+        for r in rows:
+            where = '%s row %s' % (fn, r['id'])
+            off = int(r['offset'], 16)
+            end = dec.index(0, off)
+            orig = dec[off:end]
+            jp, pos = bytearray(), 0
+            for m in evnt.TAG.finditer(r['japanese']):
+                jp += r['japanese'][pos:m.start()].encode('cp932')
+                jp += b'\r\n' if m.group(1) == 'crlf' else bytes([int(m.group(1)[1:], 16)])
+                pos = m.end()
+            jp += r['japanese'][pos:].encode('cp932')
+            if dec[off - 1] != 0x2F or bytes(jp) != orig:
+                sys.exit('%s: the disc bytes at 0x%x are not this pop-up' % (where, off))
+            en = r['english']
+            if not ascii_ok(en):
+                sys.exit('%s: English has non-ASCII characters' % where)
+            evnt.encode(en, len(orig), where)                     # same rules as the installer
+            buf.write('%s\t%s\t%x\t%d\t%s\t%s\n' % (stem, r['id'], off, len(orig), evnt.sha12(orig), en))
+            ne += 1
+    write(os.path.join(eng, 'evnt.tsv'), buf.getvalue())
 
     # ---- EXE: the private tool's plan on the disc EXE -> offset, length, hash(original), English
     exe = open(os.path.join(disc_game, 'BR4_WIN.EXE'), 'rb').read()
@@ -232,7 +272,8 @@ def run():
     write(os.path.join(eng, 'expected-output.sha256'), '\n'.join(lines) + '\n')
     if a.reference:
         ref = os.path.abspath(a.reference)
-        where = {'BR4_WIN.EXE': 'exe', 'VTW_DAT0.HDR': 'archives', 'VTW_DAT0.LIB': 'archives'}
+        where = {'BR4_WIN.EXE': 'exe', 'VTW_DAT0.HDR': 'archives', 'VTW_DAT0.LIB': 'archives',
+                 'VTW_DAT6.HDR': 'archives', 'VTW_DAT6.LIB': 'archives'}
         diff = []
         for n in builder.PATCHED:
             rp = os.path.join(ref, where.get(n, 'sv'), n)
@@ -245,6 +286,7 @@ def run():
     rel = ['Brandish 4 English data, exported %s' % datetime.date.today().isoformat(),
            'message rows: %s' % ', '.join('%s %d' % kv for kv in sorted(counts.items())),
            'names: %d fields' % nn,
+           'event pop-ups: %d' % ne,
            'EXE: %d strings, %d code patches' % (ng, len(ent) - ng)]
     write(os.path.join(eng, 'RELEASE.txt'), '\n'.join(rel) + '\n')
     print('\n'.join(rel))

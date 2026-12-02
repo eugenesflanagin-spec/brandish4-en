@@ -4,7 +4,8 @@
 Every entry: file offset, length, short hash of the ORIGINAL bytes there, and the new content:
   text  English (ASCII, '\\n' = line feed, '\\\\' = backslash), NUL-padded to the length; every
         string stays at its address, so no pointer changes
-  hex   a few code bytes (Wine palette fix, wider item-name box, prologue typing speed)
+  hex   a few code bytes (Wine palette fix, wider item-name box, prologue typing speed, roulette
+        colour table + its lea)
 Groups: 'string', 'palette' (Wine needs it: the 8-bit palette is never created otherwise),
 'code', 'intro-speed' (optional: the English prologue types 2x faster).
 """

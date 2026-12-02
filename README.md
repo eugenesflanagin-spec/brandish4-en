@@ -23,14 +23,16 @@ An English fan translation of **Brandish 4: Nemureru Kami no Tou** (Nihon Falcom
 
 ## What is in English
 
-The text of the game is being translated in parts. `data/english/RELEASE.txt` lists exactly what this release contains. Right now:
+`data/english/RELEASE.txt` lists exactly what this release contains. Right now:
 
-- **Dialog:** the early tower and town, Quien's opening, the arena and tavern, the stone tablets and signboards, all NEW GAME prologues and all 14 endings.
+- **All dialog:** every conversation from the first tower floor to the final area, for all five heroes (the town, the guardian demons and spirits, Movue, Xanon, Saras, Mermelada and Garahad's own scenes, the Lore Speaker's hints and book readings), all NEW GAME prologues and all 14 endings.
+- **Shops and games:** shop and trade replies, the weapon and item shops, the tavern and its patrons, the Eighth Wonder casino (the BLADE card game, roulette, the dice game, the Medal Exchange) and the underground arena.
 - **Items:** all item names and item descriptions, the item window and the STATUS screen (classes, elements, area names).
-- **Names:** speakers, the heroes and monsters.
-- **Messages:** the one-line messages at the bottom of the screen (examining walls, doors and chests, quick save and load, level up).
+- **Menus and messages:** menus and choices, the save and load screens, the record screen, ranking, the one-line messages at the bottom of the screen, trap and item messages, error dialogs.
+- **Events:** the short pop-ups inside event scenes ("Received the Whip, and equipped it.").
+- **Names:** speakers, the heroes and monsters. The stone tablets and signboards.
 
-Still in Japanese: dialog in the middle and late game (being translated), menus, a few short pop-ups, and pictures with Japanese text drawn into them (title logo subtitle, credits, some icons). The installer needs a Japanese font so this text shows correctly.
+Still in Japanese: pictures with Japanese text drawn into them (the title logo subtitle, the credits, the four skill buttons next to the message window, the STATUS status icons, the "Garahad" name plate), the kana alphabet of the name-entry screen, and the developers' hidden debug menus. The 4 Greek letters on the tablets stay Greek on purpose: they are passwords. The installer still needs a Japanese font so the remaining Japanese shows correctly.
 
 ## What you need
 
@@ -58,7 +60,7 @@ What happens, step by step:
 
 1. The installer finds `BR4_WIN.EXE` and the data archives on your disc and copies the game files to the game folder (about 60 MB, plus about 360 MB of CD music if your disc has the WAVE folder). Every file is checked by its sha256 against the known disc.
 2. It reads the Japanese text from your files, in memory, and swaps in the English line by line. Each English line carries a short fingerprint of the Japanese line it replaces, so a different disc version is noticed instead of producing garbled text.
-3. It rebuilds the text archive, patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text) and writes the English names into the new-game files.
+3. It rebuilds the text archive, writes the event pop-ups into the event archive (in place, same length), patches `BR4_WIN.EXE` in place (English strings, a Wine palette fix, a faster prologue typewriter for the longer English text, the roulette colour names) and writes the English names into the new-game files.
 4. It checks the result against the release (sha256), then creates a Wine prefix with Japanese settings and a menu entry. The icon comes from your own `BR4_WIN.EXE`.
 
 Options:
@@ -112,7 +114,7 @@ Fan translations are tolerated, not guaranteed legal. **Takedown on request:** i
 
 ## Updating the English data (for the translator)
 
-`dev/export-english.py --project <private translation tree>` regenerates `data/` from the translator's working files. It writes only ASCII files (so no Japanese can leak), replaces each Japanese line by its fingerprint, then runs the installer's own build on the original disc files and records the expected result in `data/english/expected-output.sha256`. `--reference DIR` also compares that build with an independent build of the private tools; `--files` picks the message files. The export stops instead of silently dropping English it cannot carry (for example event pop-ups), and `data/` is only replaced when every check has passed.
+`dev/export-english.py --project <private translation tree>` regenerates `data/` from the translator's working files. It writes only ASCII files (so no Japanese can leak), replaces each Japanese line by its fingerprint, then runs the installer's own build on the original disc files and records the expected result in `data/english/expected-output.sha256`. `--reference DIR` also compares that build with an independent build of the private tools; `--files` picks the message files. The export stops instead of silently dropping English it cannot carry (anything new that the installer does not handle yet), and `data/` is only replaced when every check has passed.
 
 `dev/selftest.py DISC.iso` checks the format code against a disc without writing anything: every archive repacks identically, every compressed member round-trips, every message file rebuilds byte-identically without English and keeps all its pointers with synthetic English of other lengths, and the English build matches the release.
 

@@ -7,6 +7,7 @@ data/english/messNN.tsv    id, orig, english       (id = row of the dumped origi
 data/english/itemlist.tsv                           orig = short hash of the original string)
 data/english/names.tsv     file, offset, record, align, orig, english
 data/english/exe.tsv       offset, length, orig, kind, value, group, label
+data/english/evnt.tsv      file, id, offset, length, orig, english   (event pop-ups, VTW_DAT6)
 data/english/expected-output.sha256   sha256 of every patched file this release produces
 """
 import os
@@ -37,11 +38,14 @@ def read_tsv(path):
     return head, rows
 
 
+NOT_MESSAGES = ('names.tsv', 'exe.tsv', 'evnt.tsv')
+
+
 def message_files():
     """-> {archive member name: {id: (orig hash, english)}}"""
     out = {}
     for fn in sorted(os.listdir(ENGLISH)):
-        if not fn.endswith('.tsv') or fn in ('names.tsv', 'exe.tsv'):
+        if not fn.endswith('.tsv') or fn in NOT_MESSAGES:
             continue
         head, rows = read_tsv(os.path.join(ENGLISH, fn))
         if head != ['id', 'orig', 'english']:
@@ -69,6 +73,16 @@ def exe_entries():
     if not os.path.exists(path):
         return []
     return read_tsv(path)[1]
+
+
+def evnt_rows():
+    path = os.path.join(ENGLISH, 'evnt.tsv')
+    if not os.path.exists(path):
+        return []
+    head, rows = read_tsv(path)
+    if head != ['file', 'id', 'offset', 'length', 'orig', 'english']:
+        raise DataError('evnt.tsv: unexpected columns')
+    return rows
 
 
 def disc_manifest():

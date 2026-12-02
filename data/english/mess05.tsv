@@ -1,0 +1,148 @@
+id	orig	english
+0	6911741425c6	Come on in.
+1	1972f263722b	See ya.
+2	4c144d8216dd	I'll take it for {var:00,FF}T.{n}That a deal?
+3	3d7a76f4059f	That'll be {var:00,FF}{str:00,FF}.{n}You sure?
+4	80e854af920c	Thanks.
+5	f3c0c3e1e19a	You ain't got enough money.
+6	2853cc0d5e52	You ain't got enough Jin.
+8	a31280d6dc8a	You can't carry that much.
+9	bcda4d46a0f7	Can't take that one off your hands.
+10	32fcb2846baa	You're wearing that.
+11	0b2c08956d57	Want it appraised?{n}Appraising takes 2 Jin.{n}So what'll it be?
+13	782d8e01d92b	There. That's what it is.
+14	755a6b218c56	Want me to power that up?{n}It'll take {var:00,FF} Jin.{n}You've got the Jin, right?
+15	e77f4c83b1b5	Can't power that one up.
+16	e06b1b70174b	That's already powered up to the{n}limit. Can't do any more to it.
+17	30504fbf2096	Which attribute do you want added?
+18	e19bc196b9f6	Change "{str:01,FF}" to{n}"{str:02,FF}"? You'll lose the{n}"{str:01,FF}" one. Still okay?
+19	08ec77367e5f	That'll take 1 Jin.{n}You've got the Jin, right?
+20	70ba257f6844	Hang on a sec.
+21	434ea8296f2d	Here ya go. All done.
+22	a84bd2039635	What, just browsing?
+28	aee0be1b4174	Hi, welcome!
+29	e9533efacf3b	Come again, okay?
+30	a3a688ed12ee	I'll take it for {var:00,FF}T,{n}then. How's that?
+31	ae1a62891ce6	That's {var:00,FF}{str:00,FF}.{n}How's that, then?
+32	4e0b8a523dce	Thanks!
+33	936bf4e78d71	You don't have enough money.
+34	77ae51b841b7	You don't have enough Jin.
+36	9162c4aa3bbc	Looks like your pack's too full{n}to carry it.
+37	38a7c68f3da3	I can't take that.
+38	90204188f70d	You're wearing that, you know.
+39	40e9050c493c	Want that appraised?{n}Appraising takes 2 Jin.{n}What'll it be?
+41	4f2a1a53a936	There, now we know what it is.
+42	15f8f69b6c5b	Want that powered up?{n}It needs {var:00,FF} Jin.{n}You sure?
+43	6cb4a655fb41	That can't be powered up.
+44	2cd9bdf7c1ee	It's already powered up to the{n}limit. It can't go any higher.
+45	5240f66e9dc9	Which attribute do you want to add?
+46	6310880fc8d1	Change "{str:01,FF}" to{n}"{str:02,FF}"? You'll lose the{n}"{str:01,FF}" attribute. Okay?
+47	645ff23d4082	Then it needs 1 Jin. You sure?
+48	b1a1e6ec4021	Wait just a sec.
+49	ffd157144b12	There, all done.
+50	c0ef7df9bce5	What, just window-shopping?
+56	6001f93c73ac	Welcome.
+57	cded9e5bb899	Thank you very much.
+58	e9b7adf6b294	We can take that for {var:00,FF}T.{n}Is that all right?
+59	beee1f52d97a	It will be {var:00,FF}{str:00,FF}.{n}Is that all right?
+60	1749b2e403ed	Thank you.
+61	de64ca555e67	You don't have enough money.
+62	36cfd017cf17	You don't have enough Jin.
+64	2296fe062015	Your pack is full.
+65	e5c757213584	I'm afraid we don't handle that.
+66	58eb3a0b5dbe	You're wearing that.
+67	76fb95c53d1d	Shall I appraise that?{n}An appraisal requires 2 Jin.{n}Is that all right?
+69	868d14c24dd9	The appraisal is done.
+70	ae6f0d1c2a11	Shall I power that up?{n}It requires {var:00,FF} Jin.{n}Is that all right?
+71	8970cc68d4ec	That can't be powered up.
+72	6e817dbb65b0	It's already powered up to the{n}limit. It can't go any higher.
+73	bb3d3ae31cf2	Which attribute would you like?
+74	e432e2dd7fb5	Change "{str:01,FF}" to{n}"{str:02,FF}"? This will remove{n}"{str:01,FF}". All right?
+75	4048eb450431	That requires 1 Jin.{n}Is that all right?
+76	fd997ced682b	One moment, please.
+77	4291eecfbb58	Here you are. All done.
+78	0ab6ea0a2c3e	What a pity.
+84	aee0be1b4174	Hi, welcome!
+85	e9533efacf3b	Come again, okay?
+86	a3a688ed12ee	I'll take it for {var:00,FF}T,{n}then. How's that?
+87	ae1a62891ce6	That's {var:00,FF}{str:00,FF}.{n}How's that, then?
+88	4e0b8a523dce	Thanks!
+89	936bf4e78d71	You don't have enough money.
+90	77ae51b841b7	You don't have enough Jin.
+92	9162c4aa3bbc	Looks like your pack's too full{n}to carry it.
+93	38a7c68f3da3	I can't take that.
+94	90204188f70d	You're wearing that, you know.
+95	40e9050c493c	Want that appraised?{n}Appraising takes 2 Jin.{n}What'll it be?
+97	4f2a1a53a936	There, now we know what it is.
+98	15f8f69b6c5b	Want that powered up?{n}It needs {var:00,FF} Jin.{n}You sure?
+99	6cb4a655fb41	That can't be powered up.
+100	2cd9bdf7c1ee	It's already powered up to the{n}limit. It can't go any higher.
+101	7bc68acd2dee	Which attribute do you want?
+102	6310880fc8d1	Change "{str:01,FF}" to{n}"{str:02,FF}"? You'll lose the{n}"{str:01,FF}" attribute. Okay?
+103	645ff23d4082	Then it needs 1 Jin. You sure?
+104	b1a1e6ec4021	Wait just a sec.
+105	ffd157144b12	There, all done.
+106	c0ef7df9bce5	What, just window-shopping?
+112	aee0be1b4174	Welcome, welcome.
+113	a9bfe17caa36	Do come again.
+114	83b5e9b0775a	I'll take it for {var:00,FF}T.{n}Will that do?
+115	65552b376504	That'd be {var:00,FF}{str:00,FF}.{n}Will that do?
+116	3c26d871c7d7	Much obliged.
+117	67dc1276f177	Seems you're short on money.
+118	fd6f95c0e841	Not enough Jin, eh.
+120	3b39dd17d880	Looks like you can't carry any more.
+121	41e3892500ef	Can't take that one, I'm afraid.
+122	e5c1673b4835	Can't take it while you're wearing{n}it, heh.
+123	246ac931e4d6	You'd like that appraised?{n}That'll cost you 2 Jin.{n}Shall I?
+125	2ed0f93fc7b9	There we are, all appraised.
+126	233e6e6e317e	Power it up, you say?{n}That needs {var:00,FF} Jin.{n}Shall I?
+127	ffd71fff74b1	That can't be powered up.
+128	feb15d538c4e	It's already powered up to the{n}limit. Can't do any more than that.
+129	a5a5abd9f4ac	Which attribute will it be?
+130	2656c06bb6c5	Change "{str:01,04}" to "{str:02,04}", eh?{n}The "{str:01,04}" attribute will be lost.{n}That all right?
+131	9da51fb838e7	That needs 1 Jin. Shall I?
+132	c0046af41534	Wait just a little while.
+133	292a976cf98b	There we are, all done.
+134	8dd41c4e73ec	What, only asking, were you?
+140	32167c222ef6	Wewcome!
+141	dd2002d98c15	{name:Guna}CHEAPSKATE CUSTOMER! KEE KEE KEE!
+142	aacff5cdf1fa	I'll buy it for {var:00,FF}T.{n}Ith that okay?{n}
+143	1730fc30b1cd	That'th {var:00,FF}{str:00,FF}.{n}Ith that okay?{n}
+144	179ae2d7e659	Thank you vewy much!{n}
+145	0d0b0eb61a9e	You don't have enough money!{n}
+146	ea469ebb8c42	You don't have enough Jin!{n}
+148	2fc680237c63	Your bag ith full!{n}
+149	2ffbe3ec3f4a	I can't take that one!{n}
+150	4672c717c522	You're wearing that one!{n}
+151	b5edb8abcd2f	Appwaithe that one?{n}Appwaithing needth 2 Jin.{n}
+153	8cd03f3c6c16	Now I know what it ith!{n}
+154	2aba54711f22	Power up that one?{n}It needth {var:00,FF} Jin.{n}Ith that okay?
+155	ddf5ba89e3a7	I can't power up that one!{n}
+156	60f7ba9949fe	Thith one'th already powered up{n}all the way to the limit.{n}I can't do any more!{n}
+157	214e37e8831b	Which attwibute do you want?{n}
+158	44ee6cd3d49a	Change "{str:01,FF}" to{n}"{str:02,FF}"? Then the{n}"{str:01,FF}" one ith gone!{n}
+159	73df2296e9f4	That needth 1 Jin.{n}Ith that okay?{n}
+160	4413bc3e2430	Pleathe wait a moment!{n}Click-clack, click-clack, click...
+161	9a77a395d85b	Here, all done!{n}
+162	035e57f9417c	Awww, that'th too bad...{n}
+168	39df652eb748	So, you've come.
+169	97d26cbc8fbd	Do come again, won't you.
+170	97afc217813a	I'll take that for {var:00,FF}T.{n}Will that do?
+171	1353be72551f	That is {var:00,FF}{str:00,FF}.{n}What say you?
+172	4e0b8a523dce	Thank you kindly.
+173	a31dd8df1a79	You're short on money, I see.
+174	7378e1fdb1de	Not enough Jin, it seems.
+176	17d8aacbfdbe	Your pack is full, it seems.
+177	0884c61d15dc	That I cannot deal in.
+178	0ab97ec3fb47	You're wearing that one, you know.
+179	d395709c4a05	You wish that appraised?{n}Appraising takes 2 Jin.{n}What will you do?
+181	d2ef782c8d84	There. The appraisal is done.
+182	95bbee2dbe1c	You wish that powered up?{n}It needs {var:00,FF} Jin.{n}Is that what you want?
+183	ffd71fff74b1	That cannot be powered up.
+184	379ae334d211	It's already powered up to the{n}limit. It can go no further.
+185	186eda867d15	Which attribute shall I add?
+186	b1f6a7fb36fe	So you'd change "{str:01,FF}"{n}to "{str:02,FF}"? You'll lose{n}"{str:01,FF}". Will that do?
+187	fa141d14bc8e	Then that needs 1 Jin.
+188	930ad033c88b	Wait a little while.
+189	4110a898c165	There, it is done.
+190	56325c34565f	What is this? Not to your liking?

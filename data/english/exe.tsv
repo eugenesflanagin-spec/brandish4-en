@@ -1,16 +1,133 @@
 offset	length	orig	kind	value	group	label
 0x00d507	6	33e7278ca067	hex	909090909090	palette	Wine: always create the 8-bit DirectDraw palette
+0x072e26	2	c5926c7e725f	hex	0c95	code	VA 0x473a25 lea ecx,[edx+edx*2+0x4c96cc] -> lea ecx,[edx*4+0x4c96cc] (colour table stride 4)
 0x09ede9	1	67586e98fad2	hex	03	intro-speed	intro typewriter 6 -> 3 ticks per glyph (VA 0x49f9e8 push 6 -> push 3)
 0x0aa27a	1	148de9c5a7a4	hex	78	code	enchant name box clear width 0x70 -> 0x78
 0x0aa9b4	1	148de9c5a7a4	hex	78	code	forge name box clear width 0x70 -> 0x78
+0x0c3f28	17	3cd15c9dc4bb	text	   The Rules    	string	VA 0x4c5528
+0x0c3f39	17	1c307e2cf24d	text	Enter the Arena 	string	VA 0x4c5539
+0x0c4500	35	380a3c5c968a	text	Poison and medicine neutralized.	string	VA 0x4c5b00
+0x0c452d	31	5518e38d3abe	text	The poison and medicine mixed.	string	VA 0x4c5b2d
+0x0c455a	44	bc5c8953dac7	text	Failed!!\nSome of the charm's magic escaped.	string	VA 0x4c5b5a
+0x0c49b8	15	3482241d51f8	text	    Lampas    	string	VA 0x4c5fb8
+0x0c49c7	15	b334817772e4	text	    Regen     	string	VA 0x4c5fc7
+0x0c49d6	15	c4440421350b	text	    Roche     	string	VA 0x4c5fd6
+0x0c49e5	15	09e6c83e072e	text	     Vent     	string	VA 0x4c5fe5
+0x0c49f4	15	14afdcf31d3a	text	    Ombre     	string	VA 0x4c5ff4
+0x0c4a03	15	bbc331473a28	text	    Phalm     	string	VA 0x4c6003
+0x0c4a12	15	5edaec1fc58e	text	     Luce     	string	VA 0x4c6012
+0x0c4a21	15	7335a62c71a6	text	     Aune     	string	VA 0x4c6021
+0x0c4a30	15	65bf7bfe1c47	text	     Duru     	string	VA 0x4c6030
+0x0c4a3f	15	c98c9f28288f	text	    Lakshi    	string	VA 0x4c603f
+0x0c4a4e	15	dfb48a688190	text	     Maya     	string	VA 0x4c604e
+0x0c4a5d	15	462b968f274b	text	    Saras     	string	VA 0x4c605d
+0x0c4aa0	15	e8c6ea8c7874	text	    Vasalt    	string	VA 0x4c60a0
+0x0c4aaf	15	be5598084fa4	text	    Vadder    	string	VA 0x4c60af
+0x0c4abe	15	f57d1bc53632	text	    Vonfa     	string	VA 0x4c60be
+0x0c4acd	15	7b7e20b033af	text	    Ventu     	string	VA 0x4c60cd
+0x0c4adc	15	27d434163812	text	    Viedo     	string	VA 0x4c60dc
+0x0c4aeb	15	9d1e67deea6d	text	     Vron     	string	VA 0x4c60eb
+0x0c4b09	15	a962685d66f1	text	   Vadoaro    	string	VA 0x4c6109
+0x0c5810	23	7632d48103f3	text	      Advise surrender	string	VA 0x4c6e10
+0x0c5830	28	8ea6c18c9f90	text	  Plan to minimize losses	string	VA 0x4c6e30
+0x0c5850	24	de1904c281b9	text	    Abandon the kingdom	string	VA 0x4c6e50
+0x0c5870	24	cabdb929d5e3	text	  Share half, sow half	string	VA 0x4c6e70
+0x0c5890	22	acf8b88faa43	text	   Divide it equally	string	VA 0x4c6e90
+0x0c58b0	21	cbbaa987dfdb	text	   Give it to no one	string	VA 0x4c6eb0
+0x0c58d0	18	fd1aed746286	text	 Fight barehanded	string	VA 0x4c6ed0
+0x0c58f0	14	2de42f00cce5	text	     Run away	string	VA 0x4c6ef0
+0x0c5910	17	238626632b8b	text	 Beg forgiveness	string	VA 0x4c6f10
+0x0c5930	24	eb74a6d8ab0c	text	 Grant a peaceful death	string	VA 0x4c6f30
+0x0c5950	24	05ca82174667	text	Stay by them to the end	string	VA 0x4c6f50
+0x0c5970	17	b2f581bea918	text	       Walk away	string	VA 0x4c6f70
+0x0c5a70	50	d0b89fe19c20	text	Mermelada\n"Learn just how foolish you are."	string	VA 0x4c7070
+0x0c5aa2	42	96071c3a03c4	text	Mermelada\n"It's too late to cry and beg."	string	VA 0x4c70a2
+0x0c5ad4	48	2810e8d78bce	text	Mermelada\n"Heh heh. Try as hard as you like."	string	VA 0x4c70d4
+0x0c6058	46	bf0b343e86f0	text	Mermelada\n"Cheeky girl. I won't forgive you."	string	VA 0x4c7658
+0x0c6086	46	b5c633a86b8a	text	Mermelada\n"You're leaving your back open."	string	VA 0x4c7686
+0x0c60b4	40	b8ca600977be	text	Mermelada\n"Just give up and rest easy."	string	VA 0x4c76b4
+0x0c66f0	15	787fbb047e7d	text	    Agriel    	string	VA 0x4c7cf0
+0x0c66ff	15	6f2f540dba17	text	 Heavy Hammer 	string	VA 0x4c7cff
+0x0c670e	15	8d794629150e	text	   Zanzara    	string	VA 0x4c7d0e
+0x0c7d40	31	17cd31f0fcc0	text	Efina: Now then, the Deal.	string	VA 0x4c9340
+0x0c7d7c	37	cd313f584d53	text	Efina: Then I'll Attack.	string	VA 0x4c937c
+0x0c7db8	35	deaeab266c9e	text	Efina: Your Attack first.	string	VA 0x4c93b8
+0x0c7df4	21	7322fc64de72	text	Efina: Bolt.	string	VA 0x4c93f4
+0x0c7e30	52	fe0f514b9bae	text	Efina: Oh my.\n       Nicely done.	string	VA 0x4c9430
+0x0c7e6c	23	02a23c0a8b85	text	Efina: Mirror.	string	VA 0x4c946c
+0x0c7ea8	48	cfdbed153bdd	text	Efina: Oops.\n       You got me.	string	VA 0x4c94a8
+0x0c7ee4	58	f34357ce860e	text	Efina: You're good...\n       I lose.	string	VA 0x4c94e4
+0x0c7f20	25	49ba4842e8c2	text	Efina: Too bad.	string	VA 0x4c9520
+0x0c7f5c	34	26fd5f93afa7	text	Efina: A tie. The field is clear.	string	VA 0x4c955c
+0x0c80cc	9	f40d42097597	hex	52656400426c61636b	code	roulette colour table 0x4c96cc: aka/kuro (stride 3) -> Red/Black (stride 4); NUL after Black = old 00
+0x0c9c30	25	3b5844f06d5f	text	           (Dee - Light)	string	VA 0x4cb230
+0x0c9c49	25	2c4634153655	text	         (Dee - Neutral)	string	VA 0x4cb249
+0x0c9c62	25	b53df40c643b	text	            (Dee - Dark)	string	VA 0x4cb262
+0x0c9c7b	25	36822f02089f	text	         (Clare - Light)	string	VA 0x4cb27b
+0x0c9c94	25	3270da4cfc36	text	       (Clare - Neutral)	string	VA 0x4cb294
+0x0c9cad	25	5607ceca837a	text	          (Clare - Dark)	string	VA 0x4cb2ad
+0x0c9cc6	25	0a710f21b261	text	         (Quien - Light)	string	VA 0x4cb2c6
+0x0c9cdf	25	ed73a1141a93	text	       (Quien - Neutral)	string	VA 0x4cb2df
+0x0c9cf8	25	f25d74f575a6	text	          (Quien - Dark)	string	VA 0x4cb2f8
+0x0c9d11	25	80896bf570ee	text	             (Mermelada)	string	VA 0x4cb311
+0x0c9d2a	25	c4b23a59a08d	text	               (Garahad)	string	VA 0x4cb32a
 0x0c9e30	7	5554a510ace6	text	Bro	string	VA 0x4cb430
 0x0c9e39	9	826b73c4aa68	text	Sis	string	VA 0x4cb439
 0x0c9e42	7	27565ca636bb	text	Boss	string	VA 0x4cb442
 0x0c9e4b	6	b3be32d846a2	text	Ma'am	string	VA 0x4cb44b
+0x0c9ee8	5	d920aaadd3c5	text	Whip	string	VA 0x4cb4e8
+0x0c9ef1	9	368ec0c2f5cd	text	Gauntlet	string	VA 0x4cb4f1
+0x0c9efa	8	4b2b2119e382	text	Cuirass	string	VA 0x4cb4fa
+0x0c9f03	4	a34da3150c6f	text	Rod	string	VA 0x4cb503
+0x0c9f0c	9	b4303c875ec7	text	Bracelet	string	VA 0x4cb50c
+0x0c9f15	7	36f3df02db14	text	Robe	string	VA 0x4cb515
+0x0c9f1e	6	ab01765065bd	text	Sword	string	VA 0x4cb51e
+0x0c9f27	7	6c7a9fd8303b	text	Shield	string	VA 0x4cb527
+0x0c9f30	6	8bfd5607abb9	text	Armor	string	VA 0x4cb530
+0x0c9f39	9	3704e32f62ef	text	Scarf	string	VA 0x4cb539
+0x0c9f42	7	78c8e8557a41	text	Gloves	string	VA 0x4cb542
+0x0c9f4b	7	db94e683ec45	text	Suit	string	VA 0x4cb54b
+0x0c9fd8	23	71833a65493c	text	      HP Damage       	string	VA 0x4cb5d8
+0x0c9fef	23	1346f4eb71d6	text	      MP Damage       	string	VA 0x4cb5ef
+0x0ca006	23	ec918b914473	text	  Poison Resistance   	string	VA 0x4cb606
+0x0ca01d	23	4a7c5f631db4	text	   Curse Resistance   	string	VA 0x4cb61d
+0x0ca034	23	47a3514840dc	text	 Confusion Resistance 	string	VA 0x4cb634
+0x0ca04b	23	89fd476a0220	text	        Revive        	string	VA 0x4cb64b
+0x0cf6c7	15	e08d269e3ade	text	   Bal Rosa   	string	VA 0x4d12c7
+0x0cf6d6	15	645c11410118	text	   Onyabhan   	string	VA 0x4d12d6
+0x0cf6e5	15	28dc831a70bf	text	    Angela    	string	VA 0x4d12e5
+0x0cf6f4	15	1fd8ca5a810f	text	 Galian Sword 	string	VA 0x4d12f4
+0x0cf703	15	69befe9c7301	text	  Cardo-Kin   	string	VA 0x4d1303
+0x0cf712	15	009eafb831ef	text	   Matilda    	string	VA 0x4d1312
+0x0cf721	15	e67b521d57d9	text	    Genbu     	string	VA 0x4d1321
+0x0cf730	15	5909137f236f	text	    Yonyon    	string	VA 0x4d1330
+0x0cf73f	15	f62cabc06ff9	text	     Myu      	string	VA 0x4d133f
+0x0cf74e	15	ce65a3dde8c6	text	  G. Hammer   	string	VA 0x4d134e
+0x0cf760	16	db6927053331	text	Money      %8dT	string	VA 0x4d1360
+0x0cf770	16	62eb10790990	text	Medals     %8dM	string	VA 0x4d1370
+0x0cf780	11	ec4892880637	text	Buy Medals	string	VA 0x4d1380
+0x0cf79c	10	eef29d2766d5	text	   Buy	string	VA 0x4d139c
+0x0cf7a8	9	0ee40f82f0e7	text	   Quit	string	VA 0x4d13a8
 0x0cf7b8	25	f5eee4ce8051	text	Cost                %5dT	string	VA 0x4d13b8
 0x0cf7d4	25	b444d1b17ad1	text	Quantity             %5d	string	VA 0x4d13d4
 0x0cf7f0	16	ffa2cde8fe3b	text	 Type        %s	string	VA 0x4d13f0
 0x0cf800	11	62aca15270b7	text	Name    %s	string	VA 0x4d1400
+0x0cf818	9	e70d06482dea	text	******pt	string	VA 0x4d1418
+0x0cf834	11	145f8a0a3a5a	text	******wins	string	VA 0x4d1434
+0x0cf840	14	282bcd344b4e	text	  Card Types	string	VA 0x4d1440
+0x0cf850	14	755a2c2d2efc	text	 How to Play	string	VA 0x4d1450
+0x0cf860	14	1b5f07a34d93	text	 Game History	string	VA 0x4d1460
+0x0cf870	19	5cf20f2d97a6	text	****************M 	string	VA 0x4d1470
+0x0cf884	9	cb6562bf8864	text	******W 	string	VA 0x4d1484
+0x0cf89c	14	fed5d0aaba81	text	%s%s's Room%s	string	VA 0x4d149c
+0x0cf8ac	15	9bc87685ea07	text	************  	string	VA 0x4d14ac
+0x0cf8bc	18	57929000ee90	text	%4dh %2dm %2ds	string	VA 0x4d14bc
+0x0cf8d0	15	33a968faa098	text	Secrets Used	string	VA 0x4d14d0
+0x0cf8e0	11	bff85a735abe	text	Saves	string	VA 0x4d14e0
+0x0cf8ec	9	8f969ae98cea	text	Deaths	string	VA 0x4d14ec
+0x0cf8f8	7	4ff0052ac81d	text	Kills	string	VA 0x4d14f8
+0x0cf900	9	2a277db1ed6b	text	Playtime	string	VA 0x4d1500
+0x0cf90c	6	3d46179fabb3	text	Align	string	VA 0x4d150c
 0x0cffe0	12	0a00985910c0	text	   Arena   	string	VA 0x4d1be0
 0x0cffec	12	a30094a8d35a	text	   Town    	string	VA 0x4d1bec
 0x0cfff8	12	c2dcfb9ffbdf	text	Labyrinth 2	string	VA 0x4d1bf8
@@ -217,12 +334,68 @@ offset	length	orig	kind	value	group	label
 0x0d19e8	18	b3c4756c60b0	text	Not allowed here.	string	VA 0x4d35e8
 0x0d1a10	19	e82313b70f04	text	GAME OVER	string	VA 0x4d3610
 0x0d1a38	19	8a4596732533	text	Level up!	string	VA 0x4d3638
+0x0d1a60	9	d44fbdcf698a	text	Acid	string	VA 0x4d3660
+0x0d1a6f	11	8e7d40bbfa6d	text	Graviton	string	VA 0x4d366f
+0x0d1a7e	9	3813cf916a27	text	Blast	string	VA 0x4d367e
+0x0d1a8d	7	f8a6d249bdad	text	Noise	string	VA 0x4d368d
+0x0d1a9c	11	a6d6c8eb7386	text	Stink	string	VA 0x4d369c
+0x0d1aab	11	c0f9f474bf26	text	Toxic	string	VA 0x4d36ab
+0x0d1aba	7	36c1e026bf78	text	Curse	string	VA 0x4d36ba
+0x0d1ac9	15	12a819fe10d2	text	Electric	string	VA 0x4d36c9
+0x0d1ad8	7	794079e476c4	text	Ice	string	VA 0x4d36d8
+0x0d1ae7	9	08e4aadb52ed	text	Lullaby	string	VA 0x4d36e7
+0x0d1af6	13	0c9832351772	text	Amplex	string	VA 0x4d36f6
+0x0d1b05	11	ae655ae19167	text	Random 1	string	VA 0x4d3705
+0x0d1b14	11	0e14d26246f8	text	Random 2	string	VA 0x4d3714
+0x0d1b23	11	dde888865112	text	Random 3	string	VA 0x4d3723
+0x0d1b32	11	971f64cc1454	text	Random 4	string	VA 0x4d3732
+0x0d1b41	11	7a85b4200c84	text	Random 5	string	VA 0x4d3741
+0x0d6a80	20	1e70409d370f	text	  ItemShop Apple	string	VA 0x4d8680
+0x0d6ed8	45	8a68ead4615b	text	       Could not write the save data.       	string	VA 0x4d8ad8
+0x0d6f08	45	f101cf137f8c	text	    Check the disk space and attributes.    	string	VA 0x4d8b08
+0x0d6f50	37	f095b665ab70	text	Could not copy file [%s].	string	VA 0x4d8b50
+0x0d6f8c	45	767bc75d2c00	text	     No more save data can be created.      	string	VA 0x4d8b8c
+0x0d6fbc	45	9eff4a81645f	text	    To start a new game, use the utility    	string	VA 0x4d8bbc
+0x0d6fec	45	a67ba076ef63	text	  to delete save data you no longer need.   	string	VA 0x4d8bec
+0x0d701c	43	b44a541f2620	text	The game did not exit normally last time. 	string	VA 0x4d8c1c
+0x0d7048	43	47d2192eedac	text	 Loading the data saved before the crash. 	string	VA 0x4d8c48
+0x0d7180	13	0e75ff5be8a5	text	   Next  %8d	string	VA 0x4d8d80
+0x0d7190	24	f8b67b013ce2	text	Play Time   %2d:%2d:%2d	string	VA 0x4d8d90
+0x0d7208	45	ad9f32f83809	text	     Failed to initialize DirectSound.      	string	VA 0x4d8e08
+0x0d7238	45	1c098016de78	text	        The device may be in use by         	string	VA 0x4d8e38
+0x0d7268	45	ec38d75f0341	text	            another application.            	string	VA 0x4d8e68
+0x0d72d8	45	5335b8fe35f5	text	           MIDI playback failed.            	string	VA 0x4d8ed8
+0x0d7308	45	4e474316b841	text	      The MIDI device may be in use by      	string	VA 0x4d8f08
+0x0d7d44	35	b3cb553853ba	text	 256 colors, 64x64, uncompressed. 	string	VA 0x4d9944
+0x0d7d68	35	0deb599865ee	text	        Usable bitmaps are        	string	VA 0x4d9968
+0x0d7d8c	35	29c8e1bc5250	text	     is not a supported file.     	string	VA 0x4d998c
+0x0d7db0	15	e8342a9662b7	text	File [%s]	string	VA 0x4d99b0
+0x0d7dec	31	079fa1660c5f	text	Could not lock memory.	string	VA 0x4d99ec
+0x0d7e0c	21	fc790f5b14cf	text	Out of memory.	string	VA 0x4d9a0c
+0x0d7e24	19	21f1255d6b6f	text	Closing the game.	string	VA 0x4d9a24
+0x0d8978	7	6bd459214c20	text	Save	string	VA 0x4da578
+0x0d8980	7	7a6260c54134	text	Load	string	VA 0x4da580
+0x0d89c8	31	ba0938ccf641	text	%s - Choose a file  [%02d]	string	VA 0x4da5c8
 0x0d8bb4	19	a9aa147f25d6	text	Defense   %2d+ %2d	string	VA 0x4da7b4
 0x0d8bc8	19	e3784ffcfc3b	text	Attack    %2d+ %2d	string	VA 0x4da7c8
 0x0d8bdc	10	280e2ac935d2	text	Cost %5dT	string	VA 0x4da7dc
 0x0d8be8	27	2d94c8663600	text	Cost             ????????T	string	VA 0x4da7e8
 0x0d8c04	25	090f26577512	text	Uses                 %5d	string	VA 0x4da804
+0x0d8c20	21	8e14c826bc29	text	Put %s in the chest.	string	VA 0x4da820
+0x0d8c38	13	a6cb96af9717	text	Dropped %s.	string	VA 0x4da838
+0x0d8c48	21	1321f51ba5d9	text	%s has broken.	string	VA 0x4da848
+0x0d8c60	17	ddfae5f6ef5a	text	%s is used up.	string	VA 0x4da860
+0x0d8c74	11	1c67b6ccd8c3	text	%s trap!	string	VA 0x4da874
+0x0d8c80	19	10625af5f6f4	text	%s trap sprung!	string	VA 0x4da880
+0x0d8c94	19	fb668fe5aff4	text	Disarmed %s trap!	string	VA 0x4da894
 0x0d8ca8	15	2038617f939e	text	Unknown Item	string	VA 0x4da8a8
+0x0d8db8	91	626c6513b76d	text	STR MAG DEF Ea Wa Fi Wi Ph Bo Ho Ev\n%03d %03d %03d %02d %02d %02d %02d %02d %02d %02d %02d	string	VA 0x4da9b8
+0x0d8e14	21	48e0ceda0117	text	The warp failed.	string	VA 0x4daa14
+0x0d8e2c	20	666feb4e5d98	text	No location stored.	string	VA 0x4daa2c
+0x0d8e40	21	073584cc945f	text	Location memorized.	string	VA 0x4daa40
+0x0d8e58	21	4edd4ffae5f4	text	Can't memorize here.	string	VA 0x4daa58
+0x0d8e9c	17	96267c7b3e89	text	 Store location	string	VA 0x4daa9c
+0x0d8eb0	17	b6960acf01fe	text	Recall location	string	VA 0x4daab0
 0x0d8ec4	7	a0811ad1d14d	text	DEF	string	VA 0x4daac4
 0x0d8ecc	7	0d2b046865f7	text	STR	string	VA 0x4daacc
 0x0d8ed4	7	91c65447fd14	text	INT	string	VA 0x4daad4
@@ -235,8 +408,481 @@ offset	length	orig	kind	value	group	label
 0x0d8f24	9	468069be40bb	text	Holy Def	string	VA 0x4dab24
 0x0d8f30	11	46ff05ea72bd	text	Unholy Def	string	VA 0x4dab30
 0x0d8f70	15	5f6da11c677b	text	%s increased.	string	VA 0x4dab70
+0x0d8fb0	70	6204279d955a	text	Crystal top/bottom: change floors.\nTouch a floor to see its map.	string	VA 0x4dabb0
+0x0d8ff8	15	4f42462e2ca8	text	    Double    	string	VA 0x4dabf8
+0x0d90a0	19	2441ce0a8255	text	     Meat Pie     	string	VA 0x4daca0
+0x0d90b3	19	63de248b0555	text	   Tomato Stew    	string	VA 0x4dacb3
+0x0d90c6	19	808100219186	text	Herbed Dried Fish 	string	VA 0x4dacc6
+0x0d90d9	19	13def40b22b3	text	Fried Desert Bird 	string	VA 0x4dacd9
+0x0d90ec	19	6ea5392730fd	text	   Parasol Egg    	string	VA 0x4dacec
+0x0d90ff	19	04b39144ad02	text	 Fried Fly Agaric 	string	VA 0x4dacff
+0x0d9112	19	16c285aa8264	text	Pot-Roast Pennella	string	VA 0x4dad12
+0x0d9125	19	fdabe67149f2	text	Myu's Apollo Style	string	VA 0x4dad25
+0x0d9138	19	d026c5c5a537	text	   Hammer Steak   	string	VA 0x4dad38
+0x0d914b	19	7cc85fb1c779	text	   Walnut Bread   	string	VA 0x4dad4b
+0x0d915e	19	7bcd7441091d	text	  Slime Pudding   	string	VA 0x4dad5e
+0x0d9171	19	fd7c3a54fb77	text	       Beer       	string	VA 0x4dad71
+0x0d9184	19	78ab077eba3c	text	   Gidiar Wine    	string	VA 0x4dad84
+0x0d9197	19	064ede3a4828	text	   Herb Liquor    	string	VA 0x4dad97
+0x0d91aa	19	a054f06fcba1	text	   Slime Liquor   	string	VA 0x4dadaa
+0x0d9210	13	ba06607604c3	text	Garner      	string	VA 0x4dae10
+0x0d921d	13	88278ece29b5	text	Viola       	string	VA 0x4dae1d
+0x0d922a	13	854935ee0fdf	text	Drunk       	string	VA 0x4dae2a
+0x0d9237	13	52c846e0824d	text	Boozer      	string	VA 0x4dae37
+0x0d9244	13	31387587d6a6	text	Surveyor    	string	VA 0x4dae44
+0x0d9251	13	30c3ed998592	text	Jailer      	string	VA 0x4dae51
+0x0d925e	13	983ac48075a9	text	Matilda     	string	VA 0x4dae5e
+0x0d926b	13	3ed0e723d4c6	text	Bal Rosa    	string	VA 0x4dae6b
+0x0d9278	13	d274e1abb4fe	text	Yonyon      	string	VA 0x4dae78
+0x0d9285	13	e8289c75e89e	text	Angela      	string	VA 0x4dae85
+0x0d92bc	11	496bc35516c0	text	Left  ****	string	VA 0x4daebc
+0x0d92e4	16	c11a9bb140b0	text	Jin        %8dJ	string	VA 0x4daee4
+0x0d92fc	15	4827ca59a61d	text	Request a song	string	VA 0x4daefc
+0x0d930c	11	587000873f2e	text	Never mind	string	VA 0x4daf0c
+0x0d9330	8	6d24e9feebd3	text	 Drink	string	VA 0x4daf30
+0x0d9338	10	6f7394a006ec	text	No thanks	string	VA 0x4daf38
+0x0d9344	9	6f6b42d94329	text	   Eat	string	VA 0x4daf44
+0x0d9350	10	e3684ae56d9e	text	No thanks	string	VA 0x4daf50
+0x0d935c	26	af7ebb34732f	text	  Try another item shop	string	VA 0x4daf5c
+0x0d9378	25	e5cd92c7de63	text	   Try the Lore Speaker	string	VA 0x4daf78
+0x0d9394	25	9b4d19a7ac83	text	     Try the Minstrel	string	VA 0x4daf94
+0x0d94d0	15	69befe9c7301	text	  Cardo-Kin   	string	VA 0x4db0d0
+0x0d94df	15	5909137f236f	text	    Yonyon    	string	VA 0x4db0df
+0x0d94ee	15	f62cabc06ff9	text	     Myu      	string	VA 0x4db0ee
+0x0d94fd	15	e67b521d57d9	text	    Genbu     	string	VA 0x4db0fd
+0x0d950c	15	1fd8ca5a810f	text	 Galian Sword 	string	VA 0x4db10c
+0x0d951b	15	ce65a3dde8c6	text	  G. Hammer   	string	VA 0x4db11b
+0x0d952a	15	009eafb831ef	text	   Matilda    	string	VA 0x4db12a
+0x0d9539	15	e08d269e3ade	text	   Bal Rosa   	string	VA 0x4db139
+0x0d9548	15	28dc831a70bf	text	    Angela    	string	VA 0x4db148
+0x0d9557	15	645c11410118	text	   Onyabhan   	string	VA 0x4db157
+0x0d9588	15	ac1881d1381d	text	  Tsurumaru   	string	VA 0x4db188
+0x0d9598	15	d5a8f0bd3748	text	   Chu-Chu    	string	VA 0x4db198
+0x0d95a8	8	4561ee1b00ff	text	 Go on	string	VA 0x4db1a8
+0x0d95b0	8	cbde7b57a359	text	 Quit	string	VA 0x4db1b0
+0x0d97cc	18	688172c75b50	text	  Harvest Tavern	string	VA 0x4db3cc
+0x0d97e0	17	84f043d63baa	text	    Gauntlets	string	VA 0x4db3e0
+0x0d97f4	15	a40bab905162	text	   Minstrel	string	VA 0x4db3f4
+0x0d981c	14	8398f8fdc60b	text	   Exchange	string	VA 0x4db41c
+0x0d982c	15	240b155699b2	text	     Blade	string	VA 0x4db42c
+0x0d983c	19	5c453d55d7d5	text	   Hammer Slime	string	VA 0x4db43c
+0x0d9850	20	b06e8a7ce2ea	text	  Tiny Roulette	string	VA 0x4db450
+0x0d9864	22	03dfc34810b0	text	Nothing written here.	string	VA 0x4db464
+0x0d987c	21	9c7e283d93fe	text	   Ancient Arts	string	VA 0x4db47c
+0x0d98c8	31	9e9beb33248a	text	The Scepter opened the door.	string	VA 0x4db4c8
+0x0d98e8	25	f25d70a19731	text	Got the Gold Hairpin.	string	VA 0x4db4e8
+0x0d9904	25	e85effac758c	text	Got the Silver Necklace.	string	VA 0x4db504
+0x0d9920	29	976b671bb96f	text	A Gold Hairpin is inside.	string	VA 0x4db520
+0x0d9940	29	5d4c6d2712e9	text	A Silver Necklace is inside.	string	VA 0x4db540
+0x0d9960	24	96e10462d851	text	Got the Priest Scepter.	string	VA 0x4db560
+0x0d9978	7	37cb2b03e47a	text	 Sleep	string	VA 0x4db578
+0x0d9980	8	5ea384c2b67d	text	 Think	string	VA 0x4db580
+0x0d9988	21	7d70f62b4d9c	text	   Gina's Room	string	VA 0x4db588
+0x0d99a0	11	8e3214def99f	text	A candle.	string	VA 0x4db5a0
+0x0d99ac	22	973321ee0782	text	You could put it out.	string	VA 0x4db5ac
+0x0d9a38	24	57c145179551	text	Nothing left but bones.	string	VA 0x4db638
+0x0d9a50	19	5fdc08ceca87	text	It's shut tight.	string	VA 0x4db650
+0x0d9a64	22	bbf64a844a93	text	 Shove the jailer in	string	VA 0x4db664
+0x0d9a7c	21	1092d3be888c	text	     Leave him be	string	VA 0x4db67c
+0x0d9a94	19	5e0e2aa77ac0	text	Scattered bones.	string	VA 0x4db694
+0x0d9aa8	25	9e91d1e28738	text	The beast is gone.	string	VA 0x4db6a8
+0x0d9ac4	12	94e9071efffc	text	 Open door	string	VA 0x4db6c4
+0x0d9ad0	11	db4b0c4983be	text	   Leave	string	VA 0x4db6d0
+0x0d9adc	12	05bdd7fa5bb3	text	   Lost?	string	VA 0x4db6dc
+0x0d9ae8	11	fc0c0071979b	text	  Movue?	string	VA 0x4db6e8
+0x0d9af4	10	83b171f88cb7	text	 The top?	string	VA 0x4db6f4
+0x0d9b00	19	a939a86923bd	text	    Stay silent	string	VA 0x4db700
+0x0d9b14	26	2fe63147351e	text	    Talk about Saphire	string	VA 0x4db714
+0x0d9b30	23	72ab27d74974	text	  Just answer for now	string	VA 0x4db730
+0x0d9b48	16	f41fac3a8c20	text	Won't touch it!	string	VA 0x4db748
+0x0d9b58	7	ff8a5c90773b	text	Bones!	string	VA 0x4db758
+0x0d9be8	18	5664cf48fda1	text	  Coward's Goods	string	VA 0x4db7e8
+0x0d9bfc	7	927d62d66fc2	text	  Yes	string	VA 0x4db7fc
+0x0d9c04	8	1ec3caf84a2d	text	  No	string	VA 0x4db804
+0x0d9c0c	11	13b09384baa4	text	   Came	string	VA 0x4db80c
+0x0d9c18	14	b27f8b7247a8	text	  Didn't come	string	VA 0x4db818
+0x0d9c28	16	7b0635718642	text	  For a price	string	VA 0x4db828
+0x0d9c38	28	9daf35111a16	text	  Say it's Ruins floor 1	string	VA 0x4db838
+0x0d9c54	21	57042991be9e	text	     Tell nothing	string	VA 0x4db854
+0x0d9c6c	23	35db7cad89d3	text	   Make something up	string	VA 0x4db86c
+0x0d9c84	22	2ac8d893f571	text	   Pretend to know	string	VA 0x4db884
+0x0d9c9c	21	0a20fbaa944d	text	 About Jewel Tablets	string	VA 0x4db89c
+0x0d9cb4	17	553ff8316822	text	  Stay out of it	string	VA 0x4db8b4
+0x0d9cc8	10	18a4fdf5fc68	text	 Team up	string	VA 0x4db8c8
+0x0d9cd4	11	a2467021dba5	text	Fight them	string	VA 0x4db8d4
+0x0d9d28	17	f4a6286c8af5	text	Got %s.	string	VA 0x4db928
+0x0d9d3c	24	1d4455535390	text	Something's in the pit.	string	VA 0x4db93c
+0x0d9d54	20	c3b25bdbe99c	text	  Ask about Movue	string	VA 0x4db954
+0x0d9d68	20	4d61201d27c2	text	Ask about the tower	string	VA 0x4db968
+0x0d9d7c	19	2c345f1a7ec1	text	  Call out to him	string	VA 0x4db97c
+0x0d9d90	26	d8351fbd64d1	text	 Keep quiet about the key	string	VA 0x4db990
+0x0d9dac	18	d9ec59e3dbc3	text	  Pick up the key	string	VA 0x4db9ac
+0x0d9dc0	19	4429a82b02d5	text	  Treat the wound	string	VA 0x4db9c0
+0x0d9dd4	20	171bf211e3c2	text	Ask about the wound	string	VA 0x4db9d4
+0x0d9de8	20	8ff781c53b9c	text	 Don't mention it	string	VA 0x4db9e8
+0x0d9dfc	9	00ca336331f5	text	   Help	string	VA 0x4db9fc
+0x0d9e08	11	0b34d5ce3d05	text	Just watch	string	VA 0x4dba08
+0x0d9e14	31	adc7f78a094f	text	It's too faded to read.	string	VA 0x4dba14
+0x0d9eb0	19	c5491752ad7d	text	 Fangs's Weapons	string	VA 0x4dbab0
+0x0d9ec4	26	b268f9b6935d	text	Somewhere, a door opened.	string	VA 0x4dbac4
+0x0d9ee0	9	f09e720edc37	text	  Refuse	string	VA 0x4dbae0
+0x0d9eec	9	8e5d679da745	text	   Fight	string	VA 0x4dbaec
+0x0d9ef8	12	b6e8a1a12720	text	 Sell info	string	VA 0x4dbaf8
+0x0d9f04	20	8ad4e34da757	text	   Sell the info	string	VA 0x4dbb04
+0x0d9f18	28	5d388b9fc017	text	   Get back at Mermelada	string	VA 0x4dbb18
+0x0d9f34	17	50c8e33d82ab	text	      Refuse	string	VA 0x4dbb34
+0x0d9f48	22	3c6568ca8a13	text	 To believe in myself	string	VA 0x4dbb48
+0x0d9f60	22	8233743acdef	text	To be accepted by all	string	VA 0x4dbb60
+0x0d9f78	22	e813899724fd	text	Decide once I have it	string	VA 0x4dbb78
+0x0d9f90	12	54418cc29241	text	  Accept	string	VA 0x4dbb90
+0x0d9fd8	19	0e70ab5e46dc	text	  Stella Errans	string	VA 0x4dbbd8
+0x0d9fec	20	13569194da04	text	Got a Sunsand Root.	string	VA 0x4dbbec
+0x0da000	15	b32513111ccb	text	It lies still.	string	VA 0x4dbc00
+0x0da010	29	f4d57bff01c0	text	The tablet is blank.	string	VA 0x4dbc10
+0x0da030	28	78c319c07aad	text	The Cinnabar Candle is out.	string	VA 0x4dbc30
+0x0da04c	15	bcab326049c1	text	 It'll be fine	string	VA 0x4dbc4c
+0x0da05c	19	71dbd6537ea7	text	    Better not	string	VA 0x4dbc5c
+0x0da070	20	90126cbaad0c	text	I'll fetch medicine	string	VA 0x4dbc70
+0x0da084	10	ada87b58da84	text	  Listen	string	VA 0x4dbc84
+0x0da090	8	2ff3cf931c41	text	 Fight	string	VA 0x4dbc90
+0x0da098	25	05d9c476211a	text	Fire magic defense rose!	string	VA 0x4dbc98
+0x0da0b4	27	72eb023fb76c	text	Learned Fire summoning!	string	VA 0x4dbcb4
+0x0da0d0	8	6732d71aaf67	text	 Sell	string	VA 0x4dbcd0
+0x0da0d8	11	dd82c7ce2c0a	text	Don't sell	string	VA 0x4dbcd8
+0x0da0e4	15	f934d4ef20c2	text	Flowing sand.	string	VA 0x4dbce4
+0x0da0f4	27	b5c978fb7e58	text	  Tell him Movue vanished	string	VA 0x4dbcf4
+0x0da110	17	6b91f9e225c9	text	      Refuse	string	VA 0x4dbd10
+0x0da124	24	ffbecc040457	text	Ask about Jewel Tablets	string	VA 0x4dbd24
+0x0da13c	18	20428730c474	text	  Explain things	string	VA 0x4dbd3c
+0x0da150	13	1af1bd66fd31	text	    Refuse	string	VA 0x4dbd50
+0x0da160	19	642bd9f7405a	text	  Suspect Garahad	string	VA 0x4dbd60
+0x0da174	32	ae18a657971b	text	You hear a door open somewhere.	string	VA 0x4dbd74
+0x0da194	26	990d95dbae1e	text	  To train as a priestess	string	VA 0x4dbd94
+0x0da1b0	28	7c853cfd1c46	text	     Ask about Saphire	string	VA 0x4dbdb0
+0x0da1cc	27	bd6723184fb0	text	Nothing much inside.	string	VA 0x4dbdcc
+0x0da1e8	20	7f38aa4fa013	text	Give the Curse Cure	string	VA 0x4dbde8
+0x0da1fc	20	c25c5b4ea951	text	Keep the Curse Cure	string	VA 0x4dbdfc
+0x0da210	24	0f4972c8ca60	text	%s gave the Curse Cure.	string	VA 0x4dbe10
+0x0da2c8	19	8953caabc276	text	 Calaveras Armory	string	VA 0x4dbec8
+0x0da2dc	40	563a654605d6	text	Got back your weapon\nand your reward.	string	VA 0x4dbedc
+0x0da304	9	5fefc86441d5	text	   Yeah	string	VA 0x4dbf04
+0x0da310	10	7f30efd41f53	text	   Nah	string	VA 0x4dbf10
+0x0da3ec	21	53ae98ea1405	text	    Nightshade	string	VA 0x4dbfec
+0x0da404	9	b6080bb43dca	text	  I can	string	VA 0x4dc004
+0x0da410	10	6d66ea892775	text	 I can't	string	VA 0x4dc010
+0x0da41c	14	78db483bfeca	text	 For a price	string	VA 0x4dc01c
+0x0da42c	11	5448e419de12	text	 Run away	string	VA 0x4dc02c
+0x0da438	10	78104811ae73	text	  Refuse	string	VA 0x4dc038
+0x0da444	16	45d22a0a51d2	text	    Show it	string	VA 0x4dc044
+0x0da454	24	e3119a03f9f9	text	 Break with Mermelada	string	VA 0x4dc054
+0x0da46c	20	bcfa23b7804f	text	 Show it, on terms	string	VA 0x4dc06c
+0x0da480	20	c973822342b0	text	    Help Movue	string	VA 0x4dc080
+0x0da494	24	f2f0683b28c9	text	  Side with Mermelada	string	VA 0x4dc094
+0x0da4ac	12	1616c6341739	text	  Ask why	string	VA 0x4dc0ac
+0x0da4b8	11	6fb40210b551	text	 Run away	string	VA 0x4dc0b8
+0x0da4c4	20	38f11cf5357d	text	Hesitate to give it	string	VA 0x4dc0c4
+0x0da4d8	23	a4d91628881a	text	Ask about the memories	string	VA 0x4dc0d8
+0x0da4f0	19	2dff6e12bd91	text	 Break the promise	string	VA 0x4dc0f0
+0x0da504	11	c033052a27bc	text	  Refuse	string	VA 0x4dc104
+0x0da510	16	609647308096	text	Surprise attack	string	VA 0x4dc110
+0x0da520	12	d4485455596b	text	 Run away	string	VA 0x4dc120
+0x0da52c	25	50480261067c	text	Got the Heaven Dew Vial.	string	VA 0x4dc12c
+0x0da548	19	43155331bf61	text	The fish is still.	string	VA 0x4dc148
+0x0da55c	16	41aa19ab7f71	text	Try to save it	string	VA 0x4dc15c
+0x0da56c	12	1a1f65805419	text	  Eat it	string	VA 0x4dc16c
+0x0da578	14	96c10dd65b17	text	  Leave it be	string	VA 0x4dc178
+0x0da608	20	d12e4bc25980	text	Ubatama Trading Co.	string	VA 0x4dc208
+0x0da61c	15	cbbc82b16d26	text	It's a statue.	string	VA 0x4dc21c
+0x0da62c	26	ccd2ecad75c5	text	Water magic defense rose!	string	VA 0x4dc22c
+0x0da648	27	a55e2fceca29	text	Learned Water summoning!	string	VA 0x4dc248
+0x0da664	23	a076583fa761	text	%s disarmed the trap!	string	VA 0x4dc264
+0x0da67c	25	2dae3f5489fb	text	You set off the trap!	string	VA 0x4dc27c
+0x0da698	17	21313b4b02be	text	 Disarm the trap	string	VA 0x4dc298
+0x0da6ac	16	74b44c93ea09	text	  Just watch	string	VA 0x4dc2ac
+0x0da6bc	18	7f0274b7a2fe	text	 Steal the chest	string	VA 0x4dc2bc
+0x0da6d0	15	e07850f21ee3	text	Open the chest	string	VA 0x4dc2d0
+0x0da6e0	12	f7d96f52b719	text	 Ignore it	string	VA 0x4dc2e0
+0x0da6ec	12	eca81cd05054	text	 Tickle it	string	VA 0x4dc2ec
+0x0da6f8	18	f6289334082c	text	  Don't remember	string	VA 0x4dc2f8
+0x0da70c	16	25d390588a66	text	 Heard a voice	string	VA 0x4dc30c
+0x0da71c	26	726ec7bb9803	text	Leave the herd and search	string	VA 0x4dc31c
+0x0da738	19	b04ecfba8fb9	text	    Do nothing	string	VA 0x4dc338
+0x0da74c	26	380c08452a29	text	 Take the herd home first	string	VA 0x4dc34c
+0x0da768	24	40bf555f7ec3	text	 Confess and apologize	string	VA 0x4dc368
+0x0da780	28	659c95904b6d	text	 Replace it with the same	string	VA 0x4dc380
+0x0da79c	27	91414932962e	text	  Wait until asked for it	string	VA 0x4dc39c
+0x0da7b8	20	180dc6dc2c6f	text	Let the merchant go	string	VA 0x4dc3b8
+0x0da7cc	16	0dd84edd3f57	text	    Rob him	string	VA 0x4dc3cc
+0x0da7dc	19	b54fd49a2a38	text	Quit being a thief	string	VA 0x4dc3dc
+0x0da7f0	14	69c4c36ff000	text	   Avenger	string	VA 0x4dc3f0
+0x0da800	12	09d06042c5fa	text	 Swindler	string	VA 0x4dc400
+0x0da80c	14	b48a086f36d8	text	Can't compare	string	VA 0x4dc40c
+0x0da860	18	33e053e5175f	text	    Spectacles	string	VA 0x4dc460
+0x0da874	10	da7510318501	text	  Attack	string	VA 0x4dc474
+0x0da880	10	71c1e1cb8ead	text	 Run away	string	VA 0x4dc480
+0x0da88c	14	953c0d170a5f	text	   Run away	string	VA 0x4dc48c
+0x0da89c	15	eff40a97c8ff	text	    Attack	string	VA 0x4dc49c
+0x0da8ac	20	058fbd8bc891	text	About Jewel Tablets	string	VA 0x4dc4ac
+0x0da8c0	26	ee04328b5092	text	Earth magic defense rose!	string	VA 0x4dc4c0
+0x0da8dc	27	2b746e3198e0	text	Learned Earth summoning!	string	VA 0x4dc4dc
+0x0da8f8	18	1162d368edb6	text	 Kill the monster	string	VA 0x4dc4f8
+0x0da90c	18	03e31e2c00b5	text	    Warn Xanon	string	VA 0x4dc50c
+0x0da920	15	918a6f2ab8c8	text	  Stay silent	string	VA 0x4dc520
+0x0da954	25	f1d68c51e23b	text	    Tell about Saphire	string	VA 0x4dc554
+0x0da970	20	5a2de51b8c7e	text	    Say nothing	string	VA 0x4dc570
+0x0da984	25	64466f4c47ee	text	   Ask about this tower	string	VA 0x4dc584
+0x0da9a0	30	ac789c0e1428	text	Ask about the other candidate	string	VA 0x4dc5a0
+0x0da9c0	27	a907ac45d38a	text	     Ask who Xanon is	string	VA 0x4dc5c0
+0x0daaa8	17	b2be8f982d98	text	 Ittosai Weapons	string	VA 0x4dc6a8
+0x0daabc	23	ddb1918fb83a	text	Got a Dragon God Pill.	string	VA 0x4dc6bc
+0x0daad4	9	1b44ee7a58a5	text	   Steal	string	VA 0x4dc6d4
+0x0daae0	12	f72a77e2d498	text	Better not	string	VA 0x4dc6e0
+0x0daaec	23	c2d542907715	text	  Charge to the death	string	VA 0x4dc6ec
+0x0dab04	27	0016bc8ea203	text	Shield people as they flee	string	VA 0x4dc704
+0x0dab20	24	e275ca1b921a	text	 Only the knights flee	string	VA 0x4dc720
+0x0dab38	20	6ef499b471f3	text	  Receive the art	string	VA 0x4dc738
+0x0dab4c	26	3a9d3c98e559	text	 Decline, for your senior	string	VA 0x4dc74c
+0x0dab68	28	4b404f95254e	text	 Accept, give it to senior	string	VA 0x4dc768
+0x0dab84	18	9d6a2fa51ad5	text	 Kill armed girl	string	VA 0x4dc784
+0x0dab98	18	6b16c18f75d0	text	Kill unarmed girl	string	VA 0x4dc798
+0x0dabac	14	39f20d0a7c98	text	   Kill both	string	VA 0x4dc7ac
+0x0dabbc	17	06408094c7f9	text	  Ask the reason	string	VA 0x4dc7bc
+0x0dabd0	14	30d0c6f3a8a0	text	  Happy lady	string	VA 0x4dc7d0
+0x0dabe0	12	f6cf0f879e5d	text	 Unchanged	string	VA 0x4dc7e0
+0x0dabec	14	8c22d39e9691	text	Ragged beggar	string	VA 0x4dc7ec
+0x0dabfc	19	a8234f8edc65	text	 Give Jewel Tablet	string	VA 0x4dc7fc
+0x0dac10	16	4f2a2f912edd	text	    Refuse	string	VA 0x4dc810
+0x0dac20	21	7559282dae97	text	   Fight Mermelada	string	VA 0x4dc820
+0x0dac38	22	593d709435eb	text	      Help Movue	string	VA 0x4dc838
+0x0dac50	28	1dc023f338b3	text	Get Jewel Tablets for money	string	VA 0x4dc850
+0x0dac6c	20	dfde30eda791	text	  Ask about Movue	string	VA 0x4dc86c
+0x0dac80	23	74a2dc279215	text	Ask about the treasure	string	VA 0x4dc880
+0x0dac98	15	78b883b99e6a	text	   Run away	string	VA 0x4dc898
+0x0dad98	19	266069d8f8c7	text	Tore off the seal!	string	VA 0x4dc998
+0x0dadc0	25	7ef55656ab11	text	Wind magic defense rose!	string	VA 0x4dc9c0
+0x0daddc	27	f356be9bc1f6	text	Learned Wind summoning!	string	VA 0x4dc9dc
+0x0dadf8	29	ce736121862c	text	Mermelada is unconscious.	string	VA 0x4dc9f8
+0x0dae18	10	869beb5a010c	text	Drive off	string	VA 0x4dca18
+0x0dae24	10	8eaef27f9032	text	For a fee	string	VA 0x4dca24
+0x0dae30	22	879964b4ff17	text	    Finish her off	string	VA 0x4dca30
+0x0dae48	30	971a18861c68	text	    Take her Jewel Tablet	string	VA 0x4dca48
+0x0dae68	22	4d1eeced3c1a	text	      Just watch	string	VA 0x4dca68
+0x0dae80	20	5e599dc6f659	text	Jewel Tablet given.	string	VA 0x4dca80
+0x0dae94	14	ca0ee301729f	text	 Hand it over	string	VA 0x4dca94
+0x0daea4	10	f4b22d1826f9	text	   Fight	string	VA 0x4dcaa4
+0x0daeb0	10	b61365e78e86	text	 Hesitate	string	VA 0x4dcab0
+0x0daebc	10	b468514f69e7	text	  Rescue	string	VA 0x4dcabc
+0x0daec8	12	89ffea3adf75	text	Just watch	string	VA 0x4dcac8
+0x0daed4	19	2584c4dcea7c	text	  Hide and watch	string	VA 0x4dcad4
+0x0daee8	15	c173f02be5e1	text	   Run away	string	VA 0x4dcae8
+0x0daef8	20	60faa771393a	text	  Surprise attack	string	VA 0x4dcaf8
+0x0db010	21	8623021689c1	text	   Mystic Kira	string	VA 0x4dcc10
+0x0db028	22	70be1714b5e3	text	 Aid the prince fully	string	VA 0x4dcc28
+0x0db040	20	f4afb19d3f88	text	Forsake the prince	string	VA 0x4dcc40
+0x0db054	20	a1bf3a5d1045	text	  Take the throne	string	VA 0x4dcc54
+0x0db068	21	18f040df2914	text	    Wait and watch	string	VA 0x4dcc68
+0x0db080	25	fd8cb6b7a670	text	    Charge, for honor	string	VA 0x4dcc80
+0x0db09c	26	acc1fc62c7cc	text	    Cover the retreat	string	VA 0x4dcc9c
+0x0db0b8	24	7d4608f74b76	text	  Throw him in prison	string	VA 0x4dccb8
+0x0db0d0	34	db180adb8ea6	text	Deliver medicine, then arrest him	string	VA 0x4dccd0
+0x0db0f4	23	cedde4966e8d	text	    Let the man go	string	VA 0x4dccf4
+0x0db10c	25	3aa1a5809009	text	     Give alms at once	string	VA 0x4dcd0c
+0x0db128	30	4211c559e7cc	text	  Give alms after your work	string	VA 0x4dcd28
+0x0db148	24	9a4c6a61e084	text	   Refuse, too busy	string	VA 0x4dcd48
+0x0db160	10	34991c94877b	text	Drive off	string	VA 0x4dcd60
+0x0db16c	10	1f5bc04549d6	text	 Run away	string	VA 0x4dcd6c
+0x0db178	8	f570d717e291	text	 Fight	string	VA 0x4dcd78
+0x0db180	9	1bcd395dd041	text	  Listen	string	VA 0x4dcd80
+0x0db18c	11	c9ee9b1c20be	text	  Ignore	string	VA 0x4dcd8c
+0x0db198	15	1a17705d7004	text	Demand answers	string	VA 0x4dcd98
+0x0db1a8	15	1e5d7e6db83d	text	Wait patiently	string	VA 0x4dcda8
+0x0db1b8	23	b10a9512e80a	text	    Ask about Xanon	string	VA 0x4dcdb8
+0x0db1d0	25	1f3bbc1311e3	text	    Ask about Saphire	string	VA 0x4dcdd0
+0x0db1ec	19	bec4426074e1	text	 Give Jewel Tablet	string	VA 0x4dcdec
+0x0db200	19	a585830ed9ec	text	 Keep Jewel Tablet	string	VA 0x4dce00
+0x0db2b8	15	814c68a5c163	text	    s-Mart	string	VA 0x4dceb8
+0x0db2e0	16	7083f67211c0	text	  Help Movue	string	VA 0x4dcee0
+0x0db2f0	14	de18bd5120b4	text	  Say nothing	string	VA 0x4dcef0
+0x0db300	20	013dcafd0915	text	Speak of Sanctuary	string	VA 0x4dcf00
+0x0db314	17	f462f18e6c5b	text	    Say nothing	string	VA 0x4dcf14
+0x0db328	12	cc3fe27df303	text	  I know	string	VA 0x4dcf28
+0x0db334	11	031ff4ad7273	text	Don't know	string	VA 0x4dcf34
+0x0db368	17	447cc9d863e1	text	    Dual Goods	string	VA 0x4dcf68
+0x0db440	18	022f89c90c38	text	  Goatman's Shop	string	VA 0x4dd040
+0x0db454	16	e5d0efac6787	text	Something fell!	string	VA 0x4dd054
+0x0db538	27	29194a664239	text	Somewhere, a door opened.	string	VA 0x4dd138
+0x0db554	23	898da2e2a32b	text	The plate lit up!	string	VA 0x4dd154
+0x0db56c	9	64a00dee2e1f	text	  Touch	string	VA 0x4dd16c
+0x0db578	10	a9b7e1cfcd56	text	 Leave it	string	VA 0x4dd178
+0x0db584	19	98cc03752cf0	text	   Defeat Movue	string	VA 0x4dd184
+0x0db598	24	a1372ae237c4	text	    Push past Movue	string	VA 0x4dd198
+0x0db5b0	22	3febd67c9330	text	  Don't go to the top	string	VA 0x4dd1b0
+0x0db5c8	11	2a0732866a9d	text	Reconsider	string	VA 0x4dd1c8
+0x0db5d4	25	7785baf48238	text	Got the Guardian Statue.	string	VA 0x4dd1d4
+0x0db6b8	18	91b2900aa76e	text	   Ryuna's Room	string	VA 0x4dd2b8
+0x0db6cc	7	8c51045f07e7	text	 Yes	string	VA 0x4dd2cc
+0x0db6d4	7	994caed121f4	text	  No	string	VA 0x4dd2d4
+0x0dbee8	21	498fc643afd8	text	    Straight Up     	string	VA 0x4ddae8
+0x0dbefd	21	25a852408508	text	     Split Bet      	string	VA 0x4ddafd
+0x0dbf12	21	f28c3a99925f	text	     Street Bet     	string	VA 0x4ddb12
+0x0dbf27	21	5e6e4c5629ff	text	     Square Bet     	string	VA 0x4ddb27
+0x0dbf3c	21	5e18c52e132c	text	    Five Numbers    	string	VA 0x4ddb3c
+0x0dbf51	21	4b47c07546c1	text	   Double Street    	string	VA 0x4ddb51
+0x0dbf66	21	a5be06e3394f	text	     Border Six     	string	VA 0x4ddb66
+0x0dbf7b	21	68413cc57136	text	    Six Numbers     	string	VA 0x4ddb7b
+0x0dbf90	21	37270242a4da	text	   Low Number Bet   	string	VA 0x4ddb90
+0x0dbfa5	21	0173246064ef	text	  High Number Bet   	string	VA 0x4ddba5
+0x0dbfba	21	db5985867fdb	text	      Even Bet      	string	VA 0x4ddbba
+0x0dbfcf	21	4ee9acd4eeca	text	      Odd Bet       	string	VA 0x4ddbcf
+0x0dbfe4	21	80923601dbe2	text	      Red Bet       	string	VA 0x4ddbe4
+0x0dbff9	21	7034dd70e25b	text	     Black Bet      	string	VA 0x4ddbf9
+0x0dc010	48	fb968fe11c25	text	Charles:\n  Please choose where to BET.	string	VA 0x4ddc10
+0x0dc04c	44	d224705d1862	text	Charles:\n  Now, I'll spin the wheel.	string	VA 0x4ddc4c
+0x0dc088	33	486efe06903b	text	Charles: Congratulations.	string	VA 0x4ddc88
+0x0dc0c4	23	ced57193f4a6	text	Charles: Too bad.	string	VA 0x4ddcc4
+0x0dc100	35	67587feff850	text	Charles: You haven't placed a BET.	string	VA 0x4ddd00
+0x0dc13c	29	e4d0d7f68755	text	Charles: Your BET is placed!	string	VA 0x4ddd3c
+0x0dc178	52	9c396c8ded4a	text	If you are leaving now,\nplease take your medals.	string	VA 0x4ddd78
+0x0dc1d4	15	be4ff255a12a	text	Points: %3d	string	VA 0x4dddd4
+0x0dc1e4	5	a1eb935b53b2	text	END	string	VA 0x4ddde4
+0x0dc1ec	29	38d580d2617f	text	Try for Double Up?	string	VA 0x4dddec
+0x0dc218	17	5a3b9082e79e	text	were won.	string	VA 0x4dde18
+0x0dc22c	20	a2ec66f8b879	text	%3d medals in total	string	VA 0x4dde2c
+0x0dc240	15	6ec6a5acd93a	text	In this game,	string	VA 0x4dde40
+0x0dc250	23	aec7b25e0e96	text	Charles: It's %s %s!	string	VA 0x4dde50
+0x0dc268	19	00356c34dcb5	text	Charles: It's %s!	string	VA 0x4dde68
+0x0dc27c	28	2231da49c376	text	You won %3d medals.	string	VA 0x4dde7c
+0x0dc298	22	8a3df8c54a35	text	a %2dx payout.	string	VA 0x4dde98
+0x0dc2b0	20	89fe1a5edba5	text	For %2d medals bet,	string	VA 0x4ddeb0
+0x0dc2c4	13	3e9a080249e0	text	   It hit!	string	VA 0x4ddec4
+0x0dc328	15	4a20ab5fb17d	text	    Urchin    	string	VA 0x4ddf28
+0x0dc338	15	9cf4ea9de587	text	    Oculus    	string	VA 0x4ddf38
+0x0dc348	15	7353e58117f0	text	    Shadow    	string	VA 0x4ddf48
+0x0dc358	15	4efb8d692c74	text	    Thread    	string	VA 0x4ddf58
+0x0dc368	15	f9efe4caba37	text	    Vatra     	string	VA 0x4ddf68
+0x0dc378	15	9decfa53c691	text	     Meji     	string	VA 0x4ddf78
+0x0dc388	15	4ace88bae490	text	Demon Feather 	string	VA 0x4ddf88
+0x0dc398	15	be0f3ba246e7	text	    Gyoku     	string	VA 0x4ddf98
+0x0dc448	15	ea5e9ce4505f	text	   Galaver    	string	VA 0x4de048
+0x0dca50	41	83f17320f21d	text	        Choose the data to load.        	string	VA 0x4de650
+0x0dca79	41	d27878415a09	text	    The chosen data is highlighted.     	string	VA 0x4de679
+0x0dcaa2	41	d280b6e79f80	text	     Choose the data to copy from.      	string	VA 0x4de6a2
+0x0dcacb	41	ca78f379b1e3	text	     Choose the number to copy to.      	string	VA 0x4de6cb
+0x0dcaf4	41	329b1d52cf54	text	        Copy file XX to file XX?        	string	VA 0x4de6f4
+0x0dcb1d	41	2e00ccad3c83	text	       Copy file XX over file XX?       	string	VA 0x4de71d
+0x0dcb46	41	7b3f93be0932	text	       Copied file XX to file XX.       	string	VA 0x4de746
+0x0dcb6f	41	cf0dcde1c1e0	text	       Choose the data to delete.       	string	VA 0x4de76f
+0x0dcb98	41	7f7953b12786	text	            Deleted file XX.            	string	VA 0x4de798
+0x0dcbc1	41	0de990e0fee4	text	 This is selected as the data to load.  	string	VA 0x4de7c1
+0x0dcbea	41	1b6149e242af	text	       It cannot be overwritten.        	string	VA 0x4de7ea
+0x0dcc13	41	f2522de70e46	text	         It cannot be deleted.          	string	VA 0x4de813
+0x0dcc3c	41	96f1a5ea0cec	text	Left click: Select   Right click: Cancel	string	VA 0x4de83c
+0x0dcc65	41	6eb24d68b065	text	Left click: OK      Right click: Cancel 	string	VA 0x4de865
+0x0dcc8e	41	adbd5e3ee110	text	        Really delete this data?        	string	VA 0x4de88e
+0x0dccb7	41	3b8088cad186	text	       Could not delete the data.       	string	VA 0x4de8b7
+0x0dcd09	41	b34294a2d4d1	text	        Could not copy the data.        	string	VA 0x4de909
+0x0dcd4c	11	4187585735e5	text	   Dark	string	VA 0x4de94c
+0x0dcd58	14	6189008d2c31	text	   Neutral	string	VA 0x4de958
+0x0dcd68	11	29aa06ad2d6c	text	   Light	string	VA 0x4de968
+0x0dcd74	15	33bc4c0e7f71	text	  Staff Roll	string	VA 0x4de974
+0x0dcdac	45	a7ff23776380	text	      Copied file %02d to file %02d.	string	VA 0x4de9ac
+0x0dcddc	45	4f32a94c9b3d	text	      Copy file %02d over file %02d?	string	VA 0x4de9dc
+0x0dce0c	45	808d77b18062	text	       Copy file %02d to file %02d?	string	VA 0x4dea0c
+0x0dce3c	43	d849774d0447	text	            Deleted file %02d.	string	VA 0x4dea3c
+0x0dd6f0	13	3393b2fc3e7c	text	Stole %s.	string	VA 0x4df2f0
+0x0dd700	8	3a78e3c1b000	text	A chest	string	VA 0x4df300
+0x0dd708	18	563c16598184	text	Got %s T.	string	VA 0x4df308
+0x0ddb2c	15	2b6b22888539	text	Coward        	string	VA 0x4df72c
+0x0ddb3c	15	a3ed64a3dcac	text	Campbell      	string	VA 0x4df73c
+0x0ddb4c	15	f1b13d0f9bbd	text	Apple         	string	VA 0x4df74c
+0x0ddb5c	15	5ea7397fea55	text	Eterna        	string	VA 0x4df75c
+0x0ddb6c	15	db295bfb82d0	text	Curia         	string	VA 0x4df76c
+0x0ddb7c	15	8342502867cf	text	Mireana       	string	VA 0x4df77c
+0x0ddb8c	15	82480de9a23c	text	Garner        	string	VA 0x4df78c
+0x0ddb9c	15	f92082f9f7ce	text	Slasher Nizo  	string	VA 0x4df79c
+0x0ddbac	15	2f48f4ee3337	text	Fangs         	string	VA 0x4df7ac
+0x0ddbe0	27	566a2c4e5c94	text	LEVEL                     	string	VA 0x4df7e0
+0x0ddbfb	27	af1387908a62	text	Alignment                 	string	VA 0x4df7fb
+0x0ddc16	27	8707ec16baf3	text	Max LIFE                  	string	VA 0x4df816
+0x0ddc31	27	3d10cc401f44	text	Max MAGIC                 	string	VA 0x4df831
+0x0ddc4c	27	451236404f7c	text	STR                       	string	VA 0x4df84c
+0x0ddc67	27	bbfa9539cd29	text	Defense                   	string	VA 0x4df867
+0x0ddc82	27	e0126f735ee4	text	INT                       	string	VA 0x4df882
+0x0ddc9d	27	b5fd9512a48f	text	LUCK                      	string	VA 0x4df89d
+0x0ddcb8	27	6cf3757bada1	text	Ea:    Wa:    Fi:    Wi:  	string	VA 0x4df8b8
+0x0ddcd3	27	2ae83d069480	text	Ph:    Bo:    Ho:    Ev:  	string	VA 0x4df8d3
+0x0ddcee	27	1789ad48b8b4	text	Total Assets             T	string	VA 0x4df8ee
+0x0ddd09	27	a55ae5810b13	text	Jin                      J	string	VA 0x4df909
+0x0ddd24	27	bd6b05f1d69a	text	Map Completion       .  %%	string	VA 0x4df924
+0x0ddd3f	27	7d8e29fa9c13	text	Play Time          h     m	string	VA 0x4df93f
+0x0ddd5a	27	fe4d0c47b185	text	Steps Taken               	string	VA 0x4df95a
+0x0ddd75	27	c635d46e9078	text	Kills                     	string	VA 0x4df975
+0x0ddd90	27	98ae6ed65a87	text	Deaths                    	string	VA 0x4df990
+0x0dddab	27	340d7bdd2e5c	text	Medals                    	string	VA 0x4df9ab
+0x0dddc6	27	293207ce478a	text	Hammer Slime            pt	string	VA 0x4df9c6
+0x0ddde1	27	7264a8173a8d	text	Arena Streak              	string	VA 0x4df9e1
+0x0dddfc	27	c646450d7757	text	Secrets Used              	string	VA 0x4df9fc
+0x0dde17	27	60531ed7f7d1	text	Fell in Pits              	string	VA 0x4dfa17
+0x0dde32	27	bdd0ce7913c0	text	Caught in Doors           	string	VA 0x4dfa32
+0x0dde4d	27	fbdb1e87d158	text	Total EXP                 	string	VA 0x4dfa4d
+0x0ddfd0	11	bcadc34094a0	text	Max    %2d	string	VA 0x4dfbd0
+0x0ddfdc	8	a035cc3ffd32	text	%4d Jin	string	VA 0x4dfbdc
+0x0ddfe4	11	a3e50b27d6da	text	Now    %2d	string	VA 0x4dfbe4
 0x0ddff0	19	c34cee5efe07	text	Defense %2d  + %2d	string	VA 0x4dfbf0
 0x0de004	19	a8bd75e6921b	text	Attack  %2d  + %2d	string	VA 0x4dfc04
+0x0de0b0	16	633a23f12441	text	  Let it pass	string	VA 0x4dfcb0
+0x0de0c0	22	6b4c2523f92b	text	 Offer to get it back	string	VA 0x4dfcc0
+0x0de0d8	11	6a14c0f08168	text	   Play	string	VA 0x4dfcd8
+0x0de0e4	12	f3589fdc9b9a	text	Don't play	string	VA 0x4dfce4
+0x0de0f0	8	9299f9e96ec5	text	  Buy	string	VA 0x4dfcf0
+0x0de0f8	10	8cde0952f5d0	text	Don't buy	string	VA 0x4dfcf8
+0x0de104	7	2728b08f1a23	text	 Do it	string	VA 0x4dfd04
+0x0de10c	8	69c02d3cc48a	text	 Don't	string	VA 0x4dfd0c
+0x0de114	11	512e02afe600	text	 I want it	string	VA 0x4dfd14
+0x0de120	12	21c3dc074ef5	text	  Give up	string	VA 0x4dfd20
+0x0de12c	10	476d5acdf93e	text	   Nod	string	VA 0x4dfd2c
+0x0de138	10	a5745828c052	text	   Deny	string	VA 0x4dfd38
+0x0de144	12	cf8e4487f6e0	text	 Appraise	string	VA 0x4dfd44
+0x0de150	11	d7d4f4f4ef98	text	If it pays	string	VA 0x4dfd50
+0x0de15c	8	3da13359c21b	text	  Yes	string	VA 0x4dfd5c
+0x0de164	9	347865c988e7	text	    No	string	VA 0x4dfd64
+0x0de170	11	a10f2089f295	text	If it pays	string	VA 0x4dfd70
+0x0de17c	11	3f3a5121b2c5	text	  Decline	string	VA 0x4dfd7c
+0x0de188	16	cb585e8e5efd	text	 Ask to see it	string	VA 0x4dfd88
+0x0de198	17	707c655c7575	text	 Ask to touch it	string	VA 0x4dfd98
+0x0de1ac	19	868b3b44b477	text	Say you don't care	string	VA 0x4dfdac
+0x0de1c0	9	4181e739f8ad	text	  Refuse	string	VA 0x4dfdc0
+0x0de1cc	6	3c8cf83a6098	text	Do it	string	VA 0x4dfdcc
+0x0de1d4	7	28e16c34a2fd	text	Refuse	string	VA 0x4dfdd4
+0x0de1dc	10	f4b30204262b	text	  Ignore	string	VA 0x4dfddc
+0x0de1e8	10	59eb45cea164	text	 Want it	string	VA 0x4dfde8
+0x0de1f4	10	89d2d7747a15	text	   Pass	string	VA 0x4dfdf4
+0x0de200	8	7e7a9a3250b5	text	Listen	string	VA 0x4dfe00
+0x0de208	8	e7d8634bd33c	text	 Do it	string	VA 0x4dfe08
+0x0de210	10	0caaf267799a	text	  Refuse	string	VA 0x4dfe10
+0x0de21c	14	f84125634fd2	text	    Got it	string	VA 0x4dfe1c
+0x0de22c	18	0b4b78bef31f	text	  Tell me again	string	VA 0x4dfe2c
+0x0de240	8	038a7acc9796	text	Listen	string	VA 0x4dfe40
+0x0de254	8	3cbcbc068f96	text	  Buy	string	VA 0x4dfe54
+0x0de25c	8	c399118c916e	text	  Buy	string	VA 0x4dfe5c
+0x0de264	11	2bfe5b257b8f	text	  Rules	string	VA 0x4dfe64
+0x0de270	11	a2a318007957	text	 Controls	string	VA 0x4dfe70
+0x0de27c	11	fd19bb66c381	text	  Prizes	string	VA 0x4dfe7c
+0x0de288	10	c1c0d080042f	text	   Play	string	VA 0x4dfe88
+0x0de294	8	93dc69925b72	text	  Pay	string	VA 0x4dfe94
+0x0de29c	10	a129646c31a5	text	Can't pay	string	VA 0x4dfe9c
+0x0de2a8	4	c7ddca9ae779	text	Odd	string	VA 0x4dfea8
+0x0de2ac	4	935edcc8565a	text	Evn	string	VA 0x4dfeac
+0x0de2b0	14	e971985c384e	text	  Mandragora	string	VA 0x4dfeb0
+0x0de2c0	12	7c41099139d6	text	Dragonfruit	string	VA 0x4dfec0
+0x0de2cc	12	39ab3e423d0c	text	  Darkcap	string	VA 0x4dfecc
+0x0de2d8	12	7928eed93949	text	White Root	string	VA 0x4dfed8
+0x0de2e4	12	1d65b2bca305	text	Earthbeetle	string	VA 0x4dfee4
+0x0de2f0	18	2a83c0a47a70	text	   Mix medicine	string	VA 0x4dfef0
+0x0de304	15	16aba8ce759b	text	    Not now	string	VA 0x4dff04
+0x0de314	17	90febfd01a4b	text	Caught in Doors	string	VA 0x4dff14
+0x0de328	17	752b17a76cc8	text	**************  	string	VA 0x4dff28
+0x0de33c	21	155c2d2d456e	text	Fell in Pitfalls	string	VA 0x4dff3c
 0x0e051c	11	fa17e614e20e	text	Medals %8d	string	VA 0x4e211c
 0x0e0528	12	e10ae0f03ee7	text	Jin     %8d	string	VA 0x4e2128
 0x0e0534	11	795f28501a6d	text	Money  %8d	string	VA 0x4e2134
@@ -244,3 +890,13 @@ offset	length	orig	kind	value	group	label
 0x0e05b8	16	f3bdb8da7913	text	Defense     %3d	string	VA 0x4e21b8
 0x0e05c8	17	7737c2375285	text	Magic Power  %3d	string	VA 0x4e21c8
 0x0e05dc	16	e7cd34402789	text	Attack      %3d	string	VA 0x4e21dc
+0x0e0630	17	b166c592ab9b	text	caused an error.	string	VA 0x4e2230
+0x0e0680	27	b6f3738ae187	text	could not be read.	string	VA 0x4e2280
+0x0e06d0	27	36b12ae4028d	text	could not be written.	string	VA 0x4e22d0
+0x0e0720	25	592e044d65a7	text	could not be copied.	string	VA 0x4e2320
+0x0e0794	45	beeea7a1d723	text	         Press [ESC] to force quit.         	string	VA 0x4e2394
+0x0e07c4	45	04677fd38bea	text	       click or press the Return key.       	string	VA 0x4e23c4
+0x0e07f4	45	19f2b1dba4f3	text	            Check the disk, then            	string	VA 0x4e23f4
+0x0e0824	13	5ca9938a911f	text	File [%s]	string	VA 0x4e2424
+0x0e086c	12	952d364aceec	text	Force quit?	string	VA 0x4e246c
+0x0e0878	13	ba565629c14f	text	Not allowed.	string	VA 0x4e2478

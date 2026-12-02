@@ -1,0 +1,193 @@
+id	orig	english
+0	7e6f7ebc33ce	Welcome to the Blade table.{n}I'm Efina, and I'll be your{n}opponent. Nice to meet you.{wait}{n}If you win, I'll pay you double the{n}Medals you bet.
+1	509921184f86	Come again soon, okay?
+2	5ca114e4bc38	The rules of this game are a little{n}complicated. So I'll explain them{n}one topic at a time.
+3	b9aaec404ab4	A BET of {var:00,FF}, then?{n}All right, here we go.
+4	405235d6b959	You don't have enough Medals.{n}Please buy some Medals at the{n}Medal Exchange.
+5	14f0b9bc9ef0	Received {var:00,FF} Medals.
+6	69799b785618	You lost (cards).
+7	e1ba21833c4d	A draw (cards).
+8	b1cb5849d83d	There are three kinds of cards.{wait}{n}* Blade Card{n}A card with a number on it.{n}They go from 1 to 7.{wait}{n}Only the "1" is a little special.{n}It can also cancel out a Bolt card{n}your opponent has played.{wait}{n}* Bolt Card{n}A card that wipes out one of your{n}opponent's cards on the field.{wait}{n}But it only works on the last card{n}your opponent played.{wait}{n}* Mirror Card{n}Swaps all of your cards on the{n}field with your opponent's.{wait}{n}That's about it for the kinds of{n}cards. Oh, and one more thing...{wait}{n}If a Bolt or Mirror comes up in the{n}Deal, it counts as a 1, as an{n}exception.{wait}{n}And you mustn't play a Bolt or{n}Mirror as your last card. If you do,{n}you lose, so be careful.
+9	46adfef25d08	Blade is a one-on-one game. You try{n}to get a higher total on your side{n}of the field than your opponent.{wait}{n}First, decide your BET (the stake).{n}Then the deck is split in two, and{n}the hands are dealt.{wait}{n}Once you have your hand, each of us{n}puts one card from our pile onto the{n}field. It's called the "Deal."{wait}{n}After the Deal, whoever played the{n}lower number gets the right to{n}"Attack."{wait}{n}To Attack, you play a card from your{n}hand onto the field and raise your{n}total above your opponent's.{wait}{n}When an Attack succeeds, the right{n}to Attack passes to the other{n}player.{wait}{n}That's how the game goes, with each{n}of us attacking in turn.{wait}{n}If your total is still lower than{n}your opponent's after you Attack,{n}the Attack fails and you lose.{wait}{n}If both totals on the field come out{n}even, the field gets cleared.{wait}{n}Then we start over again from the{n}Deal.{wait}{n}If the last Attack clears the field,{n}I win, since I'm the dealer. So be{n}careful.{wait}{n}When you win, I pay out double your{n}BET.{wait}{n}When I win, I keep the Medals you{n}bet.{wait}{n}It's a little tricky, but you'll{n}catch on as you play. Practice makes{n}perfect!
+10	4d4e744d203c	This game was born far to the west,{n}in the land of Enis, home of the{n}Martial Emperor Dofan.{wait}{n}As games go, it's fairly new, and{n}the rules differ a bit by region.{n}Like how much luck counts.{wait}{n}They say an Enis strategist devised{n}it from the Tora, ancestor of these{n}cards, to plan how to divide forces.
+13	a39b0e431e20	Oh, welcome.{n}I'm not going to lose, you know.
+14	3b3c395de875	{name:Efina}Cards are fickle things. You never{n}know who they'll smile on until you{n}play.
+15	944656c1a4aa	Efina: Now then, the Deal.
+16	075887a66f6d	Efina: Then I'll Attack.
+17	6845c238f590	Efina: Your Attack first.
+18	0126df47fdc7	Efina: Bolt.
+19	b45d2cbcc98e	Efina: Oh my.{n}Nicely done.
+20	bb7b6cf364b7	Efina: Mirror.
+21	d6b071109b2e	Efina: Oops.{n}You got me.
+22	94965c82e5c8	Efina: A tie. The field is clear.
+23	a9cb7c607e93	Efina: You're good...{n}I lose.
+24	50bf544ecd5a	Efina: Too bad.
+25	68c4907a7c25	Once you start, you can't stop! It's{n}the super-popular Hammer Slime!{wait}{n}With skill, the Medals you bet come{n}back doubled or tripled! It's{n}perfect for relieving stress, too!
+26	969eee1ab2f6	Come try again!
+27	6a9db7eb9679	A slime pops its head out of one of{n}the holes in a row. Whack it with{n}the hammer to score a point.{wait}{n}Sometimes a purple slime shows up,{n}but hitting it takes off 3 points,{n}so be careful.{wait}{n}If a golden slime shows up, that's{n}your chance! You get 3 points in one{n}go.{wait}{n}Reach the target score and you get{n}Medals paid back. At 50 points, the{n}payout is double.{wait}{n}At 60 points, it's triple! Sorry,{n}but under 50 points, there's no{n}payout at all.{wait}{n}As time goes on, the slimes start{n}moving differently, so watch out.
+29	a876236e507a	You don't have enough Medals.{n}Go buy some Medals at the{n}Medal Exchange.
+30	67089d55e3f5	So close!{n}You almost had it...
+31	b93167e59dd8	Hmmm,{n}you were doing pretty well, too.
+32	4eb7787232c9	Awww, too bad.
+33	0fddc4447a54	Congratulations!{n}Your payout is double!
+34	7d83b0d57485	Congratulations!{n}Your payout is triple!
+35	d3ed36bd3ac8	Congratulations!{n}Your payout is four times over!
+36	5e0cfcb81437	Congratulations!{n}Your payout is five times over!
+37	a638b5f9fa18	{name:Yunyun}Give the little slimes a good bonk,{n}and you'll feel great!
+38	83b71c1c6f3e	Jiggle, jiggle...
+41	d5c48967fe04	Welcome.{n}This is Tiny Roulette.{wait}{n}With a RATE of up to 16 times,{n}you can win big.{wait}{n}If this is your first time, please{n}take a good look at how to play and{n}the rules.
+42	32c54d5a451a	Thank you very much.{n}We look forward to your next visit.
+43	cbf1edaba3ed	You set a ball spinning on a wheel{n}carved with numbers and guess the{n}number it rests on when it stops.{wait}{n}You may bet on up to 3 spots a game.{n}Placing a bet is called a BET. Just{n}one spot is OK, too.{wait}{n}From the Half Bet, with 1/2 odds, to{n}the Straight Up on a single number,{n}there are 9 kinds of BET in all.{wait}{n}For details, please see{n}"BET & RATE."{wait}{n}First, left-click the spot you want{n}to BET on. One Medal will be placed{n}there.{wait}{n}Left-click a Medal to raise the{n}number of Medals in your BET, and{n}right-click to lower it.{wait}{n}When you've placed your BET, press{n}the "Start" button, and the roulette{n}wheel will spin.{wait}{n}When the wheel stops, if your BET{n}hits, Medals are paid out.
+44	d432e1935383	Play (roulette).
+45	405235d6b959	You don't have enough Medals.{n}Please buy some Medals at the{n}Medal Exchange.
+46	2d210d1fc4a7	The roulette is over.
+48	51c3532976a6	* Straight Up (x16){n}BET on one number only.{wait}{n}* Split Bet (x8){n}BET on the line between two numbers.{wait}{n}* Street Bet (x6){n}BET on a yellow area.{n}Covers one vertical line.{wait}{n}* Square Bet (x5){n}BET on a blue cross.{n}Covers 4 numbers next to it.{wait}{n}* Five Numbers (x4){n}BET on a gray cross.{n}Covers 5 numbers.{wait}{n}* Double Street (x3){n}BET on a navy area.{n}Covers two vertical lines.{wait}{n}* Border Six (x3){n}BET on a "2to1" area.{n}Covers one horizontal line.{wait}{n}* Six Numbers (x3){n}BET on 1st6, 2nd6 or 3rd6.{n}Covers 6 numbers.{wait}{n}* Low Number Bet (x2){n}BET on the 1-9 area.{n}Covers the numbers 1 to 9.{wait}{n}* High Number Bet (x2){n}BET on the 10-18 area.{n}Covers the numbers 10 to 18.{wait}{n}* Even Bet (x2){n}BET on EVEN.{n}Covers all even numbers.{wait}{n}* Odd Bet (x2){n}BET on ODD.{n}Covers all odd numbers.{wait}{n}* Red Bet (x2){n}BET on the red mark.{n}Covers all red numbers.{wait}{n}* Black Bet (x2){n}BET on the black mark.{n}Covers all black numbers.
+54	67463a290299	Welcome.{n}Please take your time and enjoy{n}yourself.
+55	126b861f0109	{name:Charles}Please get your Medals at the Medal{n}Exchange.
+56	5ed867c533dc	Black
+57	d6765296ee89	Red
+58	9f3f05cdea50	0
+59	f1534392279b	00
+60	58110af8933d	1
+61	35f05e242e73	2
+62	00d1fff4cdf2	3
+63	297cd1ecabdc	4
+64	cb499b3a9265	5
+65	1b981571d448	6
+66	49fb2fc3e61d	7
+67	1617236dd48a	8
+68	4f70b9df8980	9
+69	4a44dc153642	10
+70	4fc82b26aecb	11
+71	6b51d431df5d	12
+72	3fdba35f04dc	13
+73	8527a891e224	14
+74	e629fa6598d7	15
+75	b17ef6d19c7a	16
+76	4523540f1504	17
+77	4ec9599fc203	18
+78	3208ff067ec9	Straight Up
+79	f4336a120761	Split Bet
+80	2a8e591fda13	Street Bet
+81	c9e83313c556	Square Bet
+82	c0a8ac2f8353	Five Numbers
+83	925ee4bd327f	Double Street
+84	38ee4c222987	Border Six
+85	84139d729127	Six Numbers
+86	850fb86158ff	Low Number Bet
+87	12dbce2fa962	High Number Bet
+88	8c51bd6dbf69	Even Bet
+89	d4aaeb4fec36	Odd Bet
+90	17f08d9d1955	Red Bet
+91	6c87bef3e245	Black Bet
+92	2f27c8c02771	Charles:{n}Please choose where to place your{n}BET.
+93	cfa846466bbc	Charles:{n}Now, I'll spin the wheel.
+94	90cecc95e0a3	Charles: It's ?? ??!
+95	caac466b2f63	Charles: It's ??!
+96	c53fc1a4f46a	Charles: Congratulations.
+97	302802341595	Charles: Too bad.
+98	0afac135701a	Charles: You haven't placed a BET.
+99	e64ee94ef474	Charles: Your BET is placed!
+100	31fc8a6d3c30	If you're leaving now, please take{n}your Medals with you.
+101	a17f65e96c68	Welcome to the Eighth Wonder!{n}This is the Medal Exchange.{wait}{n}All games here are played with{n}Medals.
+102	e1f64da1d20c	Please take your time and enjoy{n}yourself.
+103	f1b434eaced4	We sell 10 Medals for 1000T.
+104	1749b2e403ed	Thank you very much.
+105	de64ca555e67	You don't have enough money.
+106	b7be104aa39a	The {str:00,FF} can be{n}exchanged for {var:00,FF} Medals.
+107	129af14fcc38	It looks like you can't carry any{n}more.
+108	5aafa42aaf35	You don't have enough Medals.
+109	583e385b8b30	Thank you very much. Please save up{n}more Medals and come back to{n}exchange them.
+114	7ec2bb659101	Welcome.{n}Thank you for visiting us.
+115	fe96c2c2ba65	{name:Guide}We have all kinds of entertainment.{n}Please take your time and enjoy{n}yourselves!
+117	19b3dc0f5117	Oh my, is this another new{n}challenger?
+118	2cda1086fcfd	Gutless worm!
+119	16b2a52ac483	Fighters entering the Arena must{n}obey the iron rules of the KCC{n}(Ka'lua Colosseum Committee).{wait}{clr}1. Use only the weapons and armor{n}provided by the Arena.{wait}{clr}2. No medicines or the like.{wait}{clr}3. Ring-outs count.{wait}{clr}4. The entry fee is 10 Medals.{wait}{clr}Prize money is decided by the number{n}of wins.{wait}{n}The winner is paid a fitting sum.{n}Now that you're a fighter, aim for{n}the top.
+120	f2e6d788ff7e	Back again, are you? Well, you might{n}make for a little entertainment.
+121	72fe21b91371	You don't have enough Medals.
+122	593f6fb85948	Well, you again. I'd very much like{n}to see you fight the champion.
+123	3ede964e017b	Why, if it isn't the champion. And{n}what brings you to a place like this{n}today?
+124	e229257521b9	Only those with money, beauty, or{n}strength may pass beyond.{wait}{n}Break this law, and a fitting{n}punishment shall follow.
+125	bd8fc76b8cbc	{speaker:06}Laughter brings good fortune, as{n}they say. Ho ho ho ho ho.{wait}{n}{speaker:05}Father, please don't show your teeth{n}so much when you laugh.
+126	9a61d0543168	The secret fist art passed from{n}father to son, Dragon Claw Fist,{n}move 52: the Armored Dragon stance.
+127	b7fc2c075784	{speaker:06}My son Shazar may not look it, but{n}he's a master of the fist.{wait}{n}Had he fought in the Arena, he'd{n}have built an unbeaten legend by{n}now. You're a lucky one. Ho ho.{wait}{n}{speaker:05}...Father. You're embarrassing me,{n}please stop.
+128	d4d16749eb99	Well then, good luck.
+129	2e9da55a444f	{col:06}{name: }This is your home. You can store{n}items here. Place an item in the{n}column on the left.{col:07}
+130	bfeeb9587db0	{col:06}{name: }When leaving.{col:07}
+131	c49538e6b611	{col:06}{name: }Store this item?{col:07}
+132	5255d5cc7ab4	{col:06}{name: }Take out this item?{col:07}
+133	8eb6e775eda3	{col:06}{name: }You can't store any more.{col:07}
+134	bbe1f61da90b	{col:06}{name: }You can't carry any more.{col:07}
+135	c78f442e2f20	{col:06}{name: }The poison and the medicine mixed{n}and canceled each other out.{col:07}
+136	1722705d311e	{col:06}{name: }The poison and the medicine got{n}mixed together.{col:07}
+137	7c24674fcd87	{col:06}{name: }Failed.{n}Some of the charm's magic power got{n}released.{col:07}
+138	439e44a82b28	Hello.
+139	269d7f9cf1cd	Farewell.
+140	b8b9592ed35d	Puzzle explanation or whatever.
+141	b2c88ddc4871	You don't have enough Jin.
+142	bbbf6bcb10d8	Listening to the same song again{n}won't change its effect.
+143	cc695cb0a63a	It seems you don't need to hear this{n}one.
+144	18ffc3909d97	Puzzle complete message.{n}2nd time onward
+145	015cc62b51b6	Quit the puzzle partway through?
+146	fc92ce481441	Empty 5.
+147	304743248b25	CANTICLE is a hymn to life.{n}It brings peace to body and mind.{n}I'll play this song for free.
+148	7ce177e6308b	HYMN is a song of praise.{n}It praises all things, and it{n}guards against life-draining traps.
+149	5abc20741168	NOCTURNE is a song of the night.{n}A friend to the deep darkness, it{n}guards against magic-draining traps.
+150	5f195eaca77b	SONATA is a song for strings.{n}Even if you are poisoned, it{n}cures the poison before it spreads.
+151	3450bad8617f	AUBADE is a song of the dawn.{n}Its bright, strong melody turns{n}back curses from the darkness.
+152	d9bd40809c32	SERENADE is an evening song.{n}It recalls a peaceful night and{n}calms a troubled mind.
+153	e5f3460649cf	REQUIEM is a song for the dead.{n}Should you meet death by ill luck,{n}this song will take your place.
+154	22e1abc06359	When the puzzle is first cleared.
+155	93a4361fce32	When the puzzle is first cleared.{n}If the items can't all be carried.
+156	b9af40c6a9ec	Please make room for the item.
+157	064f52d9ae04	Here, this is for you.
+158	ba1c631e7d73	Empty.
+159	ba1c631e7d73	Empty.
+160	ba1c631e7d73	Empty.
+161	ba1c631e7d73	Empty.
+162	ba1c631e7d73	Empty.
+163	ba1c631e7d73	Empty.
+164	ba1c631e7d73	Empty.
+165	ba1c631e7d73	Empty.
+166	ba1c631e7d73	Empty.
+167	ba1c631e7d73	Empty.
+168	ba1c631e7d73	Empty.
+169	ba1c631e7d73	Empty.
+170	aee0be1b4174	Welcome!
+171	e9533efacf3b	Come again!
+172	f902798a396a	Oh, but it's delicious.
+173	936bf4e78d71	You don't have enough money.
+174	9d74c3956afa	Our fresh-baked meat pie.{n}Cheap, tasty, and the pride of the{n}house.
+175	47b602404194	A stew we simmer nice and slow.{n}We get our stewed tomatoes all the{n}way from the Suelang Empire.
+176	6e60ac91b1ad	Dried fish simmered with vegetables.{n}Full of flavor and nourishment.{n}It'll knock your fatigue right out.
+177	ee70ef4450f1	Thighs of desert bird caught near{n}the tower, deep-fried. They're{n}nicely spiced.
+178	9f2f961dcb16	A shellfish called a Parasol Shell,{n}topped with an egg and baked in the{n}oven. It tastes really good, but...{n}
+179	9056a4a3e38f	The flesh of a magic beast called a{n}Fly Agaric, fried. As for the{n}taste... try it and see.
+180	986c15600bed	A Pennella from the labyrinth,{n}pot-roasted in its shell. It smells{n}nice. It smells nice, at least...
+181	b31fa3061a24	Made from some unknown monster,{n}sliced into rounds and sauteed.{n}...Blue food is creepy, isn't it?
+182	74214c77fe4b	A steak from a dinosaur called a{n}Hammerheads.{wait}{n}...Monster dishes were a customer{n}request, but I just don't get it.
+183	53b6274e245b	Our house-special walnut bread. The{n}toasty walnuts give it a kick.
+184	bc271eff431c	Slime candied in sugar. It should be{n}sweet right to the core.
+185	a4cbea8e31b7	Beer chilled underground. Made in{n}Suelang, with a rich body.
+186	99d4aa45eb6f	Wine from Gidiar. It has quite a{n}refined taste. It's popular with{n}sorcerers and the like.
+187	b7cdb475cafc	Liquor made from a blend of herbs.{n}A bit bitter, but no hangover,{n}and it clears a tired head.
+188	274688982695	A customer brought it in, but...{n}...want to drink it?
+189	152aa3e91dc0	Right. That's the normal reaction...
+202	565cf59fe725	{speaker:01}How about a puzzle, for a break from{n}exploring the labyrinth? They're all{n}the rage right now.{wait}{n}It's a free service period, so you{n}can enjoy it at no charge.{wait}{n}If you don't know how to play, I'll{n}teach you.
+203	ecac6c6842bf	{speaker:01}Trying again? It's so simple that{n}it's frustrating when you can't do{n}it, isn't it?
+204	a043376097ce	{speaker:01}You really seem to like it. Enjoy it{n}as many times as you like.
+205	cac438571927	{speaker:01}Please try again.
+206	521a54d061b3	{speaker:01}Good luck.
+207	8e871537ac9f	{speaker:01}Starting over? That's fine. Start{n}over as many times as you like.
+208	b7ddceb28599	{speaker:01}Congratulations! You finished the{n}puzzle within the time limit, so{n}here's a present for you.
+209	49c983c10197	{speaker:01}Congratulations! You finished the{n}puzzle within the time limit, so{n}here's a present for you.{wait}{n}...Or so I'd hoped, but it looks{n}like you can't carry it.{wait}{n}Please sort out your items and come{n}back. I'll keep it for you until{n}your next visit.
+210	e170d5d22262	{speaker:01}Here's your present. Please take it.
+211	ceeda2c885a5	{speaker:01}I haven't given you your present{n}yet.{wait}{n}Please sort out your items and come{n}back. I'll keep it for you until{n}your next visit.
+212	018b14ff50d6	{speaker:01}Congratulations! You finished the{n}puzzle within the time limit, so{n}here's a present for you.{wait}{n}I've added a new picture to the art{n}book I gave you before.
+213	2b8ebf92d086	{speaker:01}Congratulations! I've added a new{n}picture to the art book I gave you{n}before.{wait}{n}That was the last present. Thank you{n}for all your hard work.
+214	e1a4cacd9701	{speaker:01}Congratulations. But I'm afraid you{n}ran out of time.{wait}{n}Next time, try to finish within the{n}time limit.
+215	b0edacb54c64	{speaker:01}Would you like to hear how the{n}puzzle works?
+216	8bfb478b4679	{speaker:01}You slide the jumbled pieces to put{n}the picture back together.{wait}{n}Finish the puzzle within the time{n}limit, and I'll give you a present.{wait}{n}The time limit is counted in turns{n}of the hourglass. The turns left are{n}shown below it.
+217	5d471d9ac0a8	{speaker:01}First the picture is cut up, then{n}the bottom-right piece is removed.{n}The gap shows as black.{wait}{n}Click a piece next to the gap to{n}slide it. You can slide several{n}pieces at once, too.
+218	ffecf162bf1c	{speaker:01}Finish the puzzle within the time{n}limit, and I'll give you a present.{n}The first present is an art book.{wait}{n}From the second time on, the{n}presents are pictures to add to the{n}art book. Please collect them all.
+219	cdad3aa6451d	{speaker:01}Congratulations!
