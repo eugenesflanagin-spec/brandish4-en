@@ -10,7 +10,7 @@ _repo_url="https://github.com/eugenesflanagin-spec/brandish4-en"
 _tarball_sha256="REPLACE-WITH-THE-SHA256-OF-THE-RELEASE-TARBALL"
 
 pkgname=brandish4-en
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Installer and launcher for the Brandish 4 (Falcom, 1998) English fan translation - needs your own game disc"
 arch=('any')

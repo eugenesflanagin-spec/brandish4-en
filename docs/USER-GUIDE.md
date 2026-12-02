@@ -4,7 +4,7 @@ This covers the translation and the tools only. Brandish 4 is (C) Nihon Falcom C
 
 # Brandish 4 English - User Guide
 
-For version 0.1.0. This guide is for players. It explains, in plain words first and in detail after,
+For version 0.1.1. This guide is for players. It explains, in plain words first and in detail after,
 how to install the English fan translation of Brandish 4 on Linux, play it, keep your saves safe and
 fix the usual problems. Words that may be new to you are explained in the [Glossary](#16-glossary) at the end.
 How to play the game itself (controls, menus, fighting, items, shops) is in the [Game Manual](https://github.com/eugenesflanagin-spec/brandish4-en/blob/main/docs/MANUAL.md) (`MANUAL.md` / `MANUAL.pdf`, next to this guide).
@@ -158,7 +158,7 @@ An AppImage is one file that holds the whole program. The project has a build sc
 packaging/build-appimage.sh
 ```
 
-It needs `appimagetool` and makes `dist/Brandish4-English-0.1.0-x86_64.AppImage`. (If a release on
+It needs `appimagetool` and makes `dist/Brandish4-English-0.1.1-x86_64.AppImage`. (If a release on
 the project page offers this file ready-made, you can use that instead.) The AppImage contains only
 this project; it still uses your system's Python 3 and Wine. On most systems an AppImage also needs
 FUSE support, which your distribution provides.
@@ -166,9 +166,9 @@ FUSE support, which your distribution provides.
 Make it executable and use it in place of `brandish4-en`:
 
 ```
-chmod +x Brandish4-English-0.1.0-x86_64.AppImage
-./Brandish4-English-0.1.0-x86_64.AppImage install /path/to/brandish4.iso
-./Brandish4-English-0.1.0-x86_64.AppImage run
+chmod +x Brandish4-English-0.1.1-x86_64.AppImage
+./Brandish4-English-0.1.1-x86_64.AppImage install /path/to/brandish4.iso
+./Brandish4-English-0.1.1-x86_64.AppImage run
 ```
 
 The menu entry that the install makes points to the AppImage file, so keep it in one place (for
@@ -204,7 +204,7 @@ brandish4-en install ~/Games/brandish_4.iso
 
 What you see, step by step:
 
-1. `Installing Brandish 4 English 0.1.0 ...`
+1. `Installing Brandish 4 English 0.1.1 ...`
 2. `Copying and checking 86 game files from ...` - every file is checked while it is copied.
 3. `Building the English files ...` - one line per text file, then
    `result is identical to the release build`. The result is compared with the official release
