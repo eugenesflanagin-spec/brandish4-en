@@ -1,9 +1,25 @@
 # Brandish 4 English is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
-"""Small dialogs: zenity or kdialog when there is a desktop and no terminal, else plain prompts."""
+"""Small dialogs: zenity or kdialog when there is a desktop and no terminal, else plain prompts.
+
+Started from the applications menu without zenity or kdialog, nothing would see the program's
+output. Then (see headless()): the no-command start opens itself in a terminal emulator when one is
+found; messages go to a desktop notification (notify-send) when available, and are always
+appended to LOG_FILE (set by cli: $XDG_STATE_HOME/brandish4-en/messages.log).
+BRANDISH4_EN_NO_GUI=1 turns all of this off (plain terminal output only).
+"""
 import os
 import shutil
 import subprocess
 import sys
+import time
+
+LOG_FILE = None
+IN_TERMINAL = 'BRANDISH4_EN_IN_TERMINAL'      # set for the copy started in a terminal (no loops)
+# terminal emulators and the option that starts a command in them (argv form)
+TERMINALS = [('xdg-terminal-exec', []), ('x-terminal-emulator', ['-e']), ('konsole', ['-e']),
+             ('gnome-terminal', ['--']), ('ptyxis', ['--']), ('kgx', ['--']), ('xfce4-terminal', ['-x']),
+             ('mate-terminal', ['-x']), ('terminator', ['-x']), ('kitty', []), ('alacritty', ['-e']),
+             ('foot', []), ('wezterm', ['start', '--']), ('xterm', ['-e'])]
 
 
 def _desktop():
@@ -20,6 +36,35 @@ def tool():
     return None
 
 
+def headless():
+    """started from a desktop menu with no terminal and no dialog tool: output would be lost"""
+    return (not os.environ.get('BRANDISH4_EN_NO_GUI') and not sys.stdin.isatty() and _desktop()
+            and tool() is None)
+
+
+def _log(kind, msg):
+    """append a message to LOG_FILE -> path or None"""
+    if not LOG_FILE:
+        return None
+    try:
+        os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+        with open(LOG_FILE, 'a', encoding='utf-8') as f:
+            f.write('%s %s: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), kind, msg.replace('\n', '\n    ')))
+        return LOG_FILE
+    except OSError:
+        return None
+
+
+def _notify(kind, msg, title):
+    """no dialog tool and no terminal: desktop notification + message log"""
+    where = _log(kind, msg)
+    if shutil.which('notify-send'):
+        body = msg + ('\n\n(also written to %s)' % where if where else '')
+        subprocess.run(['notify-send', '--app-name', title, '--icon', 'brandish4-en',
+                        '--urgency', 'critical' if kind == 'error' else 'normal', title, body],
+                       check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def info(msg, title='Brandish 4 English'):
     t = tool()
     if t == 'zenity':
@@ -27,6 +72,8 @@ def info(msg, title='Brandish 4 English'):
     elif t == 'kdialog':
         subprocess.run(['kdialog', '--title', title, '--msgbox', msg], check=False)
     else:
+        if headless():
+            _notify('info', msg, title)
         print(msg)
 
 
@@ -36,7 +83,36 @@ def error(msg, title='Brandish 4 English'):
         subprocess.run(['zenity', '--error', '--no-markup', '--title', title, '--text', msg], check=False)
     elif t == 'kdialog':
         subprocess.run(['kdialog', '--title', title, '--error', msg], check=False)
+    elif headless():
+        _notify('error', msg, title)
     print('error: ' + msg, file=sys.stderr)
+
+
+def terminal_command(cmd):
+    """-> argv that runs cmd (a list) in a terminal emulator and keeps the window open, or None"""
+    for name, opt in TERMINALS:
+        if shutil.which(name):
+            hold = ['sh', '-c', '"$@"; rc=$?; printf "\\nPress Enter to close this window. "; read _; '
+                    'exit $rc', 'brandish4-en'] + list(cmd)
+            return [name] + opt + hold
+    return None
+
+
+def open_in_terminal(cmd):
+    """start cmd in a terminal emulator (once: not from a copy already started that way) -> bool"""
+    if os.environ.get(IN_TERMINAL) or not headless():
+        return False
+    argv = terminal_command(cmd)
+    if not argv:
+        return False
+    env = dict(os.environ)
+    env[IN_TERMINAL] = '1'
+    try:
+        subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        return False
+    return True
 
 
 def question(msg, title='Brandish 4 English'):

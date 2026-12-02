@@ -36,6 +36,7 @@ DESKTOP = os.path.join(DATA_HOME, 'applications', APP + '.desktop')
 ICON_DIR = os.path.join(DATA_HOME, 'icons', 'hicolor')
 DEFAULT_GAME = os.path.join(BASE, 'game')
 DEFAULT_PREFIX = os.path.join(BASE, 'prefix')
+ui.LOG_FILE = os.path.join(STATE_HOME, APP, 'messages.log')
 
 
 def load_state():
@@ -419,6 +420,12 @@ def main(argv=None):
             return cmd_run(ap.parse_args(['run']))
         src = ui.choose_source()
         if not src:
+            if ui.headless():                    # menu start without zenity/kdialog
+                if ui.open_in_terminal([launcher_path()]):
+                    return 0
+                ui.error('Brandish 4 English is not installed yet. Open a terminal and run:\n'
+                         '  brandish4-en install /path/to/your/brandish4.iso')
+                return 1
             ap.print_help()
             return 1
         return cmd_install(ap.parse_args(['install', src]))
